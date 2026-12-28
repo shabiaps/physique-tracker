@@ -8,7 +8,7 @@ Meal, workout and weight tracker for the phone. One static page with no build st
 2. Tap Share, then Add to Home Screen.
 3. Open it from the new icon.
 
-Copy a backup from the Plan tab now and then. Deleting the app deletes its data.
+Copy a backup from the Settings tab now and then. Deleting the app deletes its data.
 
 ## Updating
 

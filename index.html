@@ -3,227 +3,795 @@
 <head>
 <meta charset="utf-8">
 <title>Physique tracker</title>
-<meta name="claude:search" content="A fitness and diet tracker app for the phone. You tick off the day's meals with calories and protein, log sets for a six-day gym split with a rest timer, record weight and waist, and see whether the bulk or cut is on pace. A steel thali plate fills with food as meals are ticked, on soft grey with pastel tiles and a floating tab bar. Each food has its own page with scaled ingredients and cooking steps. Similar to a gym log, workout tracker or macro counter.">
+<meta name="claude:search" content="A fitness and diet tracker app for the phone. Log daily meals with calories, protein, carbs and fat, track a six-day gym split with a rest timer, record weight and waist, and view nutrition and body progress analytics. Soft pastel bento cards, recipe detail view with scaled ingredients and directions, and floating navigation bar with quick actions.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Physique">
-<meta name="theme-color" content="#f4f4f3">
+<meta name="theme-color" content="#F7F8F9">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f3,#141515);--card:light-dark(#ffffff,#1e1f1f);--ink:light-dark(#191b1a,#f0f1ef);--soft:light-dark(#5f6462,#a3a8a5);--zone:light-dark(#ededeb,#2a2c2b);--line:light-dark(#191b1a17,#f0f1ef1a);--acc:light-dark(#1d7547,#86d6a2);--on:light-dark(#ffffff,#10261a);--good:var(--acc);--bad:light-dark(#b83232,#f08c84);--leaf:light-dark(#e3efe6,#1c2a21);--peach:light-dark(#ffdcc4,#4a3022);--sky:light-dark(#cde6f9,#1d3a4e);--lilac:light-dark(#dedafb,#332f54);--butter:light-dark(#ffe7a8,#463a17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+:root{
+  color-scheme:light;
+  --bg:#F6F7F9;
+  --card:#FFFFFF;
+  --ink:#17191C;
+  --ink-2:#3C4047;
+  --soft:#7D838D;
+  --muted:#A5ABB5;
+  --zone:#F0F1F4;
+  --line:rgba(23,25,28,.06);
+  --line-strong:rgba(23,25,28,.12);
+  --shadow:0 2px 12px rgba(17,24,39,.035),0 1px 2px rgba(17,24,39,.025);
+  --shadow-lg:0 12px 32px rgba(17,24,39,.09),0 2px 8px rgba(17,24,39,.04);
+  --green:#82DC8F;
+  --green-deep:#369E49;
+  --green-soft:#E7F8EA;
+  --mint:#EFF7EF;
+  --blue:#BFE3FF;
+  --blue-soft:#E8F5FF;
+  --blue-ink:#2C90E0;
+  --pink:#F7CBFB;
+  --pink-soft:#FDECFD;
+  --pink-ink:#B549C7;
+  --peach:#FFE2DC;
+  --peach-soft:#FFF1EE;
+  --peach-ink:#D46D57;
+  --amber:#FFCC70;
+  --amber-ink:#3A2A0A;
+  --lilac:#CFC7FF;
+  --lilac-soft:#F0EDFF;
+  --lilac-deep:#8C7CF0;
+  --lilac-ink:#221E3E;
+  --acc:#82DC8F;
+  --on:#FFFFFF;
+  --dark:#16181B;
+  --bad:#D64545;
+  --bad-soft:#FDECEC;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#121316;
+  --card:#1B1D22;
+  --ink:#F4F5F7;
+  --ink-2:#D1D5DC;
+  --soft:#949AA6;
+  --muted:#686E7A;
+  --zone:#252830;
+  --line:rgba(255,255,255,.07);
+  --line-strong:rgba(255,255,255,.14);
+  --shadow:0 4px 16px rgba(0,0,0,.25);
+  --shadow-lg:0 16px 36px rgba(0,0,0,.45);
+  --green:#6CCF7B;
+  --green-deep:#8AE698;
+  --green-soft:#1D3322;
+  --mint:#18241B;
+  --blue:#1D3B54;
+  --blue-soft:#1A2D3D;
+  --blue-ink:#7EC5FF;
+  --pink:#47254D;
+  --pink-soft:#341D38;
+  --pink-ink:#EFA3FB;
+  --peach:#4A2C27;
+  --peach-soft:#37211E;
+  --peach-ink:#FFAD9C;
+  --amber:#5A4319;
+  --amber-ink:#FFE4B0;
+  --lilac:#2E2954;
+  --lilac-soft:#23203E;
+  --lilac-deep:#A79BF8;
+  --lilac-ink:#EAE6FF;
+  --dark:#F4F5F7;
+  --on:#121316;
+  --bad:#F28B82;
+  --bad-soft:#3B2020;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:600}.num{font-weight:600;font-variant-numeric:tabular-nums}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.45 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2.5px solid var(--green-deep);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Layout */
+main{
+  max-width:480px;
+  margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(122px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+  min-height:100%;
+}
+main.full-top{
+  padding-top:0;
+  padding-left:0;
+  padding-right:0;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));
+}
+main.no-nav{
+  padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));
+}
+
+/* Home Top Header */
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:6px 0 18px;
+}
+.greet{display:flex;align-items:center;gap:12px;min-width:0;text-align:left}
+.avatar{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  background:linear-gradient(145deg,#E7F8EA,#D6EEFF);
+  display:grid;place-items:center;
+  box-shadow:0 0 0 2.5px var(--card),var(--shadow);
+  font-size:22px;overflow:hidden;
+}
+.greet-sub{font-size:12.5px;color:var(--soft);font-weight:500;line-height:1.25}
+.greet-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-row{display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--card);color:var(--ink);
+  display:grid;place-items:center;
+  box-shadow:var(--shadow);
+  position:relative;flex:none;
+  transition:transform .12s,background-color .15s;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.dark{background:rgba(23,25,28,.88);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);backdrop-filter:blur(8px)}
+.icon-btn.dark.liked svg{fill:#FF6B8A;stroke:#FF6B8A}
+.icon-btn.outline{background:var(--card);border:1px solid var(--line);box-shadow:none;width:38px;height:38px}
+.icon-btn.outline svg{width:17px;height:17px}
+.dot-badge{
+  position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;
+  background:var(--ink);box-shadow:0 0 0 1.5px var(--card);
+}
+.timer-pill{
+  position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  z-index:25;background:var(--dark);color:var(--on);
+  border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;
+  font-variant-numeric:tabular-nums;
+}
+.timer-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* Sub-page Top Header (Statistic / Subviews) */
+.sub-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 0 16px;gap:12px;
+}
+.sub-head h2{font-size:19px;font-weight:700;text-align:center;flex:1}
+.head-spacer{width:42px;flex:none}
+
+/* Weekly Calendar Strip */
+.week-card{
+  background:var(--card);
+  border-radius:26px;
+  padding:14px 8px 14px;
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+.week-nav-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 10px;
+}
+.week-month{font-size:12.5px;font-weight:600;color:var(--soft)}
+.week-arrows{display:flex;gap:4px}
+.mini-arrow{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:var(--zone);color:var(--ink-2);
+}
+.mini-arrow svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.week-day{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:4px 0;border-radius:16px;
+  font-size:13px;font-weight:700;color:var(--ink);
+  transition:transform .12s;
+}
+.week-day:active{transform:scale(.95)}
+.ring-wrap{
+  position:relative;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+}
+.ring-wrap svg{position:absolute;inset:0;width:40px;height:40px;transform:rotate(-90deg);fill:none}
+.week-day[aria-pressed=true] .ring-wrap{
+  background:var(--green);
+  color:#FFFFFF;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(130,220,143,.45);
+}
+.week-day.is-today:not([aria-pressed=true]) .ring-wrap{color:var(--green-deep);font-weight:800}
+
+/* Section Heading */
+.sec-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 0 12px;gap:10px;
+}
+.sec-title{font-size:17px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.sec-link{font-size:13px;font-weight:600;color:var(--soft);display:inline-flex;align-items:center;gap:3px}
+.sec-link:hover{color:var(--ink)}
+
+/* Daily Overview Asymmetric Bento Grid */
+.bento{
+  display:grid;
+  grid-template-columns:1fr 1.12fr;
+  grid-template-rows:1fr 1fr;
+  gap:11px;
+  margin-bottom:22px;
+}
+.bento-card{
+  border-radius:24px;
+  padding:14px;
+  text-align:left;
+  display:flex;
+  transition:transform .14s;
+  position:relative;
+  overflow:hidden;
+}
+.bento-card:active{transform:scale(.975)}
+.bento-carbs{
+  grid-row:1 / 3;
+  background:var(--blue);
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 10px;
+  gap:9px;
+  min-height:184px;
+}
+.bento-protein{
+  background:var(--pink);
+  align-items:center;
+  gap:10px;
+  padding:12px 12px;
+}
+.bento-fat{
+  background:var(--peach);
+  align-items:center;
+  gap:10px;
+  padding:12px 12px;
+}
+.bento-ico{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.52);
+  display:grid;place-items:center;flex:none;
+}
+.bento-carbs .bento-ico{width:58px;height:58px;margin-bottom:2px}
+:root[data-theme=dark] .bento-ico{background:rgba(255,255,255,.12)}
+.bento-ico svg{width:28px;height:28px}
+.bento-carbs .bento-ico svg{width:36px;height:36px}
+.bento-lbl{font-size:12.5px;font-weight:600;color:rgba(23,25,28,.7)}
+:root[data-theme=dark] .bento-lbl{color:rgba(255,255,255,.78)}
+.bento-val{font-size:14px;font-weight:800;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.bento-val span{font-weight:500;font-size:12px;color:rgba(23,25,28,.65)}
+:root[data-theme=dark] .bento-val span{color:rgba(255,255,255,.65)}
+.bento-track{
+  width:100%;height:5px;border-radius:999px;
+  background:rgba(255,255,255,.55);overflow:hidden;margin-top:7px;
+}
+:root[data-theme=dark] .bento-track{background:rgba(255,255,255,.14)}
+.bento-track i{display:block;height:100%;border-radius:999px;background:rgba(23,25,28,.62)}
+:root[data-theme=dark] .bento-track i{background:rgba(255,255,255,.82)}
+.bento-carbs .bento-track{max-width:110px;margin:2px auto 0}
+
+/* Compact Calorie Summary Pill Row */
+.cal-strip{
+  background:var(--card);border-radius:20px;padding:13px 16px;
+  box-shadow:var(--shadow);margin:-10px 0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.cal-strip-bar{flex:1;height:7px;background:var(--zone);border-radius:999px;overflow:hidden}
+.cal-strip-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#52CA66);border-radius:999px;transition:width .25s ease}
+.cal-strip b{font-size:14px;font-weight:700;white-space:nowrap}
+.cal-strip small{font-size:12px;color:var(--soft);white-space:nowrap}
+
+/* Macro Pill Chips */
+.chip-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mchip{
+  display:inline-flex;align-items:center;gap:3px;
+  border-radius:999px;padding:2.5px 6.5px;
+  font-size:10.5px;font-weight:700;line-height:1.25;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.mchip svg{width:11px;height:11px;flex:none}
+.mchip.c{background:var(--blue-soft);color:var(--blue-ink)}
+.mchip.p{background:var(--pink-soft);color:var(--pink-ink)}
+.mchip.f{background:var(--peach-soft);color:var(--peach-ink)}
+
+/* Recently Logged / Meal Cards */
+.meal-stack{display:flex;flex-direction:column;gap:11px}
+.meal-card{
+  background:var(--card);
+  border-radius:22px;
+  padding:12px 12px;
+  box-shadow:var(--shadow);
+  transition:transform .12s;
+}
+.meal-card-top{display:flex;align-items:center;gap:8px}
+.meal-open{
+  flex:1;display:flex;align-items:center;gap:10px;text-align:left;min-width:0;
+}
+.meal-thumb{width:46px;height:46px;flex:none;display:block}
+.meal-info{flex:1;min-width:0}
+.meal-title{
+  font-size:14px;font-weight:700;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  letter-spacing:-.01em;
+}
+.meal-sub{
+  font-size:11px;color:var(--soft);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.meal-stats{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:nowrap}
+.meal-kcal{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:2px}
+.meal-kcal small{font-size:10.5px;font-weight:600;color:var(--soft);margin-left:1px}
+.bento-info{min-width:0;flex:1}
+.chk-btn{
+  width:28px;height:28px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+}
+.chk-circle{
+  width:25px;height:25px;border-radius:50%;
+  border:2px solid var(--muted);
+  display:grid;place-items:center;
+  transition:background-color .15s,border-color .15s,transform .15s;
+}
+.chk-circle svg{width:14px;height:14px;stroke:#fff;stroke-width:2.8;fill:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.chk-btn[aria-pressed=true] .chk-circle{
+  background:var(--green);border-color:var(--green);
+}
+.chk-btn[aria-pressed=true] .chk-circle svg{opacity:1;transform:scale(1)}
+
+/* Lunch Swapper Inside Card */
+.lunch-pills{
+  display:flex;gap:4px;overflow-x:auto;
+  margin-top:11px;padding:4px;border-radius:14px;background:var(--zone);
+}
+.lunch-pills button{
+  flex:1 0 auto;padding:6px 10px;border-radius:10px;
+  font-size:12px;font-weight:600;color:var(--soft);
+  transition:background-color .15s,color .15s;
+}
+.lunch-pills button[aria-pressed=true]{
+  background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.07);
+}
+
+/* Segmented Control (Day / Week / Month / Year & Tabs) */
+.seg{
+  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+  background:var(--zone);border-radius:18px;padding:4px;
+  margin-bottom:18px;gap:2px;
+}
+.seg button{
+  min-height:38px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--soft);
+  transition:background-color .15s,color .15s,box-shadow .15s;
+}
+.seg button[aria-pressed=true]{
+  background:var(--card);color:var(--ink);font-weight:700;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+/* Floating Bottom Navigation Bar */
+nav.bnav{
+  position:fixed;
+  left:14px;right:14px;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  max-width:440px;margin:0 auto;z-index:15;
+  background:var(--card);
+  border-radius:30px;
+  padding:8px 10px 10px;
+  box-shadow:0 8px 30px rgba(17,24,39,.10),0 0 0 1px var(--line);
+  display:grid;
+  grid-template-columns:1fr 1fr 64px 1fr 1fr;
+  align-items:center;
+}
+.bnav button.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:6px 2px;border-radius:16px;
+  font-size:11px;font-weight:600;color:var(--muted);
+  transition:color .15s;
+}
+.bnav button.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bnav button.tab[aria-current=page]{color:var(--ink);font-weight:700}
+.bnav button.tab[aria-current=page] svg{stroke-width:2.2}
+.fab-slot{position:relative;height:44px}
+.fab{
+  position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(145deg,#8EE399,#6ED580);
+  color:#FFFFFF;
+  display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(110,213,128,.48),0 0 0 5px var(--card);
+  transition:transform .14s;
+}
+.fab:active{transform:translateX(-50%) scale(.92)}
+.fab svg{width:26px;height:26px;fill:#fff}
+
+/* Generic Card & Utility Styles */
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card-pastel{border-radius:24px;padding:18px;margin-bottom:14px}
+.tint-mint{background:var(--mint)}
+.tint-blue{background:var(--blue)}
+.tint-pink{background:var(--pink)}
+.tint-peach{background:var(--peach)}
+.tint-amber{background:var(--amber);color:var(--amber-ink)}
+.tint-lilac{background:var(--lilac);color:var(--lilac-ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn{
+  background:var(--dark);color:var(--on);
+  border-radius:999px;padding:0 20px;min-height:46px;
+  font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s,opacity .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn.green{background:var(--green);color:#142817}
+.btn.ghost{background:var(--zone);color:var(--ink)}
+.btn.outline{background:var(--card);color:var(--ink);border:1px solid var(--line-strong)}
+.btn.warn{background:var(--bad-soft);color:var(--bad)}
+.btn.full{width:100%;min-height:54px;font-size:15px}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+.muted{color:var(--soft);font-size:13px}
+.note{color:var(--soft);font-size:12.5px;line-height:1.45;margin:10px 0 0}
+.bar-slim{height:8px;background:var(--zone);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar-slim i{display:block;height:100%;background:var(--green);border-radius:999px}
+
+/* Meal Detail Screen (Screen 2) */
+.food-hero{
+  background:var(--mint);
+  padding:calc(14px + env(safe-area-inset-top,0px)) 18px 18px;
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;
+}
+.food-hero-nav{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:2;
+}
+.food-art-stage{
+  width:100%;max-width:255px;aspect-ratio:1.15;
+  display:grid;place-items:center;margin:0 auto 4px;
+}
+.food-art-stage svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 26px rgba(80,45,25,.14))}
+.pager-dots{display:flex;align-items:center;gap:6px;margin-top:6px}
+.pager-dots button{
+  width:7px;height:7px;border-radius:999px;background:rgba(23,25,28,.16);
+  transition:width .2s,background-color .2s;
+}
+.pager-dots button[aria-current=true]{width:24px;background:var(--green)}
+.food-sheet{
+  background:var(--card);
+  border-radius:28px 28px 0 0;
+  margin-top:-10px;
+  padding:20px 18px 12px;
+  position:relative;
+}
+.food-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.food-title-row h2{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.food-macro-row{display:flex;align-items:center;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
+.food-kcal-big{font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.food-kcal-big small{font-size:13.5px;font-weight:600;color:var(--soft);margin-left:2px}
+.food-desc-card{
+  background:var(--bg);
+  border-radius:20px;
+  padding:15px 16px;
+  margin-bottom:14px;
+}
+.food-desc-card p{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.food-meta-grid{
+  display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:end;
+}
+.food-meta-lbl{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.food-meta-val{font-size:13px;font-weight:600;color:var(--ink-2);min-height:28px;display:flex;align-items:center}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.step-btn{
+  width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink-2);
+  display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;color:var(--ink);
+}
+.step-val{font-size:14px;font-weight:700;min-width:16px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Stacked Rounded Accordions (Amber Directions + Lavender Ingredients) */
+.acc-stack{display:flex;flex-direction:column;margin:14px 0 18px}
+.acc-card{
+  border-radius:22px;overflow:hidden;
+  transition:border-radius .2s;
+}
+.acc-card.directions{background:var(--amber);color:var(--amber-ink);padding-bottom:16px}
+.acc-card.ingredients{background:var(--lilac);color:var(--lilac-ink);margin-top:-18px;position:relative;z-index:2;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.acc-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;font-size:16px;font-weight:700;text-align:left;color:inherit;
+}
+.acc-head svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.acc-card.open .acc-head svg{transform:rotate(180deg)}
+.acc-body{padding:0 18px 18px;display:none}
+.acc-card.open .acc-body{display:block}
+.acc-card.directions.open .acc-body{padding-bottom:24px}
+.ing-list{list-style:none;margin:0;padding:0}
+.ing-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 0;border-bottom:1px solid rgba(23,25,28,.09);
+  font-size:14px;
+}
+:root[data-theme=dark] .ing-list li{border-color:rgba(255,255,255,.1)}
+.ing-list li:last-child{border:0;padding-bottom:2px}
+.ing-name{display:flex;align-items:center;gap:10px;font-weight:500}
+.ing-emo{font-size:18px;width:24px;text-align:center;flex:none}
+.ing-amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dir-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.5}
+.dir-list li::marker{font-weight:800}
+
+/* Macro Ring Stage in Food Hero Pager Slide 2 */
+.macro-stage{
+  width:100%;max-width:260px;background:var(--card);border-radius:24px;
+  padding:18px;box-shadow:var(--shadow);text-align:center;
+}
+.macro-bars{display:flex;flex-direction:column;gap:10px;margin-top:12px;text-align:left}
+.macro-bar-row{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px}
+
+/* Statistic Screen (Screen 3) */
+.stat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.stat-metrics{display:flex;gap:22px;flex-wrap:wrap}
+.stat-big{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat-lbl{font-size:12px;font-weight:500;color:var(--soft);margin-top:3px}
+.nut-chart-svg{width:100%;height:166px;display:block;overflow:visible}
+.body-chart-svg{width:100%;height:172px;display:block;overflow:visible}
+.chart-axis-lbl{font-size:12px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.chart-tooltip-bg{fill:var(--lilac-deep)}
+.chart-tooltip-txt{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
+
+/* Recipes Grid */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.gal-card{
+  background:var(--card);border-radius:22px;padding:14px 12px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px;
+  text-align:center;transition:transform .12s;
+}
+.gal-card:active{transform:scale(.97)}
+.gal-card svg{width:76px;height:76px}
+.gal-card b{font-size:13.5px;font-weight:700;line-height:1.25}
+.gal-card span{font-size:11.5px;color:var(--soft);font-weight:600}
+.pill-scroll{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.pill-scroll::-webkit-scrollbar{display:none}
+.fpill{
+  flex:none;padding:8px 14px;border-radius:999px;background:var(--card);
+  color:var(--soft);font-size:13px;font-weight:600;box-shadow:var(--shadow);
+}
+.fpill[aria-pressed=true]{background:var(--dark);color:var(--on)}
+
+/* Water Card */
+.glasses{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:14px}
+.glasses i{height:28px;border-radius:5px 5px 8px 8px;background:rgba(255,255,255,.55);transition:background-color .2s}
+:root[data-theme=dark] .glasses i{background:rgba(255,255,255,.12)}
+.glasses i.on{background:#3B98E3}
+.tint-blue .sm-round{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.72);color:#17191C;font-size:19px;font-weight:700;display:grid;place-items:center}
+
+/* Workout Barbell */
+.barbell{width:100%;height:auto;display:block;margin-top:12px}
+.ex-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ex-item:last-child{border:0;padding-bottom:2px}
+.ex-done{font-size:13px;font-weight:700;color:var(--green-deep);margin-top:4px}
+.ex-meta{font-size:12.5px;color:var(--soft);margin-top:3px;line-height:1.4}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Lists */
+.list-clean{list-style:none;margin:0;padding:0}
+.list-clean>li{padding:13px 0;border-bottom:1px solid var(--line)}
+.list-clean>li:last-child{border:0;padding-bottom:0}
+.list-clean>li:first-child{padding-top:0}
+.tick-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left}
+
+/* Consistency Dots on Habits */
+.h-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;text-align:center}
+.h-dot-col{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--soft)}
+.h-dot{width:28px;height:28px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:12px;color:transparent}
+.h-dot.on{background:var(--green);color:#fff}
+
+/* Quick Sheet / Modals */
+#sheet{position:fixed;inset:0;z-index:40;background:rgba(15,18,22,.45);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+#sheet.on{display:flex}
+#sheet .sheet-box{
+  background:var(--card);width:100%;max-width:480px;max-height:88%;overflow:auto;
+  border-radius:28px 28px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom,0px));
+  box-shadow:var(--shadow-lg);
+}
+.sheet-handle{width:40px;height:4px;border-radius:999px;background:var(--line-strong);margin:0 auto 16px}
+#sheet h3{font-size:19px;margin:0 0 14px}
+label.f{display:block;margin-bottom:12px}
+label.f span{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:5px}
+label.f input,label.f textarea,label.f select{
+  width:100%;font-size:15px;min-height:46px;border:1.5px solid var(--line-strong);
+  border-radius:14px;padding:10px 13px;background:var(--bg);color:var(--ink);
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;justify-content:space-between;margin-top:14px;align-items:center;flex-wrap:wrap}
+
+/* Quick Action Grid inside FAB Sheet */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa-tile{
+  border-radius:20px;padding:16px;text-align:left;
+  display:flex;flex-direction:column;gap:8px;
+  font-weight:700;font-size:14px;color:var(--ink);
+}
+.qa-tile small{font-weight:500;font-size:11.5px;color:rgba(23,25,28,.68)}
+:root[data-theme=dark] .qa-tile small{color:rgba(255,255,255,.72)}
+.qa-ico{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.65);display:grid;place-items:center;font-size:19px}
+:root[data-theme=dark] .qa-ico{background:rgba(255,255,255,.12)}
+
+/* Search results */
+.search-res{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.search-item{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:10px;border-radius:16px;background:var(--bg);
+}
+.search-item svg{width:44px;height:44px;flex:none}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:50;
+  background:var(--dark);color:var(--on);
+  border-radius:999px;padding:10px 18px;display:none;gap:12px;align-items:center;
+  font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);max-width:92vw;
+}
+#toast.on{display:flex}
+#toast button{font-weight:700;color:var(--green);padding:2px 4px}
+[hidden]{display:none!important}
+.days-grid{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;font-size:13.5px}
+.ai-block{background:var(--bg);border-radius:18px;padding:14px 15px;margin-bottom:10px;font-size:13.5px;line-height:1.5}
+.ai-block b{display:block;margin-bottom:4px;font-size:14px}
+.empty-state{text-align:center;padding:24px 12px}
+.empty-state p{color:var(--soft);font-size:13.5px;margin:0 0 14px}
+.tag-now{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--green-soft);color:var(--green-deep);font-size:11px;font-weight:700;margin-left:6px}
+.sub-label{font-size:12.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 10px}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;max-width:760px;margin:0 auto;min-height:64px}
-header h1{margin:0;font-size:16px;line-height:1.25}
-header small{color:var(--soft);font-size:13px}
-#timer{background:var(--ink);color:var(--bg);border:0;border-radius:22px;min-height:44px;padding:0 16px;font-weight:600;flex:none;font-variant-numeric:tabular-nums}
-main{max-width:760px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(120px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-nav{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:440px;margin:0 auto;z-index:5;background:var(--card);border-radius:32px;padding:8px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgb(0 0 0 / .1);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-nav button{background:none;border:0;border-radius:24px;padding:4px 0;min-height:52px;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background-color .15s,color .15s}
-nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=page]{background:var(--acc);color:var(--on);font-weight:500}
-h2{font-size:28px;line-height:1.15;margin:8px 0 16px;letter-spacing:-.01em}
-h3{font-size:18px;line-height:1.3;margin:32px 0 12px}
-b{font-weight:600}
-.hero,.tile,.card,.cell,.advice,.empty,details{border-radius:20px;padding:20px}
-.hero{background:var(--leaf)}.tile{border:0;text-align:left;display:block;width:100%}
-.peach{background:var(--peach)}.sky{background:var(--sky)}.lilac{background:var(--lilac)}.butter{background:var(--butter)}
-.card,.cell,.empty{background:var(--card)}
-.big{font-size:40px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.02em}
-.big small{font-size:18px;font-weight:500;letter-spacing:0;color:var(--soft)}
-.lbl,.meta,.note{font-size:14px;color:var(--soft)}
-.hero .lbl,.hero small,.tile .lbl,.tile .meta,details .meta{color:light-dark(#454a48,#c3c8c5)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.tile .num,.cell .num{font-size:20px;line-height:1.3}
-.up{color:var(--good)}.dn{color:var(--bad)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.list{list-style:none;margin:0;padding:4px 16px;background:var(--card);border-radius:20px}
-.list>li{border-bottom:1px solid var(--line);padding:16px 0}.list>li:last-child{border:0}
-.btn{background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;flex:none;transition:transform .1s}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--zone);color:var(--ink)}
-.btn.warn{background:none;color:var(--bad);box-shadow:inset 0 0 0 1px currentColor}
-.bar{height:8px;background:light-dark(#0000001a,#ffffff24);border-radius:4px;overflow:hidden;margin:8px 0 0}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
-.card .bar{margin-bottom:20px}.card .bar:last-child{margin-bottom:0}.card .bar i{background:var(--acc)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.arrow{width:44px;height:44px;border:0;border-radius:22px;background:var(--card);display:grid;place-items:center}
-.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border-radius:20px;padding:12px 8px;margin-bottom:12px}
-.week button{background:none;border:0;border-radius:12px;padding:4px 0;font-size:14px;color:var(--soft)}
-.ring{display:grid;place-items:center;position:relative;width:40px;height:40px;margin:4px auto 0;color:var(--ink);font-weight:500;border-radius:20px;font-variant-numeric:tabular-nums}
-.ring svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke-width:2.5}
-[aria-pressed=true]>.ring{background:var(--acc);color:var(--on)}
-.thali{position:relative;width:100%;max-width:352px;aspect-ratio:1;margin:0 auto}
-.thali>svg{position:absolute;inset:0;width:100%;height:100%}
-.kat{position:absolute;width:var(--d);height:var(--d);transform:translate(-50%,-50%);background:none;border:0;border-radius:50%;padding:0}
-.kat svg{width:100%;height:100%;display:block}
-.kat span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:500;color:#3d4442}
-.fresh{animation:fill .28s cubic-bezier(.2,.8,.2,1);transform-origin:50px 50px}
-@keyframes fill{from{opacity:0;transform:scale(.7)}}
-.mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;color:#222725;line-height:1.2;font-size:14px;pointer-events:none}
-.mid b{font-size:32px;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-.food{display:grid;grid-template-columns:52px minmax(0,1fr) auto 28px;gap:12px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left}
-li.food{grid-template-columns:52px minmax(0,1fr) auto}
-.food>svg{width:52px;height:52px}
-.food span span,.tick span span{display:block}
-.box{width:26px;height:26px;border:1.5px solid var(--soft);border-radius:13px;display:grid;place-items:center}
-.box svg{width:16px;height:16px;stroke:var(--on);stroke-width:2.5;fill:none;visibility:hidden}
-[aria-pressed=true]>.box{background:var(--acc);border-color:var(--acc)}[aria-pressed=true]>.box svg{visibility:visible}
-.tick{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left;min-height:28px}
-.open{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;flex:1;background:none;border:0;padding:0;text-align:left}
-.open>svg{width:52px;height:52px}.open span span{display:block}
-.chk{background:none;border:0;padding:9px 0 9px 9px;margin:0;flex:none;min-height:44px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
-.gal button{background:var(--card);border:0;border-radius:20px;padding:12px 8px;font-size:14px;font-weight:500;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:8px}
-.gal svg{width:68px;height:68px}
-.plate{border-radius:28px;padding:12px 12px 24px;position:relative}
-.plate .arrow{position:absolute;left:12px;top:12px}
-.plate>svg{display:block;width:min(260px,68%);margin:12px auto 0}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;background:var(--card);border-radius:20px;padding:16px 0;text-align:center}
-.facts>div+div{border-left:1px solid var(--line)}
-.step{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
-.ing li{display:flex;justify-content:space-between;gap:16px;padding:12px 0!important}
-.ing .num{text-align:right;flex:none;max-width:55%}
-ol.how{margin:0;padding:8px 20px 8px 40px;background:var(--card);border-radius:20px}ol.how li{padding:10px 0 10px 4px}ol.how li::marker{font-weight:600;color:var(--acc)}
-.r{text-align:right;white-space:nowrap;flex:none}
-.glasses{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:12px 0 0}
-.glasses i{height:28px;border-radius:3px 3px 6px 6px;background:light-dark(#ffffff99,#ffffff1f)}.glasses .on{background:light-dark(#2f86c4,#74bdec)}
-.sky .btn{background:light-dark(#ffffffb3,#ffffff1f);color:var(--ink)}
-.chips{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--zone);border-radius:16px;margin-bottom:12px}
-.chips button{flex:1 0 auto;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:none;color:var(--soft);font-weight:500}
-.chips [aria-pressed=true]{background:light-dark(#fff,#424644);color:var(--ink)}
-.list .chips button{padding:0 6px;font-size:15px}
-.ex .tools{margin:12px 0 0}
-.barbell{width:100%;height:auto;display:block;margin-top:12px}
-.advice{background:var(--butter);margin:12px 0}
-.advice p{margin:0 0 12px}.advice p:last-child{margin:0}
-.days{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
-.empty{text-align:center;padding:32px 20px}
-.empty p{color:var(--soft);margin:0 0 16px}
-.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px;text-align:center;font-size:14px;color:var(--soft)}
-.cols div{height:120px;border-radius:8px;background:var(--zone);display:flex;align-items:flex-end;overflow:hidden;margin:4px 0}
-.cols i{display:block;width:100%;background:light-dark(#a9cdb7,#3f5f4c);border-radius:8px}.cols .now i{background:var(--acc)}.cols .now{color:var(--ink);font-weight:600}
-#chart{width:100%;height:232px;display:block;margin-top:12px}
-#chart text{font-size:13px;fill:var(--soft)}
-details{margin-top:12px}
-summary{font-size:18px;font-weight:600;min-height:28px;cursor:pointer}
-details .list{background:none;padding:8px 0 0}
-ul.plain{padding-left:20px;margin:12px 0 0}ul.plain li{margin:8px 0}
-</style>
-<header><div><h1>Physique tracker</h1><small id="sub">Saved on this device</small></div><button id="timer" type="button" hidden aria-label="Stop rest timer"></button></header>
+<button id="timer" class="timer-pill" type="button" hidden aria-label="Stop rest timer"></button>
 <main id="view"></main>
-
-<style>
-#sheet{position:fixed;inset:0;z-index:20;background:rgb(0 0 0 / .45);display:none;align-items:flex-end;justify-content:center}
-#sheet.on{display:flex}
-#sheet form{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:24px 16px calc(20px + env(safe-area-inset-bottom,0px))}
-#sheet h3{margin:0 0 12px;font-size:22px}
-.f{display:block;margin-bottom:12px}
-.f span{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
-.f input,.f textarea{width:100%;font-size:16px;min-height:44px;border:1px solid light-dark(#191b1a40,#f0f1ef40);border-radius:12px;padding:8px 12px;background:var(--bg)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.acts{display:flex;gap:8px;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:none;gap:12px;align-items:center;width:max-content;max-width:92vw}
-#toast.on{display:flex}
-#toast button{background:none;border:0;color:inherit;font-weight:600;text-decoration:underline;min-height:44px}
-[hidden]{display:none!important}
-</style>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><form id="sheetForm"></form></div>
+<nav id="nav" class="bnav" aria-label="Sections"></nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-box" id="sheetBox"></div></div>
 <div id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
-<nav id="nav" aria-label="Sections"></nav>
 
 <script>
 {
-const KEY='physique.v1',DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-// ---------- the plan ----------
-// exercise: id, name, sets, low reps, high reps, rest seconds, unit, cue
+const KEY='physique.v1',DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],SHORTD=['S','M','T','W','T','F','S'];
+
+// ---------- workout plan ----------
 const E=(id,name,sets,lo,hi,rest=90,unit='reps',cue='')=>({id,name,sets,lo,hi,rest,unit,cue});
 const crunch=E('cablecrunch','Cable crunch',3,10,15,75,'reps','Curl ribs toward pelvis. Do not hinge at the hips.');
 const TRAIN={
-1:{t:'Chest and triceps',x:[E('inclinebb','Incline barbell press',4,6,10,150),E('flatdb','Flat dumbbell press',3,8,10,150),E('fly','Cable fly',3,12,15),E('pushdown','Triceps pushdown',3,10,15),E('ohext','Overhead triceps extension',2,10,15)],a:[crunch,E('legraise','Hanging leg raise',3,10,15,75,'reps','Curl the pelvis up at the top.')]},
-2:{t:'Back and biceps',x:[E('pullup','Pull-up (or pulldown)',4,6,10,150,'reps','Log 0 kg for bodyweight pull-ups.'),E('csrow','Chest-supported row',3,8,10,150),E('straightarm','Straight-arm pulldown',2,12,15),E('inclinecurl','Incline dumbbell curl',3,8,12),E('hammer','Hammer curl',2,10,12)],a:[]},
-3:{t:'Legs, then shoulders',x:[E('squat','Squat',4,6,10,180),E('rdl','Romanian deadlift',3,8,10,150),E('calf','Calf raise',3,10,15),E('lateral','Lateral raise',4,12,20,60),E('reardelt','Rear delt fly',3,15,15,60)],a:[E('abwheel','Ab wheel',3,6,12,75,'reps','From the knees. Stop before your lower back arches.'),E('sideplank','Side plank, each side',2,30,45,60,'sec')]},
-4:{t:'Chest and triceps',x:[E('inclinedb','Incline dumbbell press',4,8,12,150),E('machpress','Machine press',3,8,12,120),E('lowfly','Low-to-high cable fly',3,12,15),E('cgpress','Close-grip press',3,8,10,150),E('pushdown','Triceps pushdown',2,12,15)],a:[]},
-5:{t:'Back and biceps',x:[E('widepull','Wide-grip pulldown',4,8,12,120),E('dbrow','One-arm dumbbell row',3,8,12,120),E('cablerow','Cable row',3,10,12,120),E('facepull','Face pull',2,15,15,60),E('cablecurl','Cable curl',3,10,15)],a:[E('dragon','Dragon flag',3,4,8,90,'reps','Lower for 3-5 sec. Bend the knees if your back arches.'),crunch,E('pallof','Pallof press, each side',2,10,12,60)]},
-6:{t:'Shoulders, then legs',x:[E('ohp','Overhead press',3,6,10,150),E('lateral','Lateral raise',4,12,20,60),E('legpress','Leg press',3,10,12,150),E('legcurl','Leg curl',3,10,15),E('calf','Calf raise',3,10,15)],a:[]},
-0:{t:'Rest day',x:[],a:[]}};
-// meals: id, name, when, kcal, protein, text
+  1:{t:'Chest and triceps',x:[E('inclinebb','Incline barbell press',4,6,10,150),E('flatdb','Flat dumbbell press',3,8,10,150),E('fly','Cable fly',3,12,15),E('pushdown','Triceps pushdown',3,10,15),E('ohext','Overhead triceps extension',2,10,15)],a:[crunch,E('legraise','Hanging leg raise',3,10,15,75,'reps','Curl the pelvis up at the top.')]},
+  2:{t:'Back and biceps',x:[E('pullup','Pull-up (or pulldown)',4,6,10,150,'reps','Log 0 kg for bodyweight pull-ups.'),E('csrow','Chest-supported row',3,8,10,150),E('straightarm','Straight-arm pulldown',2,12,15),E('inclinecurl','Incline dumbbell curl',3,8,12),E('hammer','Hammer curl',2,10,12)],a:[]},
+  3:{t:'Legs, then shoulders',x:[E('squat','Squat',4,6,10,180),E('rdl','Romanian deadlift',3,8,10,150),E('calf','Calf raise',3,10,15),E('lateral','Lateral raise',4,12,20,60),E('reardelt','Rear delt fly',3,15,15,60)],a:[E('abwheel','Ab wheel',3,6,12,75,'reps','From the knees. Stop before your lower back arches.'),E('sideplank','Side plank, each side',2,30,45,60,'sec')]},
+  4:{t:'Chest and triceps',x:[E('inclinedb','Incline dumbbell press',4,8,12,150),E('machpress','Machine press',3,8,12,120),E('lowfly','Low-to-high cable fly',3,12,15),E('cgpress','Close-grip press',3,8,10,150),E('pushdown','Triceps pushdown',2,12,15)],a:[]},
+  5:{t:'Back and biceps',x:[E('widepull','Wide-grip pulldown',4,8,12,120),E('dbrow','One-arm dumbbell row',3,8,12,120),E('cablerow','Cable row',3,10,12,120),E('facepull','Face pull',2,15,15,60),E('cablecurl','Cable curl',3,10,15)],a:[E('dragon','Dragon flag',3,4,8,90,'reps','Lower for 3-5 sec. Bend the knees if your back arches.'),crunch,E('pallof','Pallof press, each side',2,10,12,60)]},
+  6:{t:'Shoulders, then legs',x:[E('ohp','Overhead press',3,6,10,150),E('lateral','Lateral raise',4,12,20,60),E('legpress','Leg press',3,10,12,150),E('legcurl','Leg curl',3,10,15),E('calf','Calf raise',3,10,15)],a:[]},
+  0:{t:'Rest day',x:[],a:[]}
+};
+
+// ---------- nutrition plan (kcal, protein g, estimated carbs g, estimated fat g) ----------
 const PH={
-bulk:{n:'Lean bulk',len:'26 weeks',weeks:26,goal:'+0.7 to 1 kg a month',lo:.7,hi:1,m:[['bf','Breakfast',525,25],['lu','Lunch',820,49],['pre','Pre-workout',335,10],['post','Post-workout',360,18],['di','Dinner',540,39],['bed','Before bed',150,8]],
- s:{lu:'2 roti, 1 cup cooked rice, dal, sabzi, lemon',pre:'Tea, 30 g roasted peanuts, 1 banana. Eat 60-90 min before.',post:'250 g curd, 40 g roasted chana, 1 cup papaya',di:'2 roti, sabzi, salad'}},
-cut:{n:'Cut',len:'8-12 weeks',weeks:10,goal:'-0.3 to 0.5 kg a week',lo:-2.2,hi:-1.3,m:[['bf','Breakfast',575,36],['lu','Lunch',620,45],['pre','Pre-workout',245,6],['post','Post-workout',285,14],['di','Dinner',395,36],['bed','Before bed',150,8]],
- s:{lu:'2 roti, no rice, dal, sabzi, lemon',pre:'Tea, 15 g roasted peanuts, 1 banana. Eat 60-90 min before.',post:'250 g curd, 20 g roasted chana, 1 cup papaya',di:'1 roti, sabzi with 1 tsp less oil, salad'}},
-keep:{n:'Maintain',len:'4+ weeks',weeks:4,goal:'stable weight',lo:-.4,hi:.4,m:[['bf','Breakfast',525,25],['lu','Lunch',720,47],['pre','Pre-workout',335,10],['post','Post-workout',285,14],['di','Dinner',540,39],['bed','Before bed',150,8]],
- s:{lu:'2 roti, ½ cup cooked rice, dal, sabzi, lemon',pre:'Tea, 30 g roasted peanuts, 1 banana. Eat 60-90 min before.',post:'250 g curd, 20 g roasted chana, 1 cup papaya',di:'2 roti, sabzi, salad'}}};
-// dish of the day, with kcal and protein difference from the template
+  bulk:{n:'Lean bulk',len:'26 weeks',weeks:26,goal:'+0.7 to 1 kg a month',lo:.7,hi:1,
+    m:[['bf','Breakfast',525,25,68,17],['lu','Lunch',820,49,120,16],['pre','Pre-workout',335,10,38,16],['post','Post-workout',360,18,47,11],['di','Dinner',540,39,69,12],['bed','Before bed',150,8,12,8]],
+    s:{lu:'2 roti, 1 cup cooked rice, dal, sabzi, lemon',pre:'Tea, 30 g roasted peanuts, 1 banana. Eat 60-90 min before.',post:'250 g curd, 40 g roasted chana, 1 cup papaya',di:'2 roti, sabzi, salad'}},
+  cut:{n:'Cut',len:'8-12 weeks',weeks:10,goal:'-0.3 to 0.5 kg a week',lo:-2.2,hi:-1.3,
+    m:[['bf','Breakfast',575,36,69,17],['lu','Lunch',620,45,76,15],['pre','Pre-workout',245,6,37,8],['post','Post-workout',285,14,35,10],['di','Dinner',395,36,42,9],['bed','Before bed',150,8,12,8]],
+    s:{lu:'2 roti, no rice, dal, sabzi, lemon',pre:'Tea, 15 g roasted peanuts, 1 banana. Eat 60-90 min before.',post:'250 g curd, 20 g roasted chana, 1 cup papaya',di:'1 roti, sabzi with 1 tsp less oil, salad'}},
+  keep:{n:'Maintain',len:'4+ weeks',weeks:4,goal:'stable weight',lo:-.4,hi:.4,
+    m:[['bf','Breakfast',525,25,68,17],['lu','Lunch',720,47,98,16],['pre','Pre-workout',335,10,38,16],['post','Post-workout',285,14,35,10],['di','Dinner',540,39,69,12],['bed','Before bed',150,8,12,8]],
+    s:{lu:'2 roti, ½ cup cooked rice, dal, sabzi, lemon',pre:'Tea, 30 g roasted peanuts, 1 banana. Eat 60-90 min before.',post:'250 g curd, 20 g roasted chana, 1 cup papaya',di:'2 roti, sabzi, salad'}}
+};
+// [dish text, dk, dp, dc, df]
 const MENU={
-1:{bf:['3-egg bhurji, 2 roti',0,0],di:'Tandoori chicken'},
-2:{bf:['3 moong chilla',-60,-6],di:'Chicken curry'},
-3:{bf:['40 g oats in milk, 3 boiled eggs',25,5],di:'Chicken stir-fry'},
-4:{bf:['Bhurji of 1 egg and 3 whites, 2 roti',-95,-2],di:'Grilled chicken'},
-5:{bf:['2 moong chilla, 3 eggs',35,6],di:'Chicken curry'},
-6:{bf:['1 plate poha, 3-egg omelette',45,-1],di:'Tandoori chicken'},
-0:{bf:['4 idli, sambar, 3 eggs',90,6],di:'Chicken, any style'}};
-// lunch varies by day; big = lunch is light on protein, so dinner chicken goes up to 250 g
+  1:{bf:['3-egg bhurji, 2 roti',0,0,0,0],di:'Tandoori chicken',em:'🍳'},
+  2:{bf:['3 moong chilla',-60,-6,-4,-2],di:'Chicken curry',em:'🥞'},
+  3:{bf:['40 g oats in milk, 3 boiled eggs',25,5,-5,3],di:'Chicken stir-fry',em:'🫐'},
+  4:{bf:['Bhurji of 1 egg and 3 whites, 2 roti',-95,-2,0,-10],di:'Grilled chicken',em:'🍳'},
+  5:{bf:['2 moong chilla, 3 eggs',35,6,-10,5],di:'Chicken curry',em:'🥞'},
+  6:{bf:['1 plate poha, 3-egg omelette',45,-1,8,2],di:'Tandoori chicken',em:'🍋'},
+  0:{bf:['4 idli, sambar, 3 eggs',90,6,18,0],di:'Chicken, any style',em:'🍚'}
+};
 const LUNCH={
-chicken:{n:'Chicken',t:'Chicken, 200 g raw with bone, or 3-4 medium pieces',k:0,p:0,art:'curry'},
-egg:{n:'Egg',t:'2 eggs, curry or boiled',k:10,p:-18,art:'eggcurry',big:1},
-veg:{n:'Veg',t:'Rajma, chole or paneer, with 200 g curd',k:-45,p:-23,art:'rajma',big:1},
-fish:{n:'Fish',t:'Fish, 100 g cooked without bones',k:-35,p:-8,art:'fish'},
-mutton:{n:'Mutton',t:'Lean mutton, 100 g',k:35,p:-3,art:'curry'}};
+  chicken:{n:'Chicken',t:'Chicken, 200 g raw with bone, or 3-4 medium pieces',k:0,p:0,c:0,f:0,art:'curry',em:'🍗'},
+  egg:{n:'Egg',t:'2 eggs, curry or boiled',k:10,p:-18,c:2,f:8,art:'eggcurry',big:1,em:'🥚'},
+  veg:{n:'Veg',t:'Rajma, chole or paneer, with 200 g curd',k:-45,p:-23,c:12,f:0,art:'rajma',big:1,em:'🫘'},
+  fish:{n:'Fish',t:'Fish, 100 g cooked without bones',k:-35,p:-8,c:0,f:0,art:'fish',em:'🐟'},
+  mutton:{n:'Mutton',t:'Lean mutton, 100 g',k:35,p:-3,c:0,f:5,art:'curry',em:'🍖'}
+};
 const LDAY=['mutton','veg','egg','veg','egg','veg','chicken'];
-// one entry per food page. ing: [name, amount, unit, 1 = grows with the chicken portion]. src = INDB recipe it is based on
 const WET=[['Onion',75,'g'],['Tomato',75,'g'],['Garlic',3,'cloves'],['Ginger',8,'g']],DRY=[['Turmeric',.25,'tsp'],['Red chilli powder',.5,'tsp'],['Garam masala',.25,'tsp']],SALT=['Salt',.5,'tsp'],KOTH=['Coriander leaves','a few',''],BONE=['Chicken, raw, with bone, skinless',200,'g',1];
 const SAFE='Cut the thickest piece to the bone: no pink, and the juices run clear.';
+
+// COOK recipes: c=carbs(g), f=fat(g), em=emoji, d=short description
 const COOK={
-'egg-bhurji':{n:'Egg bhurji',g:'Breakfast',art:'egg',k:280,p:19,t:[5,7],src:'Scrambled egg',ing:[['Eggs',3,''],['Onion',40,'g'],['Tomato',40,'g'],['Green chilli',1,''],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp'],KOTH],how:['Chop the onion, tomato and chilli. Beat the eggs with salt.','Heat the oil and cook the onion for 2-3 minutes. Add tomato, chilli and turmeric and cook until soft.','Pour in the eggs and stir on medium-low until just set. Finish with coriander.'],w:['roti']},
-'light-bhurji':{n:'Light egg bhurji',g:'Breakfast',art:'egg',k:190,p:17,t:[5,7],ing:[['Whole egg',1,''],['Egg whites',3,''],['Onion',40,'g'],['Tomato',40,'g'],['Green chilli',1,''],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp'],KOTH],how:['Beat the egg and whites with salt.','Cook onion in the oil for 2-3 minutes. Add tomato, chilli and turmeric and cook until soft.','Add the eggs and stir on low. Whites dry out fast, so stop while still soft.'],w:['roti'],tip:'For days when lunch already has eggs.'},
-'moong-chilla':{n:'Moong chilla',g:'Breakfast',art:'chilla',k:360,p:18,q:3,u:'chilla',t:[10,12],ing:[['Split moong dal, raw',75,'g'],['Onion',30,'g'],['Green chilli',1,''],['Ginger',5,'g'],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.5,'tsp'],KOTH],how:['Soak the dal for 4 hours or overnight. Drain.','Grind with ginger, chilli, salt and turmeric and a little water to a pouring batter. Stir in onion and coriander.','Brush a hot tawa with a few drops of oil. Spread one ladle thin and cook 2 minutes a side.'],w:['boiled-egg'],tip:'The batter keeps 1 day in the fridge.'},
-'milk-oats':{n:'Oats in milk',g:'Breakfast',art:'oats',k:275,p:12,t:[2,6],src:'Oatmeal porridge',ing:[['Rolled oats',40,'g'],['Toned milk',200,'ml'],['Water',100,'ml'],['Cinnamon','a pinch',''],['Fruit, chopped','on top','']],how:['Simmer the oats in water and milk for 5-6 minutes, stirring.','Top with your fruit instead of adding sugar.'],w:['boiled-egg']},
-'poha':{n:'Poha',g:'Breakfast',art:'poha',k:255,p:6,t:[8,8],src:'Poha',ing:[['Thick poha',40,'g'],['Onion',30,'g'],['Potato',15,'g'],['Peanuts',10,'g'],['Green chilli',.5,''],['Curry leaves',6,''],['Mustard seeds',.25,'tsp'],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp'],['Lemon',.25,'']],how:['Rinse the poha, drain, and rest 5 minutes with salt and turmeric.','Heat the oil. Add mustard seeds, then peanuts, curry leaves and chilli.','Add onion and small potato cubes. Cover and cook until tender.','Fold in the poha, cover 2 minutes, then squeeze lemon over.'],w:['omelette']},
-'omelette':{n:'3-egg omelette',g:'Breakfast',art:'omelette',k:270,p:19,t:[4,4],src:'Plain omelette',ing:[['Eggs',3,''],['Onion',25,'g'],['Tomato',25,'g'],['Green chilli',.5,''],['Oil',1,'tsp'],['Salt and pepper','to taste',''],KOTH],how:['Beat the eggs with the chopped vegetables, salt and pepper.','Heat the oil on medium. Pour in, cook 2 minutes, fold and cook 1 minute more.'],w:['poha','roti']},
-'idli':{n:'Idli',g:'Breakfast',art:'idli',k:280,p:8,q:4,u:'idli',t:[15,12],src:'Idli',ing:[['Idli rice',60,'g'],['Urad dal',20,'g'],['Fenugreek seeds','a pinch',''],['Salt',.25,'tsp']],how:['Soak the rice and dal separately for 5-6 hours. Grind the dal fluffy and the rice slightly coarse. Mix.','Ferment 8-12 hours until it rises. Add salt.','Steam in greased moulds for 10-12 minutes. Rest 2 minutes before lifting out.'],w:['sambar','boiled-egg'],tip:'Shop-bought batter works: about 200 g makes 4 idli.'},
-'sambar':{n:'Sambar',g:'Breakfast',art:'sambar',k:130,p:6,t:[10,25],src:'Sambar',ing:[['Toor dal, raw',25,'g'],['Mixed vegetables: brinjal, drumstick, bhindi',50,'g'],['Tomato',15,'g'],['Onion',15,'g'],['Tamarind',5,'g'],['Sambar powder',1,'tsp'],['Turmeric',.25,'tsp'],['Mustard seeds',.25,'tsp'],['Curry leaves',4,''],['Oil',.5,'tsp'],SALT],how:['Pressure cook the dal with turmeric until soft. Mash.','Simmer the vegetables in tamarind water with sambar powder until tender.','Add the dal, simmer 5 minutes, then pour over the mustard and curry leaves crackled in oil.'],w:['idli'],tip:'No coconut paste, to keep it light.'},
-'boiled-egg':{n:'Boiled eggs',g:'Breakfast',art:'boiled',k:215,p:18,q:3,u:'eggs',t:[1,10],src:'Boiled egg',ing:[['Eggs',3,''],['Salt and pepper','to taste','']],how:['Lower the eggs into boiling water and cook 9-10 minutes.','Cool in cold water, then peel.'],w:['moong-chilla','milk-oats']},
-'chicken-curry':{n:'Chicken curry',g:'Mains',art:'curry',k:265,p:31,m:1,t:[10,30],src:'Chicken curry',ing:[BONE,...WET,['Curd',2,'tsp'],['Coriander powder',1,'tsp'],['Cumin seeds',.25,'tsp'],...DRY,['Bay leaf',1,''],['Oil',1,'tsp'],SALT,KOTH],how:['Heat the oil. Add cumin and bay leaf, then onion, and cook until brown. Add splashes of water instead of more oil.','Add ginger, garlic, powders and tomato. Cook until thick.','Add chicken and salt and stir on high for 4-5 minutes. Stir in the curd on low.','Add ½ cup of water, cover, and simmer 20-25 minutes.',SAFE],w:['roti','rice','sabzi'],tip:'Cook 3 portions at once. Keeps 2 days in the fridge.'},
-'tandoori-chicken':{n:'Tandoori chicken',g:'Mains',art:'tandoori',k:235,p:32,m:1,t:[10,35],src:'Tandoori chicken',ing:[BONE,['Thick curd',50,'g'],['Ginger-garlic paste',2,'tsp'],['Lemon juice',2,'tsp'],['Kashmiri chilli powder',1,'tsp'],['Turmeric',.25,'tsp'],['Cumin powder',.25,'tsp'],['Garam masala',.5,'tsp'],['Kasuri methi',.5,'tsp'],['Oil',1,'tsp'],SALT],how:['Cut deep slits in the chicken. Rub with lemon and salt.','Mix everything else, coat the chicken, and marinate in the fridge for 4 hours or overnight.','Oven: 220°C for 30-35 minutes, turning once. Air fryer: 190°C for 20-25 minutes.',SAFE],w:['roti','salad','sabzi']},
-'chicken-stir-fry':{n:'Chicken stir-fry',g:'Mains',art:'stirfry',k:245,p:31,m:1,t:[10,18],ing:[BONE,['Capsicum',75,'g'],['Onion',50,'g'],['Beans or carrot',50,'g'],['Garlic',4,'cloves'],['Black pepper',.5,'tsp'],['Soy sauce',2,'tsp'],['Vinegar',1,'tsp'],['Oil',1,'tsp']],how:['Ask the butcher for small pieces. Cook the chicken covered with pepper and 3 tbsp water for 12-15 minutes.','Uncover, raise the heat and let the water dry off.','Add oil, garlic and vegetables. Toss on high for 3 minutes.','Add soy sauce and vinegar. No extra salt; soy sauce is salty.',SAFE],w:['roti','salad']},
-'grilled-chicken':{n:'Grilled chicken',g:'Mains',art:'tandoori',k:220,p:31,m:1,t:[10,25],ing:[BONE,['Curd',30,'g'],['Garlic',3,'cloves'],['Lemon juice',1,'tbsp'],['Black pepper',.5,'tsp'],['Jeera powder',.5,'tsp'],['Oil',1,'tsp'],SALT],how:['Mix the marinade, coat the chicken and keep in the fridge for 1 hour or more.','Cook on a covered grill pan on medium for 22-25 minutes, turning every 5 minutes.',SAFE],w:['roti','sabzi','salad']},
-'egg-curry':{n:'Egg curry',g:'Mains',art:'eggcurry',k:225,p:14,t:[10,18],src:'Egg curry',ing:[['Eggs',2,''],['Onion',50,'g'],['Tomato',60,'g'],['Garlic',2,'cloves'],['Ginger',4,'g'],['Coriander powder',1,'tsp'],...DRY,['Oil',1,'tsp'],SALT,KOTH],how:['Boil the eggs for 10 minutes and peel.','Brown the onion in the oil. Add ginger, garlic, powders and tomato, and cook until thick.','Add ½ cup of water, simmer 5 minutes, add the halved eggs and warm through.'],w:['roti','rice','dal'],tip:'For cooking at home. Canteen gravy may carry more oil.'},
-'rajma':{n:'Rajma',g:'Mains',art:'rajma',k:180,p:8,t:[10,40],src:'Rajmah curry',ing:[['Rajma, raw',30,'g'],['Onion',30,'g'],['Tomato',50,'g'],['Garlic',2,'cloves'],['Ginger',4,'g'],...DRY,['Oil',1,'tsp'],SALT,KOTH],how:['Soak the rajma overnight. Throw away the soaking water.','Pressure cook in fresh water until completely soft, about 20-25 minutes. Never eat it firm: undercooked rajma can make you ill.','Brown the onion, add ginger, garlic, powders and tomato, and cook until thick.','Add the rajma with its cooking water and simmer 10 minutes.'],w:['rice','roti','salad'],tip:'Have 200 g of plain curd with it for another 7 g of protein.'},
-'fish-curry':{n:'Fish curry',g:'Mains',art:'fish',k:210,p:23,t:[10,15],src:'Fish curry',ing:[['Fish, raw, without bones',125,'g'],['Onion',50,'g'],['Tomato',50,'g'],['Garlic',2,'cloves'],['Ginger',4,'g'],...DRY,['Oil',1,'tsp'],['Lemon',.5,''],SALT],how:['Rub the fish with turmeric, lemon and salt for 10 minutes.','Cook the onion in the oil, add ginger, garlic, powders and tomato, and cook until thick.','Add ½ cup of water and bring to a simmer. Slide in the fish and cook 6-8 minutes without stirring, until it flakes.'],w:['rice','roti'],tip:'Limit surmai to about once a week.'},
-'mutton-curry':{n:'Mutton curry',g:'Mains',art:'curry',k:280,p:27,t:[10,45],src:'Mutton korma',ing:[['Lean mutton, raw, boneless',130,'g'],['Onion',60,'g'],['Curd',30,'g'],['Garlic',3,'cloves'],['Ginger',10,'g'],['Coriander powder',1,'tsp'],...DRY,['Oil',1,'tsp'],SALT],how:['Trim the visible fat. Marinate in curd, salt and half the ginger-garlic for 30 minutes.','Brown the onion in the oil. Add the rest of the ginger-garlic, powders and mutton, and stir for 8 minutes.','Add ½ cup of water and pressure cook for about 25 minutes, until tender. Skim off the fat on top.'],w:['roti','rice','salad'],tip:'With bone, buy about 180-200 g raw. No cream in this version.'},
-'chai-peanuts':{n:'Chai, peanuts and banana',g:'Snacks',art:'pre',k:335,p:10,t:[1,5],src:'Hot tea',ing:[['Roasted peanuts',30,'g'],['Banana',1,''],['Toned milk',75,'ml'],['Water',100,'ml'],['Tea leaves',1,'tsp'],['Sugar',1,'tsp']],how:['Boil the tea leaves in water for 2 minutes. Add milk and sugar and bring back to the boil. Strain.','Eat 60-90 minutes before training.'],w:['curd-bowl'],tip:'In the cut, halve the peanuts to 15 g.'},
-'curd-bowl':{n:'Curd, chana and papaya',g:'Snacks',art:'post',k:360,p:18,t:[5,0],ing:[['Plain curd',250,'g'],['Roasted chana',40,'g'],['Papaya',150,'g'],['Roasted jeera powder','a pinch','']],how:['Cut the papaya into cubes.','Spoon the curd into a bowl. Add papaya and jeera, and top with chana just before eating so it stays crisp.'],w:['chai-peanuts'],tip:'In the cut, halve the chana to 20 g.'},
-'milk':{n:'Warm milk',g:'Snacks',art:'bed',k:150,p:8,t:[1,4],ing:[['Toned milk',250,'ml'],['Turmeric or cardamom','a pinch','']],how:['Warm the milk. Skip the sugar.'],w:['curd-bowl']},
-'roti':{n:'Roti',g:'Sides',art:'plus',k:200,p:6,q:2,u:'roti',t:[10,6],src:'Chapati',ing:[['Whole wheat atta',60,'g'],['Water',35,'ml'],['Salt','a pinch','']],how:['Knead a soft dough and rest it 15 minutes.','Roll thin. Cook on a hot tawa until spots appear, flip, then puff on the flame.'],w:['chicken-curry','sabzi'],tip:'No ghee on top. 1 tsp adds about 45 kcal.'},
-'rice':{n:'Rice',g:'Sides',art:'rice',k:200,p:4,t:[2,15],ing:[['Rice, raw',55,'g'],['Water',130,'ml'],['Salt','a pinch','']],how:['Rinse the rice until the water is nearly clear.','Cook covered on low for 12 minutes, then rest 5 minutes. Makes about 1 cup.'],w:['dal','chicken-curry']},
-'dal':{n:'Moong dal',g:'Sides',art:'dal',k:130,p:7,t:[3,20],src:'Washed moong dal',ing:[['Moong dal, raw',30,'g'],['Water',240,'ml'],['Turmeric',.25,'tsp'],['Cumin seeds',.25,'tsp'],['Red chilli powder',.25,'tsp'],['Garlic',2,'cloves'],['Oil',.5,'tsp'],SALT],how:['Boil the dal with turmeric and salt until soft, 15-20 minutes.','Heat the oil. Add cumin and garlic, take off the heat, add chilli powder and pour over the dal.'],w:['rice','roti']},
-'sabzi':{n:'Sabzi',g:'Sides',art:'sabzi',k:100,p:3,t:[8,12],ing:[['Any vegetable: palak, bhindi, gobi, beans, lauki',150,'g'],['Onion',30,'g'],['Cumin seeds',.25,'tsp'],['Turmeric',.25,'tsp'],['Red chilli powder',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp']],how:['Heat the oil, add cumin, then onion for 2 minutes.','Add the vegetable, powders and salt. Cover on low until tender, adding splashes of water, not oil.'],w:['roti','dal'],tip:'Use palak or methi 3-4 times a week.'},
-'salad':{n:'Kachumber salad',g:'Sides',art:'salad',k:30,p:1,t:[5,0],ing:[['Cucumber',75,'g'],['Tomato',50,'g'],['Onion',20,'g'],['Lemon',.5,''],['Salt','a pinch',''],KOTH],how:['Wash and chop everything small.','Add lemon and salt just before eating.'],w:['tandoori-chicken','rajma']}};
+  'egg-bhurji':{n:'Egg bhurji',em:'🍳',g:'Breakfast',art:'egg',k:280,p:19,c:8,f:19,t:[5,7],src:'Scrambled egg',d:'Spiced Indian scrambled eggs cooked gently with onion, tomato, green chilli and turmeric for a fast high-protein morning.',ing:[['Eggs',3,''],['Onion',40,'g'],['Tomato',40,'g'],['Green chilli',1,''],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp'],KOTH],how:['Chop the onion, tomato and chilli. Beat the eggs with salt.','Heat the oil and cook the onion for 2-3 minutes. Add tomato, chilli and turmeric and cook until soft.','Pour in the eggs and stir on medium-low until just set. Finish with coriander.'],w:['roti']},
+  'light-bhurji':{n:'Light egg bhurji',em:'🥚',g:'Breakfast',art:'egg',k:190,p:17,c:8,f:10,t:[5,7],d:'Lean egg white and whole egg bhurji designed for days when lunch already includes eggs.',ing:[['Whole egg',1,''],['Egg whites',3,''],['Onion',40,'g'],['Tomato',40,'g'],['Green chilli',1,''],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp'],KOTH],how:['Beat the egg and whites with salt.','Cook onion in the oil for 2-3 minutes. Add tomato, chilli and turmeric and cook until soft.','Add the eggs and stir on low. Whites dry out fast, so stop while still soft.'],w:['roti'],tip:'For days when lunch already has eggs.'},
+  'moong-chilla':{n:'Moong chilla',em:'🥞',g:'Breakfast',art:'chilla',k:360,p:18,c:50,f:9,q:3,u:'chilla',t:[10,12],d:'Crisp golden savoury pancakes blended from soaked split moong dal, ginger and green chilli.',ing:[['Split moong dal, raw',75,'g'],['Onion',30,'g'],['Green chilli',1,''],['Ginger',5,'g'],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.5,'tsp'],KOTH],how:['Soak the dal for 4 hours or overnight. Drain.','Grind with ginger, chilli, salt and turmeric and a little water to a pouring batter. Stir in onion and coriander.','Brush a hot tawa with a few drops of oil. Spread one ladle thin and cook 2 minutes a side.'],w:['boiled-egg'],tip:'The batter keeps 1 day in the fridge.'},
+  'milk-oats':{n:'Oats in milk',em:'🫐',g:'Breakfast',art:'oats',k:275,p:12,c:40,f:7,t:[2,6],src:'Oatmeal porridge',d:'Warm and wholesome breakfast made from rolled oats simmered until creamy, topped with fresh fruit for natural sweetness.',ing:[['Rolled oats',40,'g'],['Toned milk',200,'ml'],['Water',100,'ml'],['Cinnamon','a pinch',''],['Fruit, chopped','on top','']],how:['Simmer the oats in water and milk for 5-6 minutes, stirring.','Top with your fruit instead of adding sugar.'],w:['boiled-egg']},
+  'poha':{n:'Poha',em:'🍋',g:'Breakfast',art:'poha',k:255,p:6,c:38,f:9,t:[8,8],src:'Poha',d:'Light flattened rice tossed with mustard seeds, roasted peanuts, tender potato and fresh lemon juice.',ing:[['Thick poha',40,'g'],['Onion',30,'g'],['Potato',15,'g'],['Peanuts',10,'g'],['Green chilli',.5,''],['Curry leaves',6,''],['Mustard seeds',.25,'tsp'],['Turmeric',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp'],['Lemon',.25,'']],how:['Rinse the poha, drain, and rest 5 minutes with salt and turmeric.','Heat the oil. Add mustard seeds, then peanuts, curry leaves and chilli.','Add onion and small potato cubes. Cover and cook until tender.','Fold in the poha, cover 2 minutes, then squeeze lemon over.'],w:['omelette']},
+  'omelette':{n:'3-egg omelette',em:'🍳',g:'Breakfast',art:'omelette',k:270,p:19,c:5,f:19,t:[4,4],src:'Plain omelette',d:'Fluffy three-egg omelette folded with finely chopped onion, tomato and green chilli.',ing:[['Eggs',3,''],['Onion',25,'g'],['Tomato',25,'g'],['Green chilli',.5,''],['Oil',1,'tsp'],['Salt and pepper','to taste',''],KOTH],how:['Beat the eggs with the chopped vegetables, salt and pepper.','Heat the oil on medium. Pour in, cook 2 minutes, fold and cook 1 minute more.'],w:['poha','roti']},
+  'idli':{n:'Idli',em:'🍚',g:'Breakfast',art:'idli',k:280,p:8,c:58,f:1,q:4,u:'idli',t:[15,12],src:'Idli',d:'Soft steamed fermented rice and lentil cakes that are easy on digestion and great for clean morning carbs.',ing:[['Idli rice',60,'g'],['Urad dal',20,'g'],['Fenugreek seeds','a pinch',''],['Salt',.25,'tsp']],how:['Soak the rice and dal separately for 5-6 hours. Grind the dal fluffy and the rice slightly coarse. Mix.','Ferment 8-12 hours until it rises. Add salt.','Steam in greased moulds for 10-12 minutes. Rest 2 minutes before lifting out.'],w:['sambar','boiled-egg'],tip:'Shop-bought batter works: about 200 g makes 4 idli.'},
+  'sambar':{n:'Sambar',em:'🥣',g:'Breakfast',art:'sambar',k:130,p:6,c:19,f:3,t:[10,25],src:'Sambar',d:'Tangy lentil and vegetable stew simmered with tamarind and sambar spices, kept light without coconut paste.',ing:[['Toor dal, raw',25,'g'],['Mixed vegetables: brinjal, drumstick, bhindi',50,'g'],['Tomato',15,'g'],['Onion',15,'g'],['Tamarind',5,'g'],['Sambar powder',1,'tsp'],['Turmeric',.25,'tsp'],['Mustard seeds',.25,'tsp'],['Curry leaves',4,''],['Oil',.5,'tsp'],SALT],how:['Pressure cook the dal with turmeric until soft. Mash.','Simmer the vegetables in tamarind water with sambar powder until tender.','Add the dal, simmer 5 minutes, then pour over the mustard and curry leaves crackled in oil.'],w:['idli'],tip:'No coconut paste, to keep it light.'},
+  'boiled-egg':{n:'Boiled eggs',em:'🥚',g:'Breakfast',art:'boiled',k:215,p:18,c:2,f:15,q:3,u:'eggs',t:[1,10],src:'Boiled egg',d:'Simple hard-boiled eggs for effortless portable protein alongside oats, idli or chilla.',ing:[['Eggs',3,''],['Salt and pepper','to taste','']],how:['Lower the eggs into boiling water and cook 9-10 minutes.','Cool in cold water, then peel.'],w:['moong-chilla','milk-oats']},
+  'chicken-curry':{n:'Chicken curry',em:'🍛',g:'Mains',art:'curry',k:265,p:31,c:9,f:11,m:1,t:[10,30],src:'Chicken curry',d:'Classic home-style chicken simmered in a lean tomato-onion masala with just one teaspoon of oil.',ing:[BONE,...WET,['Curd',2,'tsp'],['Coriander powder',1,'tsp'],['Cumin seeds',.25,'tsp'],...DRY,['Bay leaf',1,''],['Oil',1,'tsp'],SALT,KOTH],how:['Heat the oil. Add cumin and bay leaf, then onion, and cook until brown. Add splashes of water instead of more oil.','Add ginger, garlic, powders and tomato. Cook until thick.','Add chicken and salt and stir on high for 4-5 minutes. Stir in the curd on low.','Add ½ cup of water, cover, and simmer 20-25 minutes.',SAFE],w:['roti','rice','sabzi'],tip:'Cook 3 portions at once. Keeps 2 days in the fridge.'},
+  'tandoori-chicken':{n:'Tandoori chicken',em:'🍗',g:'Mains',art:'tandoori',k:235,p:32,c:6,f:9,m:1,t:[10,35],src:'Tandoori chicken',d:'Smoky yogurt-marinated chicken roasted crisp in the oven or air fryer for maximum protein per calorie.',ing:[BONE,['Thick curd',50,'g'],['Ginger-garlic paste',2,'tsp'],['Lemon juice',2,'tsp'],['Kashmiri chilli powder',1,'tsp'],['Turmeric',.25,'tsp'],['Cumin powder',.25,'tsp'],['Garam masala',.5,'tsp'],['Kasuri methi',.5,'tsp'],['Oil',1,'tsp'],SALT],how:['Cut deep slits in the chicken. Rub with lemon and salt.','Mix everything else, coat the chicken, and marinate in the fridge for 4 hours or overnight.','Oven: 220°C for 30-35 minutes, turning once. Air fryer: 190°C for 20-25 minutes.',SAFE],w:['roti','salad','sabzi']},
+  'chicken-stir-fry':{n:'Chicken stir-fry',em:'🥘',g:'Mains',art:'stirfry',k:245,p:31,c:11,f:8,m:1,t:[10,18],d:'Quick high-heat toss of tender chicken, capsicum, onion, garlic and crisp vegetables with soy and vinegar.',ing:[BONE,['Capsicum',75,'g'],['Onion',50,'g'],['Beans or carrot',50,'g'],['Garlic',4,'cloves'],['Black pepper',.5,'tsp'],['Soy sauce',2,'tsp'],['Vinegar',1,'tsp'],['Oil',1,'tsp']],how:['Ask the butcher for small pieces. Cook the chicken covered with pepper and 3 tbsp water for 12-15 minutes.','Uncover, raise the heat and let the water dry off.','Add oil, garlic and vegetables. Toss on high for 3 minutes.','Add soy sauce and vinegar. No extra salt; soy sauce is salty.',SAFE],w:['roti','salad']},
+  'grilled-chicken':{n:'Grilled chicken',em:'🔥',g:'Mains',art:'tandoori',k:220,p:31,c:4,f:8,m:1,t:[10,25],d:'Juicy lemon-pepper grilled chicken marinated in curd and garlic, ideal for clean evening dinners.',ing:[BONE,['Curd',30,'g'],['Garlic',3,'cloves'],['Lemon juice',1,'tbsp'],['Black pepper',.5,'tsp'],['Jeera powder',.5,'tsp'],['Oil',1,'tsp'],SALT],how:['Mix the marinade, coat the chicken and keep in the fridge for 1 hour or more.','Cook on a covered grill pan on medium for 22-25 minutes, turning every 5 minutes.',SAFE],w:['roti','sabzi','salad']},
+  'egg-curry':{n:'Egg curry',em:'🥚',g:'Mains',art:'eggcurry',k:225,p:14,c:9,f:15,t:[10,18],src:'Egg curry',d:'Boiled eggs nestled in a light spiced onion-tomato gravy without heavy cream or excess oil.',ing:[['Eggs',2,''],['Onion',50,'g'],['Tomato',60,'g'],['Garlic',2,'cloves'],['Ginger',4,'g'],['Coriander powder',1,'tsp'],...DRY,['Oil',1,'tsp'],SALT,KOTH],how:['Boil the eggs for 10 minutes and peel.','Brown the onion in the oil. Add ginger, garlic, powders and tomato, and cook until thick.','Add ½ cup of water, simmer 5 minutes, add the halved eggs and warm through.'],w:['roti','rice','dal'],tip:'For cooking at home. Canteen gravy may carry more oil.'},
+  'rajma':{n:'Rajma',em:'🫘',g:'Mains',art:'rajma',k:180,p:8,c:26,f:5,t:[10,40],src:'Rajmah curry',d:'Comforting red kidney bean curry rich in slow-digesting carbs and fibre. Pair with curd for extra protein.',ing:[['Rajma, raw',30,'g'],['Onion',30,'g'],['Tomato',50,'g'],['Garlic',2,'cloves'],['Ginger',4,'g'],...DRY,['Oil',1,'tsp'],SALT,KOTH],how:['Soak the rajma overnight. Throw away the soaking water.','Pressure cook in fresh water until completely soft, about 20-25 minutes. Never eat it firm: undercooked rajma can make you ill.','Brown the onion, add ginger, garlic, powders and tomato, and cook until thick.','Add the rajma with its cooking water and simmer 10 minutes.'],w:['rice','roti','salad'],tip:'Have 200 g of plain curd with it for another 7 g of protein.'},
+  'fish-curry':{n:'Fish curry',em:'🐟',g:'Mains',art:'fish',k:210,p:23,c:6,f:10,t:[10,15],src:'Fish curry',d:'Delicate flaky fish poached in a tangy turmeric-lemon and tomato broth for omega-3s and lean protein.',ing:[['Fish, raw, without bones',125,'g'],['Onion',50,'g'],['Tomato',50,'g'],['Garlic',2,'cloves'],['Ginger',4,'g'],...DRY,['Oil',1,'tsp'],['Lemon',.5,''],SALT],how:['Rub the fish with turmeric, lemon and salt for 10 minutes.','Cook the onion in the oil, add ginger, garlic, powders and tomato, and cook until thick.','Add ½ cup of water and bring to a simmer. Slide in the fish and cook 6-8 minutes without stirring, until it flakes.'],w:['rice','roti'],tip:'Limit surmai to about once a week.'},
+  'mutton-curry':{n:'Mutton curry',em:'🍖',g:'Mains',art:'curry',k:280,p:27,c:6,f:16,t:[10,45],src:'Mutton korma',d:'Pressure-cooked lean mutton marinated in curd and ginger-garlic with no cream added.',ing:[['Lean mutton, raw, boneless',130,'g'],['Onion',60,'g'],['Curd',30,'g'],['Garlic',3,'cloves'],['Ginger',10,'g'],['Coriander powder',1,'tsp'],...DRY,['Oil',1,'tsp'],SALT],how:['Trim the visible fat. Marinate in curd, salt and half the ginger-garlic for 30 minutes.','Brown the onion in the oil. Add the rest of the ginger-garlic, powders and mutton, and stir for 8 minutes.','Add ½ cup of water and pressure cook for about 25 minutes, until tender. Skim off the fat on top.'],w:['roti','rice','salad'],tip:'With bone, buy about 180-200 g raw. No cream in this version.'},
+  'chai-peanuts':{n:'Chai, peanuts & banana',em:'🍌',g:'Snacks',art:'pre',k:335,p:10,c:38,f:16,t:[1,5],src:'Hot tea',d:'Classic pre-workout combo delivering quick carbs from banana and steady energy from roasted peanuts.',ing:[['Roasted peanuts',30,'g'],['Banana',1,''],['Toned milk',75,'ml'],['Water',100,'ml'],['Tea leaves',1,'tsp'],['Sugar',1,'tsp']],how:['Boil the tea leaves in water for 2 minutes. Add milk and sugar and bring back to the boil. Strain.','Eat 60-90 minutes before training.'],w:['curd-bowl'],tip:'In the cut, halve the peanuts to 15 g.'},
+  'curd-bowl':{n:'Curd, chana & papaya',em:'🥭',g:'Snacks',art:'post',k:360,p:18,c:47,f:11,t:[5,0],d:'Refreshing post-workout recovery bowl balancing probiotic curd, crunchy roasted chana and sweet papaya.',ing:[['Plain curd',250,'g'],['Roasted chana',40,'g'],['Papaya',150,'g'],['Roasted jeera powder','a pinch','']],how:['Cut the papaya into cubes.','Spoon the curd into a bowl. Add papaya and jeera, and top with chana just before eating so it stays crisp.'],w:['chai-peanuts'],tip:'In the cut, halve the chana to 20 g.'},
+  'milk':{n:'Warm milk',em:'🥛',g:'Snacks',art:'bed',k:150,p:8,c:12,f:8,t:[1,4],d:'Calming unsweetened toned milk with a pinch of turmeric or cardamom before sleep.',ing:[['Toned milk',250,'ml'],['Turmeric or cardamom','a pinch','']],how:['Warm the milk. Skip the sugar.'],w:['curd-bowl']},
+  'roti':{n:'Roti',em:'🫓',g:'Sides',art:'plus',k:200,p:6,c:40,f:2,q:2,u:'roti',t:[10,6],src:'Chapati',d:'Thin whole-wheat flatbreads puffed directly over the flame without ghee.',ing:[['Whole wheat atta',60,'g'],['Water',35,'ml'],['Salt','a pinch','']],how:['Knead a soft dough and rest it 15 minutes.','Roll thin. Cook on a hot tawa until spots appear, flip, then puff on the flame.'],w:['chicken-curry','sabzi'],tip:'No ghee on top. 1 tsp adds about 45 kcal.'},
+  'rice':{n:'Rice',em:'🍚',g:'Sides',art:'rice',k:200,p:4,c:44,f:1,t:[2,15],d:'Fluffy steamed white rice rinsed clear for light, quick-digesting energy.',ing:[['Rice, raw',55,'g'],['Water',130,'ml'],['Salt','a pinch','']],how:['Rinse the rice until the water is nearly clear.','Cook covered on low for 12 minutes, then rest 5 minutes. Makes about 1 cup.'],w:['dal','chicken-curry']},
+  'dal':{n:'Moong dal',em:'🥣',g:'Sides',art:'dal',k:130,p:7,c:20,f:2,t:[3,20],src:'Washed moong dal',d:'Gentle yellow moong dal finished with a fragrant cumin-garlic tadka.',ing:[['Moong dal, raw',30,'g'],['Water',240,'ml'],['Turmeric',.25,'tsp'],['Cumin seeds',.25,'tsp'],['Red chilli powder',.25,'tsp'],['Garlic',2,'cloves'],['Oil',.5,'tsp'],SALT],how:['Boil the dal with turmeric and salt until soft, 15-20 minutes.','Heat the oil. Add cumin and garlic, take off the heat, add chilli powder and pour over the dal.'],w:['rice','roti']},
+  'sabzi':{n:'Sabzi',em:'🥦',g:'Sides',art:'sabzi',k:100,p:3,c:11,f:5,t:[8,12],d:'Lightly cooked seasonal vegetables or leafy greens steamed in splashes of water with minimal oil.',ing:[['Any vegetable: palak, bhindi, gobi, beans, lauki',150,'g'],['Onion',30,'g'],['Cumin seeds',.25,'tsp'],['Turmeric',.25,'tsp'],['Red chilli powder',.25,'tsp'],['Oil',1,'tsp'],['Salt',.25,'tsp']],how:['Heat the oil, add cumin, then onion for 2 minutes.','Add the vegetable, powders and salt. Cover on low until tender, adding splashes of water, not oil.'],w:['roti','dal'],tip:'Use palak or methi 3-4 times a week.'},
+  'salad':{n:'Kachumber salad',em:'🥗',g:'Sides',art:'salad',k:30,p:1,c:6,f:0,t:[5,0],d:'Crisp chopped cucumber, tomato and onion tossed with bright lemon juice just before serving.',ing:[['Cucumber',75,'g'],['Tomato',50,'g'],['Onion',20,'g'],['Lemon',.5,''],['Salt','a pinch',''],KOTH],how:['Wash and chop everything small.','Add lemon and salt just before eating.'],w:['tandoori-chicken','rajma']}
+};
 const PAGE={bf:['idli','egg-bhurji','moong-chilla','milk-oats','light-bhurji','moong-chilla','poha'],di:['chicken-curry','tandoori-chicken','chicken-curry','chicken-stir-fry','grilled-chicken','chicken-curry','tandoori-chicken'],pre:'chai-peanuts',post:'curd-bowl',bed:'milk',plus:'roti',lu:{chicken:'chicken-curry',egg:'egg-curry',veg:'rajma',fish:'fish-curry',mutton:'mutton-curry'}};
-const TINT={Breakfast:'butter',Mains:'peach',Snacks:'lilac',Sides:'hero'};
+const TINT={Breakfast:'tint-amber',Mains:'tint-peach',Snacks:'tint-lilac',Sides:'tint-mint'};
 const TESTS=['Vitamin D','Vitamin B12','Haemoglobin and ferritin','Lipid profile','HbA1c','Creatinine'];
 const WATER=14;
 
-// ---------- state: one record per day / weigh-in / settings, newest edit wins ----------
-let S={},view='today',cur,undo=null,trainDay=null,formRef=null,fk='',fm='',fn=1,fc=200,from={v:'diet',y:0};
+// Ingredient emoji helper for crisp mockup-style rows
+const ingEmo=n=>{
+  const s=n.toLowerCase();
+  if(s.includes('egg'))return '🥚';
+  if(s.includes('chicken')||s.includes('mutton'))return '🍗';
+  if(s.includes('fish'))return '🐟';
+  if(s.includes('oat'))return '🥣';
+  if(s.includes('milk'))return '🥛';
+  if(s.includes('curd'))return '🫙';
+  if(s.includes('fruit')||s.includes('berries'))return '🫐';
+  if(s.includes('banana'))return '🍌';
+  if(s.includes('papaya'))return '🥭';
+  if(s.includes('honey')||s.includes('sugar'))return '🍯';
+  if(s.includes('onion'))return '🧅';
+  if(s.includes('tomato'))return '🍅';
+  if(s.includes('garlic'))return '🧄';
+  if(s.includes('ginger'))return '🫚';
+  if(s.includes('lemon'))return '🍋';
+  if(s.includes('chilli')||s.includes('capsicum'))return '🌶️';
+  if(s.includes('coriander')||s.includes('curry leaves')||s.includes('vegetable')||s.includes('beans')||s.includes('cucumber'))return '🌿';
+  if(s.includes('oil'))return '🫒';
+  if(s.includes('peanut')||s.includes('chana'))return '🥜';
+  if(s.includes('rice')||s.includes('poha'))return '🍚';
+  if(s.includes('dal')||s.includes('rajma'))return '🫘';
+  if(s.includes('atta'))return '🌾';
+  if(s.includes('water'))return '💧';
+  if(s.includes('tea'))return '🍵';
+  if(s.includes('salt')||s.includes('pepper')||s.includes('turmeric')||s.includes('cumin')||s.includes('masala')||s.includes('powder')||s.includes('cinnamon')||s.includes('seed'))return '🧂';
+  if(s.includes('potato'))return '🥔';
+  return '🍽️';
+};
+
+// ---------- state ----------
+let S={},view='today',cur,undo=null,trainDay=null,formRef=null;
+let fk='',fm='',fn=1,fc=200,from={v:'today',y:0};
+let statRange='week',statPick=null,trackerTab='workout',recFilter='All',heroSlide=0;
+let accOpen={dir:false,ing:true},shut={};
+
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
@@ -236,263 +804,1155 @@ const gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const nice=(s,o={day:'numeric',month:'short'})=>dt(s).toLocaleDateString('en-IN',o);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const rec=k=>S[k]&&!S[k].del?S[k]:{};
-const sett=()=>({phase:'bulk',adj:0,start:'',adjDate:'',tests:{},...rec('settings')});
+const sett=()=>({phase:'bulk',adj:0,start:'',adjDate:'',tests:{},favs:{},name:'Physique Tracker',avatar:'😊',theme:'light',...rec('settings')});
 const day=d=>({meals:{},ex:{},extra:[],water:0,...rec('day-'+d)});
-const ldef=w=>sett().lunch?.[w]||LDAY[w],ltype=d=>{const t=day(d).lunch;return LUNCH[t]?t:ldef(dt(d).getDay())},dish=(w,l)=>MENU[w].di+', '+(LUNCH[l].big?250:200)+' g raw with bone';
+const ldef=w=>sett().lunch?.[w]||LDAY[w];
+const ltype=d=>{const t=day(d).lunch;return LUNCH[t]?t:ldef(dt(d).getDay())};
+const dish=(w,l)=>MENU[w].di+', '+(LUNCH[l].big?250:200)+' g raw with bone';
 const all=p=>Object.values(S).filter(r=>r&&!r.del&&r.k.startsWith(p)&&/^\d{4}-\d\d-\d\d$/.test(r.date)).sort((a,b)=>a.date<b.date?-1:1);
-let DB=null,base='',timerSync=0,busy=false;const pending=new Set();
-const status=t=>$('sub').textContent=t;
+const greeting=()=>{const h=new Date().getHours();return h<12?'Good Morning 👋':h<17?'Good Afternoon ☀️':'Good Evening 🌙'};
+
+const applyTheme=()=>{
+  const th=sett().theme||'light';
+  document.documentElement.dataset.theme=th;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',th==='dark'?'#121316':'#F6F7F9');
+};
+
+let DB=null,base='',timerSync=0,busy=false,syncStatus='Saved on this device';
+const pending=new Set();
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
-function put(k,data){S[k]={...clone(data),k,u:Date.now()};pending.add(k);const ok=local();if(!DB)status(ok?'Saved on this device':'Not saved: copy a backup in Plan');clearTimeout(timerSync);timerSync=setTimeout(flush,400)}
-async function flush(){if(!DB||busy)return;busy=true;let k;
-  try{for(k of [...pending]){pending.delete(k);await DB.doc(base+'/'+k).set(clone(S[k]))}status('Saved to your account')}
-  catch(e){pending.add(k);status('Saved on this device, not synced yet');setTimeout(flush,15000)}
-  busy=false;if(pending.size&&$('sub').textContent==='Saved to your account')flush()}
+function put(k,data){
+  S[k]={...clone(data),k,u:Date.now()};pending.add(k);
+  const ok=local();
+  if(!DB)syncStatus=ok?'Saved on this device':'Not saved: copy a backup in Settings';
+  clearTimeout(timerSync);timerSync=setTimeout(flush,400);
+}
+async function flush(){
+  if(!DB||busy)return;busy=true;let k;
+  try{for(k of [...pending]){pending.delete(k);await DB.doc(base+'/'+k).set(clone(S[k]))}syncStatus='Saved to your account'}
+  catch(e){pending.add(k);syncStatus='Saved on this device, not synced yet';setTimeout(flush,15000)}
+  busy=false;if(pending.size&&syncStatus==='Saved to your account')flush();
+}
 async function sync(){try{
   const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!db||!u)return;
   const id=await u.id();if(!id)return;base='data/users/'+id;let first=true;
   db.collection(base).onSnapshot(s=>{let ch=false;const seen={};
     s.docs.forEach(d=>{const r=d.data();if(!r||typeof r.k!=='string')return;seen[r.k]=r.u||0;if(!S[r.k]||(r.u||0)>(S[r.k].u||0)){S[r.k]=clone(r);ch=true}});
-    if(!s.metadata?.fromCache){DB=db;if(first){first=false;for(const k in S)if((S[k].u||0)>(seen[k]??-1))pending.add(k);status('Saved to your account');flush()}}
-    if(ch){local();if(!formRef)render()}},()=>status('Saved on this device, not synced'));
-}catch(e){status('Saved on this device, not synced')}}
+    if(!s.metadata?.fromCache){DB=db;if(first){first=false;for(const k in S)if((S[k].u||0)>(seen[k]??-1))pending.add(k);syncStatus='Saved to your account';flush()}}
+    if(ch){local();applyTheme();if(!formRef)render()}},()=>syncStatus='Saved on this device, not synced');
+}catch(e){syncStatus='Saved on this device, not synced'}}
 
 // ---------- calculations ----------
-function meals(d){const s=sett(),p=PH[s.phase],w=dt(d).getDay(),adj=num(s.adj);
-  const L=LUNCH[ltype(d)],out=p.m.map(([id,n,k,pr])=>{const mn=id==='bf'?MENU[w].bf:id==='lu'?[L.t,L.k,L.p]:id==='di'?[dish(w,ltype(d)),L.big?41:0,L.big?8:0]:null;let text=p.s[id]||'';
-    if(id==='bf')text=mn[0]+(s.phase==='cut'?', plus 3 egg whites':'')+', 1 guava or orange';
-    else if(mn)text=mn[0]+'. '+text;
-    if(mn){k+=mn[1];pr+=mn[2]}
-    if(id==='lu'&&adj<0){k+=adj;text+=s.phase==='cut'?'. Have 1½ fewer roti.':'. Have ¾ cup less rice, or 1½ fewer roti.'}
-    if(id==='bed')text='250 ml toned milk';
-    return{id,n,k,p:pr,text}});
-  if(adj>0)out.push({id:'plus',n:'Extra to gain',k:adj,p:adj/50,text:adj>150?'2 roti and 2 fruits':'1 roti and 1 fruit'});
-  return out}
-function sums(d){const D=day(d),m=meals(d),t={k:0,p:0,tk:0,tp:0,n:0,of:m.length};
-  m.forEach(x=>{t.tk+=x.k;t.tp+=x.p;if(D.meals[x.id]){const e=D.meals[x.id];t.k+=num(e.k??x.k);t.p+=num(e.p??x.p);t.n++}});
-  D.extra.forEach(x=>{t.k+=num(x.k);t.p+=num(x.p)});return t}
+function meals(d){
+  const s=sett(),p=PH[s.phase],w=dt(d).getDay(),adj=num(s.adj),L=LUNCH[ltype(d)];
+  const out=p.m.map(([id,n,k,pr,cb,ft])=>{
+    const mn=id==='bf'?MENU[w].bf:id==='lu'?[L.t,L.k,L.p,L.c,L.f]:id==='di'?[dish(w,ltype(d)),L.big?41:0,L.big?8:0,0,L.big?1:0]:null;
+    let text=p.s[id]||'',shortTitle=n,em='🍽️';
+    if(id==='bf'){text=mn[0]+(s.phase==='cut'?', plus 3 egg whites':'')+', 1 guava or orange';shortTitle=COOK[PAGE.bf[w]]?.n||n;em=MENU[w].em||'🍳'}
+    else if(id==='lu'){text=mn[0]+'. '+text;shortTitle=L.n+' lunch';em=L.em}
+    else if(id==='di'){text=mn[0]+'. '+text;shortTitle=MENU[w].di;em='🍗'}
+    else if(id==='pre'){shortTitle='Chai & peanuts';em='🍌'}
+    else if(id==='post'){shortTitle='Curd & chana bowl';em='🥭'}
+    else if(id==='bed'){text='250 ml toned milk';shortTitle='Warm milk';em='🥛'}
+    if(mn){k+=mn[1];pr+=mn[2];cb+=mn[3];ft+=mn[4]}
+    if(id==='lu'&&adj<0){k+=adj;cb=Math.max(0,cb+Math.round(adj/4));text+=s.phase==='cut'?'. Have 1½ fewer roti.':'. Have ¾ cup less rice, or 1½ fewer roti.'}
+    return{id,n,shortTitle,em,k,p:pr,c:Math.max(0,cb),f:Math.max(0,ft),text};
+  });
+  if(adj>0)out.push({id:'plus',n:'Extra to gain',shortTitle:'Extra roti & fruit',em:'🫓',k:adj,p:Math.round(adj/50),c:Math.round(adj*.76/4),f:Math.round(adj*.16/9),text:adj>150?'2 roti and 2 fruits':'1 roti and 1 fruit'});
+  return out;
+}
+function sums(d){
+  const D=day(d),m=meals(d),t={k:0,p:0,c:0,f:0,tk:0,tp:0,tc:0,tf:0,n:0,of:m.length};
+  m.forEach(x=>{
+    t.tk+=x.k;t.tp+=x.p;t.tc+=x.c;t.tf+=x.f;
+    if(D.meals[x.id]){const e=D.meals[x.id];t.k+=num(e.k??x.k);t.p+=num(e.p??x.p);t.c+=num(e.c??x.c);t.f+=num(e.f??x.f);t.n++}
+  });
+  D.extra.forEach(x=>{
+    const ek=num(x.k),ep=num(x.p);
+    const ec=x.c!=null?num(x.c):Math.max(0,Math.round((ek-ep*4)*.62/4));
+    const ef=x.f!=null?num(x.f):Math.max(0,Math.round((ek-ep*4)*.38/9));
+    t.k+=ek;t.p+=ep;t.c+=ec;t.f+=ef;
+  });
+  return t;
+}
 const lastLog=(id,before)=>{const l=all('day-').filter(r=>r.date<before&&r.ex?.[id]?.length);return l.length?{date:l[l.length-1].date,sets:l[l.length-1].ex[id]}:null};
 const setText=(sets,x)=>sets.map(([w,r])=>(num(w)?num(w)+' kg × ':'')+num(r)+(x.unit==='sec'?' sec':'')).join(', ');
-function hint(x,l){if(!l)return 'First time: pick a weight that leaves 1-2 reps in reserve.';
+function hint(x,l){
+  if(!l)return 'First time: pick a weight that leaves 1-2 reps in reserve.';
   const full=l.sets.length>=x.sets&&l.sets.every(s=>num(s[1])>=x.hi);
   if(!full)return 'Same weight, aim for one more '+(x.unit==='sec'?'5 sec':'rep')+' somewhere.';
-  return x.unit==='sec'?'Top of range: move to a harder variation.':l.sets.some(s=>num(s[0])>0)?'All sets hit '+x.hi+': add 2.5 kg.':'All sets hit '+x.hi+': add a little weight.'}
-// kg per month, least-squares over the last 28 days
-function pace(ms){if(!ms.length)return null;const end=ms[ms.length-1].date,r=ms.filter(m=>num(m.weight)&&gap(m.date,end)<=28);
+  return x.unit==='sec'?'Top of range: move to a harder variation.':l.sets.some(s=>num(s[0])>0)?'All sets hit '+x.hi+': add 2.5 kg.':'All sets hit '+x.hi+': add a little weight.';
+}
+function pace(ms){
+  if(!ms.length)return null;const end=ms[ms.length-1].date,r=ms.filter(m=>num(m.weight)&&gap(m.date,end)<=28);
   if(r.length<4||gap(r[0].date,end)<12)return null;
   const x=r.map(m=>gap(r[0].date,m.date)),y=r.map(m=>num(m.weight)),mx=x.reduce((a,b)=>a+b)/x.length,my=y.reduce((a,b)=>a+b)/y.length;
-  return 30.4*x.reduce((a,v,i)=>a+(v-mx)*(y[i]-my),0)/x.reduce((a,v)=>a+(v-mx)**2,0)}
-function advise(){const s=sett(),p=PH[s.phase],ms=all('m-'),r=pace(ms),w=ms.filter(m=>num(m.waist)),lw=w[w.length-1];let step=0,t;
-  const cap=num(s.height)/2;if(s.phase==='bulk'&&cap&&lw&&num(lw.waist)>=cap)return{t:`Your waist is ${num(lw.waist)} cm. At half your height (${cap} cm) or more, cut slowly for 6-8 weeks before bulking.`,step:0};
+  return 30.4*x.reduce((a,v,i)=>a+(v-mx)*(y[i]-my),0)/x.reduce((a,v)=>a+(v-mx)**2,0);
+}
+function advise(){
+  const s=sett(),p=PH[s.phase],ms=all('m-'),r=pace(ms),w=ms.filter(m=>num(m.waist)),lw=w[w.length-1];let step=0,t;
+  const cap=num(s.height)/2;
+  if(s.phase==='bulk'&&cap&&lw&&num(lw.waist)>=cap)return{t:`Your waist is ${num(lw.waist)} cm. At half your height (${cap} cm) or more, cut slowly for 6-8 weeks before bulking.`,step:0};
   if(r==null)return{t:'Weigh in 3-4 mornings a week. After about two weeks this tells you whether to eat more or less.',step:0};
   const rt=(r>0?'+':'')+r.toFixed(1)+' kg a month';
   if(r<p.lo)step=150,t=`Pace is ${rt}, below the target of ${p.goal}.`;else if(r>p.hi)step=-150,t=`Pace is ${rt}, above the target of ${p.goal}.`;else t=`Pace is ${rt}. On target, change nothing.`;
   if(step&&s.adjDate&&gap(s.adjDate,today())<14)return{t:t+` You changed calories on ${nice(s.adjDate)}; give it two weeks.`,step:0};
   const nx=num(s.adj)+step;if(step&&(nx>300||nx<-150))return{t:t+' You are at the limit of this plan. Check that your logging is accurate before changing more.',step:0};
-  return{t,step}}
+  return{t,step};
+}
 const pageOf=(id,d)=>id==='lu'?PAGE.lu[ltype(d)]:Array.isArray(PAGE[id])?PAGE[id][dt(d).getDay()]:PAGE[id];
-// kitchen amounts: whole grams, and spoons or pieces to the nearest quarter
-function amt(v,u){if(typeof v==='string')return v;if(u==='g'||u==='ml')return fmt(v<20?v:Math.round(v/5)*5)+' '+u;
-  const q=Math.max(1,Math.round(v*4)),w=Math.floor(q/4);if(u==='tsp'&&q>=12&&q%12===0)return q/12+' tbsp';return (w||'')+['','¼','½','¾'][q%4]+(u?' '+(u==='cloves'&&q<=4?'clove':u):'')}
+function amt(v,u){
+  if(typeof v==='string')return v;
+  if(u==='g'||u==='ml')return fmt(v<20?v:Math.round(v/5)*5)+' '+u;
+  const q=Math.max(1,Math.round(v*4)),w=Math.floor(q/4);
+  if(u==='tsp'&&q>=12&&q%12===0)return q/12+' tbsp';
+  return (w||'')+['','¼','½','¾'][q%4]+(u?' '+(u==='cloves'&&q<=4?'clove':u):'');
+}
 const best=(id,f)=>all('day-').flatMap(r=>r.ex?.[id]||[]).reduce((a,s)=>Math.max(a,f(num(s[0]),num(s[1]))),0);
 
-// ---------- drawings ----------
+// ---------- cute icons (matching reference style) ----------
+const ICO={
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+  back:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
+  next:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  download:'<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></svg>',
+  chev:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  sparkle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.3 9.2 21 11.5 14.3 13.8 12 20.5 9.7 13.8 3 11.5 9.7 9.2z"/><path d="M19 3.5 19.7 5.5 21.7 6.2 19.7 6.9 19 8.9 18.3 6.9 16.3 6.2 18.3 5.5z" opacity=".9"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a2 2 0 0 1-2 2h-4v-6h-4v6H6a2 2 0 0 1-2-2z"/></svg>',
+  tracker:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 17v-3M12 17v-6M16 17v-2"/></svg>',
+  habits:'<svg viewBox="0 0 24 24"><path d="M12 6.5c-1.5-2.5-5-2.2-6.5.5C3.5 10.5 5 17 8.5 20c1.4 1.2 2.7 1 3.5.3.8.7 2.1.9 3.5-.3C19 17 20.5 10.5 18.5 7c-1.5-2.7-5-3-6.5-.5z"/><path d="M12 6.5c0-2 1.2-3.5 3-4"/></svg>',
+  settings:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8 19.9 7.4v9.2L12 21.2 4.1 16.6V7.4z"/></svg>',
+  bread:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="13" ry="10" fill="#F2C879"/><path d="M7 19c0-6 5.5-9.5 13-9.5S33 13 33 19c0 3-2 4.5-3 4.5v5a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-5c-1 0-3-1.5-3-4.5z" fill="#FAD992"/><path d="M10 17c0-4 4.5-6.5 10-6.5s10 2.5 10 6.5" stroke="#FFF1CE" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M13 24h14M13 28h10" stroke="#E0B05B" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
+  salmon:'<svg viewBox="0 0 40 40"><path d="M9 21c0-7.5 6.5-12 14-11 6 1 9.5 5 9.5 10.5S28.5 31 20 31c-6.5 0-11-3.5-11-10z" fill="#F2795F"/><path d="M12.5 21c0-5 4.2-8.2 9.5-7.6 4.2.5 6.8 3.2 6.8 7.2s-3 7.1-8.8 7.1c-4.5 0-7.5-2.3-7.5-6.7z" fill="#FF987E"/><path d="M16 15.5l4 11M21 14l3.5 12M25.5 15.5l2.5 9" stroke="#FFE7DE" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><circle cx="17" cy="21" r="2.2" fill="#FFF3EE"/></svg>',
+  egg:'<svg viewBox="0 0 40 40"><path d="M20 7c7 0 13 6.2 13 13.5 0 6.8-4.5 11.5-11.5 12.2C14.2 33.4 8 28.5 8 21.8 8 14.5 13 7 20 7z" fill="#FFFFFF"/><path d="M10.5 22.5c1.2 4.8 5.2 7.8 10.5 7.4" stroke="#E8ECF2" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20.5" cy="21" r="6.8" fill="#FFC233"/><circle cx="18.2" cy="18.5" r="2.1" fill="#FFE79A"/></svg>',
+  chipC:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12c2-1 4-4 5-8 1 4 3 7 5 8"/><path d="M8 4v9"/><path d="M5.5 8.5 8 10l2.5-1.5"/></svg>',
+  chipP:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5a3.5 3.5 0 0 1 5.5 4.2l-3.6 3.6a2.3 2.3 0 0 1-3.3 0l-1-1a2.3 2.3 0 0 1 0-3.3z"/><path d="M4.2 11.2 2.8 12.6"/></svg>',
+  chipF:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5C6 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-2-4.5-4-7.5z"/></svg>'
+};
+
+const mchips=(c,p,f)=>`<span class="mchip c">${ICO.chipC}${fmt(c)}g</span><span class="mchip p">${ICO.chipP}${fmt(p)}g</span><span class="mchip f">${ICO.chipF}${fmt(f)}g</span>`;
+
+// ---------- 3D-style soft food illustrations ----------
 const C=(x,y,q,f,o='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${o}/>`,many=(a,f)=>a.map(f).join('');
-const LEAF=many([[36,34,20],[62,40,80],[46,66,140]],([x,y,a])=>`<path d="M${x-5} ${y}q5-6 10 0q-5 6-10 0" fill="#3f8a3a" transform="rotate(${a} ${x} ${y})"/>`);
+const LEAF=many([[35,34,20],[63,40,80],[46,66,140]],([x,y,a])=>`<path d="M${x-5} ${y}q5-6 10 0q-5 6-10 0" fill="#4BA84B" transform="rotate(${a} ${x} ${y})"/>`);
 const pool=(a,b)=>C(50,50,37,a)+`<path d="M17 58a37 37 0 0 0 66 0a42 42 0 0 1-66 0" fill="${b}"/>`;
-const yolk=(x,y)=>`<path d="M${x-15} ${y}c-2-12 8-17 16-14c10-1 16 6 14 15c2 10-7 15-15 13c-10 2-16-5-15-14" fill="#fffdf6"/>`+C(x,y,7.5,'#f7a823')+C(x-2,y-2.5,2,'#ffd57a');
+const yolk=(x,y)=>`<path d="M${x-15} ${y}c-2-12 8-17 16-14c10-1 16 6 14 15c2 10-7 15-15 13c-10 2-16-5-15-14" fill="#fffdf6"/>`+C(x,y,7.5,'#ffba2e')+C(x-2,y-2.5,2.2,'#ffe48f');
 const lump=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y+2}" rx="12" ry="9.5" fill="${b}"/><ellipse cx="${x}" cy="${y}" rx="12" ry="9" fill="${a}"/><path d="M${x-7} ${y-3}q5-4 10-2" stroke="#ffffff66" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-const leg=(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x+8} ${y-3}h20v6h-20z" fill="#f6ead6"/>${C(x+29,y-3,4,'#f6ead6')}${C(x+29,y+3,4,'#f6ead6')}<path d="M${x-18} ${y}c0-13 14-17 24-9l9 6v6l-9 6c-10 8-24 4-24-9" fill="#c8452a"/><path d="M${x-10} ${y-7}l5 13M${x-1} ${y-8}l4 14" stroke="#7d2415" stroke-width="2.5" stroke-linecap="round"/></g>`;
-const cube=(x,y,a,b)=>`<rect x="${x-8}" y="${y-6}" width="16" height="14" rx="3" fill="${b}"/><rect x="${x-8}" y="${y-8}" width="16" height="12" rx="3" fill="${a}"/>`;
-const grains=c=>many([...Array(26)],(_,i)=>{const a=i*2.4,q=6.2*Math.sqrt(i+.5);const x=50+q*Math.cos(a),y=50+q*Math.sin(a);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.5" ry="1.8" fill="${c[i%c.length]}" transform="rotate(${i*47%180} ${x.toFixed(1)} ${y.toFixed(1)})"/>`});
+const leg=(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x+8} ${y-3}h20v6h-20z" fill="#faf0df"/>${C(x+29,y-3,4,'#faf0df')}${C(x+29,y+3,4,'#faf0df')}<path d="M${x-18} ${y}c0-13 14-17 24-9l9 6v6l-9 6c-10 8-24 4-24-9" fill="#d44d31"/><path d="M${x-10} ${y-7}l5 13M${x-1} ${y-8}l4 14" stroke="#892715" stroke-width="2.5" stroke-linecap="round"/></g>`;
+const cube=(x,y,a,b)=>`<rect x="${x-8}" y="${y-6}" width="16" height="14" rx="4" fill="${b}"/><rect x="${x-8}" y="${y-8}" width="16" height="12" rx="4" fill="${a}"/>`;
+const grains=c=>many([...Array(28)],(_,i)=>{const a=i*2.4,q=6.0*Math.sqrt(i+.5),x=50+q*Math.cos(a),y=50+q*Math.sin(a);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.5" ry="1.9" fill="${c[i%c.length]}" transform="rotate(${i*47%180} ${x.toFixed(1)} ${y.toFixed(1)})"/>`});
 const FOOD={
-egg:()=>pool('#e9c98f','#d9b371')+yolk(38,42)+yolk(62,58)+LEAF,
-chilla:()=>pool('#e8b84a','#cf9a2e')+C(50,48,27,'#f2ca63')+many([[40,40],[58,38],[50,54],[62,56],[38,58]],([x,y])=>C(x,y,3,'#c98a2b'))+LEAF,
-oats:()=>pool('#f0dfbf','#dfc79d')+grains(['#dcc08e','#fbf0d8'])+many([[38,40],[52,36],[46,52]],([x,y])=>C(x,y,8,'#f8e39a')+C(x,y,3,'#e6c766')),
-poha:()=>pool('#f3cd4b','#dfb12e')+grains(['#ffe58a','#e2ad25'])+many([[36,44],[60,38],[56,62]],([x,y])=>C(x,y,3.2,'#c77f45'))+LEAF,
-idli:()=>pool('#e07a35','#c4602080')+many([[37,42],[63,42],[50,63]],([x,y])=>C(x,y+2,14,'#d9d5c8')+C(x,y,14,'#fdfcf7')),
-curry:()=>pool('#d9702a','#b85418')+lump(38,40,'#a8481d','#84340f')+lump(62,46,'#a8481d','#84340f')+lump(45,62,'#a8481d','#84340f')+LEAF,
-tandoori:()=>pool('#b9cf93','#a3bb7a')+leg(42,38,20)+leg(46,60,-14)+`<path d="M62 74a11 11 0 0 1 18-10z" fill="#f4d94c" stroke="#d9b92c" stroke-width="2"/>`,
-eggcurry:()=>pool('#d9702a','#b85418')+many([[37,42],[63,44],[48,64]],([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="10.5" fill="#fffdf6"/>`+C(x,y,6,'#f7b02f'))+LEAF,
-pre:()=>pool('#f2ead9','#e2d6bd')+C(38,46,18,'#ffffff')+C(38,46,14.5,'#b9743c')+C(34,42,5,'#cd8d55')+many([[67,40,40],[64,58,110],[48,71,10]],([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})">${C(x-4.5,y,6,'#c98f4e')}${C(x+4.5,y,6,'#c98f4e')}<path d="M${x-7} ${y-2}h14" stroke="#a26c31" stroke-width="1.5" stroke-linecap="round"/></g>`),
-post:()=>pool('#fffefa','#e9e8e1')+many([[36,40],[54,36],[44,55]],([x,y])=>cube(x,y,'#fb8f3c','#dc6f1f'))+many([[64,52],[70,60],[60,64],[68,46],[52,69]],([x,y])=>C(x,y,4,'#c9995a')),
-bed:()=>pool('#ffffff','#e6ebee')+`<path d="M27 42q8-15 24-16" stroke="#dfe7eb" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-rajma:()=>pool('#a5402a','#84301e')+many([[36,38,20],[54,34,-30],[68,46,60],[44,52,-10],[60,60,25],[40,67,50],[54,74,-15]],([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#6d1f1a"/><path d="M${x-4} ${y-2}q4-2 8 0" stroke="#c9756a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`)+LEAF,
-fish:()=>pool('#e39a3a','#c97c22')+many([[42,40,-12],[56,60,14]],([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-20} ${y}q8-13 24-9l12 5v8l-12 5q-16 4-24-9" fill="#f3e6cf"/><path d="M${x-20} ${y}q8-13 24-9l12 5" fill="none" stroke="#8d9698" stroke-width="3"/><path d="M${x-6} ${y-5}l4 10M${x+4} ${y-5}l4 10" stroke="#d9c4a0" stroke-width="2"/></g>`)+LEAF,
-stirfry:()=>pool('#f2e6d3','#e2d1b6')+many([[36,40],[58,36],[66,56],[44,62]],([x,y])=>lump(x,y,'#b8652c','#8f481a'))+many([[48,48,20,'#3f8a3a'],[30,54,80,'#d8392b'],[58,70,140,'#3f8a3a'],[48,30,100,'#d8392b'],[68,44,60,'#f0b93a']],([x,y,a,c])=>`<rect x="${x-9}" y="${y-2.5}" width="18" height="5" rx="2.5" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`),
-omelette:()=>pool('#f4ecdb','#e4d8bf')+`<path d="M22 56a28 27 0 0 1 56 0q-28 10-56 0" fill="#f6c544"/><path d="M22 56q28 10 56 0q-3 10-28 10t-28-10" fill="#e0a427"/>`+many([[40,44],[54,38],[62,48],[48,52]],([x,y])=>C(x,y,2.6,'#d8392b'))+LEAF,
-boiled:()=>pool('#f4ecdb','#e4d8bf')+many([[37,40],[63,42],[49,63]],([x,y])=>`<ellipse cx="${x}" cy="${y+1.5}" rx="14" ry="11.5" fill="#d8d3c4"/><ellipse cx="${x}" cy="${y}" rx="14" ry="11" fill="#fffef9"/>`+C(x,y,6.5,'#f7a823')),
-sambar:()=>pool('#dd8a2e','#c26f1c')+many([[38,40,30],[62,44,100],[46,62,160]],([x,y,a])=>`<rect x="${x-11}" y="${y-3.5}" width="22" height="7" rx="3.5" fill="#6b8f3a" transform="rotate(${a} ${x} ${y})"/>`)+many([[52,34],[34,56],[62,62]],([x,y])=>C(x,y,5,'#d8452b'))+LEAF,
-dal:()=>pool('#f2bd3c','#dca226')+many([[40,40],[56,36],[62,56],[44,60],[52,48]],([x,y])=>C(x,y,2,'#6b4120'))+`<path d="M60 40q10 4 8 14" stroke="#c9301f" stroke-width="4" fill="none" stroke-linecap="round"/>`+LEAF,
-rice:()=>pool('#fbf8ef','#e6e1d2')+grains(['#ffffff','#ece6d6']),
-sabzi:()=>pool('#7fa04a','#668538')+many([[36,40],[58,36],[66,54],[44,60]],([x,y])=>cube(x,y,'#f2d987','#d9ba5e'))+many([[48,46],[32,54],[56,66],[68,42],[46,30]],([x,y])=>C(x,y,4,'#4f8f3a')),
-salad:()=>pool('#dfeecb','#c9deaf')+many([[36,40],[64,40],[48,64]],([x,y])=>C(x,y,12,'#79b356')+C(x,y,10,'#e9f6d4')+many([[-3,0],[3,-3],[3,4]],([a,b])=>C(x+a,y+b,1.4,'#b8cf8d')))+many([[51,38],[34,60],[66,60]],([x,y])=>C(x,y,8.5,'#dd3b2a')+C(x,y,5,'#f27a62')),
-plus:()=>pool('#efe4cd','#dccba6')+C(50,50,29,'#e3b878')+many([[40,42],[56,38],[60,56],[44,60]],([x,y])=>C(x,y,3.5,'#a9743a'))};
+  egg:()=>pool('#f3d49b','#e2bb77')+yolk(38,42)+yolk(62,58)+LEAF,
+  chilla:()=>pool('#f1c557','#d9a332')+C(50,48,27,'#f8d36f')+many([[40,40],[58,38],[50,54],[62,56],[38,58]],([x,y])=>C(x,y,3,'#cf9030'))+LEAF,
+  oats:()=>pool('#f6e0b3','#e6c98e')+grains(['#ecd09b','#fff4da','#f7dca6'])+`<path d="M35 38c3-7 13-9 18-3" stroke="#53B85A" stroke-width="5" fill="none" stroke-linecap="round"/>`+many([[46,42,8.5,'#F0465A','#FF7282'],[56,36,7.5,'#E63D51','#FF6B7B']],([x,y,r,a,b])=>C(x,y,r,a)+C(x-2.2,y-2.2,r*.35,b))+many([[57,54,7,'#4B64A6','#7E94D4'],[41,53,6.5,'#405896','#7289C9']],([x,y,r,a,b])=>C(x,y,r,a)+C(x-2,y-2,r*.32,b)),
+  poha:()=>pool('#f8d558','#e5bc34')+grains(['#ffea94','#ecc035'])+many([[36,44],[60,38],[56,62]],([x,y])=>C(x,y,3.4,'#cf8448'))+LEAF,
+  idli:()=>pool('#ea8442','#cf6927')+many([[37,42],[63,42],[50,63]],([x,y])=>C(x,y+2,14,'#dfd9cc')+C(x,y,14,'#ffffff')),
+  curry:()=>pool('#e47d33','#c45f1f')+lump(38,40,'#b54d22','#8d3712')+lump(62,46,'#b54d22','#8d3712')+lump(45,62,'#b54d22','#8d3712')+LEAF,
+  tandoori:()=>pool('#c2d89d','#a8c181')+leg(42,38,20)+leg(46,60,-14)+`<path d="M62 74a11 11 0 0 1 18-10z" fill="#f9e059" stroke="#dfb92d" stroke-width="2"/>`,
+  eggcurry:()=>pool('#e47d33','#c45f1f')+many([[37,42],[63,44],[48,64]],([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="10.5" fill="#fffdf6"/>`+C(x,y,6,'#ffba2e'))+LEAF,
+  pre:()=>pool('#f6efe0','#e6dac0')+C(38,46,18,'#ffffff')+C(38,46,14.5,'#bf793f')+C(34,42,5,'#d4925a')+many([[67,40,40],[64,58,110],[48,71,10]],([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})">${C(x-4.5,y,6,'#cf9452')}${C(x+4.5,y,6,'#cf9452')}<path d="M${x-7} ${y-2}h14" stroke="#a66d32" stroke-width="1.5" stroke-linecap="round"/></g>`),
+  post:()=>pool('#fffefa','#eceae2')+many([[36,40],[54,36],[44,55]],([x,y])=>cube(x,y,'#ff9a46','#e47222'))+many([[64,52],[70,60],[60,64],[68,46],[52,69]],([x,y])=>C(x,y,4,'#cf9d5e')),
+  bed:()=>pool('#ffffff','#eaf0f4')+`<path d="M27 42q8-15 24-16" stroke="#dde6ec" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  rajma:()=>pool('#b34a32','#8d3421')+many([[36,38,20],[54,34,-30],[68,46,60],[44,52,-10],[60,60,25],[40,67,50],[54,74,-15]],([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#77211c"/><path d="M${x-4} ${y-2}q4-2 8 0" stroke="#cf7b6f" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`)+LEAF,
+  fish:()=>pool('#eba543','#d18628')+many([[42,40,-12],[56,60,14]],([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-20} ${y}q8-13 24-9l12 5v8l-12 5q-16 4-24-9" fill="#f7ebd6"/><path d="M${x-20} ${y}q8-13 24-9l12 5" fill="none" stroke="#8f9aa0" stroke-width="3"/><path d="M${x-6} ${y-5}l4 10M${x+4} ${y-5}l4 10" stroke="#ddcaa8" stroke-width="2"/></g>`)+LEAF,
+  stirfry:()=>pool('#f5ead8','#e4d4ba')+many([[36,40],[58,36],[66,56],[44,62]],([x,y])=>lump(x,y,'#c36d32','#964c1c'))+many([[48,48,20,'#4BA84B'],[30,54,80,'#E24638'],[58,70,140,'#4BA84B'],[48,30,100,'#E24638'],[68,44,60,'#F8C242']],([x,y,a,c])=>`<rect x="${x-9}" y="${y-2.5}" width="18" height="5" rx="2.5" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`),
+  omelette:()=>pool('#f7f0e0','#e8dcc2')+`<path d="M22 56a28 27 0 0 1 56 0q-28 10-56 0" fill="#ffcf4a"/><path d="M22 56q28 10 56 0q-3 10-28 10t-28-10" fill="#e6ab2a"/>`+many([[40,44],[54,38],[62,48],[48,52]],([x,y])=>C(x,y,2.7,'#e24638'))+LEAF,
+  boiled:()=>pool('#f7f0e0','#e8dcc2')+many([[37,40],[63,42],[49,63]],([x,y])=>`<ellipse cx="${x}" cy="${y+1.5}" rx="14" ry="11.5" fill="#dfd9c9"/><ellipse cx="${x}" cy="${y}" rx="14" ry="11" fill="#ffffff"/>`+C(x,y,6.5,'#ffba2e')),
+  sambar:()=>pool('#e69334','#ca781f')+many([[38,40,30],[62,44,100],[46,62,160]],([x,y,a])=>`<rect x="${x-11}" y="${y-3.5}" width="22" height="7" rx="3.5" fill="#739c3e" transform="rotate(${a} ${x} ${y})"/>`)+many([[52,34],[34,56],[62,62]],([x,y])=>C(x,y,5,'#e24c32'))+LEAF,
+  dal:()=>pool('#f8c744','#e2aa28')+many([[40,40],[56,36],[62,56],[44,60],[52,48]],([x,y])=>C(x,y,2,'#754822'))+`<path d="M60 40q10 4 8 14" stroke="#d93826" stroke-width="4" fill="none" stroke-linecap="round"/>`+LEAF,
+  rice:()=>pool('#fcf9f1','#ebe6d8')+grains(['#ffffff','#eee8d8']),
+  sabzi:()=>pool('#86aa4e','#6c8f3b')+many([[36,40],[58,36],[66,54],[44,60]],([x,y])=>cube(x,y,'#f8e08e','#dfc064'))+many([[48,46],[32,54],[56,66],[68,42],[46,30]],([x,y])=>C(x,y,4,'#539c40')),
+  salad:()=>pool('#e4f3d0','#cee2b3')+many([[36,40],[64,40],[48,64]],([x,y])=>C(x,y,12,'#82be5b')+C(x,y,10,'#eff9dc')+many([[-3,0],[3,-3],[3,4]],([a,b])=>C(x+a,y+b,1.4,'#b8d38d')))+many([[51,38],[34,60],[66,60]],([x,y])=>C(x,y,8.5,'#e84434')+C(x,y,5,'#ff826a')),
+  plus:()=>pool('#f3e8d2','#e0d0aa')+C(50,50,29,'#e9be7c')+many([[40,42],[56,38],[60,56],[44,60]],([x,y])=>C(x,y,3.5,'#b17b3f'))
+};
 const ART={bf:['idli','egg','chilla','oats','egg','chilla','poha'],di:['curry','tandoori','curry','stirfry','tandoori','curry','tandoori']};
-const bowl=(id,d,full=true,fresh=false)=>dishArt(id==='lu'?LUNCH[ltype(d)].art:ART[id]?.[dt(d).getDay()]||id,full,fresh);
-const dishArt=(art,full=true,fresh=false)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${C(50,53,46,'#00000018')}${C(50,50,46,'#aeb6b8')}${C(50,49,44.5,'#f1f4f4')}${C(50,50,39,'#b9c1c3')}${C(50,52,37,'#d5dbdc')}${full?`<g class="${fresh?'fresh':''}">${FOOD[art]()}</g>`:''}</svg>`;
-const SHORT={bf:'Breakfast',lu:'Lunch',pre:'Pre',post:'Post',di:'Dinner',bed:'Milk',plus:'Extra'};
-let fresh='';
-function thali(D,t){const m=meals(cur),n=m.length;return `<div class="thali" aria-hidden="true"><svg viewBox="0 0 352 352">${C(176,182,166,'#0000001a')}${C(176,176,168,'#a9b2b4')}${C(176,175,165,'#f3f6f6')}${C(176,176,154,'#bcc5c7')}${C(176,178,152,'#dfe5e5')}${C(176,176,58,'none','stroke="#c9d1d2" stroke-width="1.5"')}</svg>${m.map((x,i)=>{const a=(i/n-.25)*2*Math.PI;return `<button type="button" tabindex="-1" class="kat" data-act="meal" data-id="${x.id}" style="--d:${n>6?26:28}%;left:${50+30*Math.cos(a)}%;top:${50+30*Math.sin(a)}%">${bowl(x.id,cur,!!D.meals[x.id],fresh===x.id)}${D.meals[x.id]?'':`<span>${SHORT[x.id]}</span>`}</button>`}).join('')}<div class="mid"><b>${fmt(t.p)} g</b>of ${fmt(t.tp)} g<br>protein</div></div>`}
-// one plate a side for each exercise, coloured in once it is logged
-function barbell(xs,D){const done=xs.filter(x=>D.ex[x.id]?.length).length,H=[72,72,64,64,54,54,44,44];return `<svg class="barbell" viewBox="0 0 320 80" role="img" aria-label="${done} of ${xs.length} exercises logged"><rect x="4" y="37" width="312" height="6" rx="3" fill="#8f9698"/><rect x="118" y="37" width="84" height="6" fill="#6d7476"/>${xs.map((_,i)=>[106-i*13,203+i*13].map(x=>`<rect x="${x}" y="${40-H[i]/2}" width="11" height="${H[i]}" rx="4" style="fill:${i<done?'light-dark(#4b3fb0,#b3aaf5)':'light-dark(#ffffffb3,#ffffff24)'}"/>`).join('')).join('')}</svg>`}
+const artOf=(id,d)=>id==='lu'?LUNCH[ltype(d)].art:ART[id]?.[dt(d).getDay()]||id;
+
+// Crisp terracotta 3D-style bowl for thumbs & hero (matching uploaded reference aesthetic)
+const bowlSvg=(art,isHero=false)=>{
+  if(!isHero){
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse cx="50" cy="84" rx="34" ry="8" fill="rgba(85,48,25,.10)"/>
+      <path d="M11 49c0 24 17 37 39 37s39-13 39-37z" fill="#A95432"/>
+      <path d="M11 49c0 24 17 37 39 37 0-22-16-30-39-37z" fill="#BD633E" opacity=".5"/>
+      <ellipse cx="50" cy="49" rx="41" ry="39" fill="#9E4B2B"/>
+      <g transform="translate(50 48) scale(.92) translate(-50 -50)">${(FOOD[art]||FOOD.oats)()}</g>
+      <path d="M17 44a34 34 0 0 0 0 10" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 220 190" aria-hidden="true">
+    <defs>
+      <linearGradient id="bowlBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#C96B42"/>
+        <stop offset="55%" stop-color="#A8522E"/>
+        <stop offset="100%" stop-color="#873D20"/>
+      </linearGradient>
+      <linearGradient id="bowlRim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#B95D37"/>
+        <stop offset="100%" stop-color="#7F391E"/>
+      </linearGradient>
+      <clipPath id="bowlClip"><ellipse cx="110" cy="68" rx="81" ry="42"/></clipPath>
+    </defs>
+    <ellipse cx="110" cy="172" rx="68" ry="12" fill="rgba(55,35,20,.10)"/>
+    <path d="M22 68c0 68 38 102 88 102s88-34 88-102z" fill="url(#bowlBody)"/>
+    <path d="M36 90c12 42 36 62 72 68" stroke="rgba(255,255,255,.16)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="110" cy="68" rx="90" ry="49" fill="url(#bowlRim)"/>
+    <ellipse cx="110" cy="68" rx="82" ry="42" fill="#8C4224"/>
+    <g clip-path="url(#bowlClip)">
+      <g transform="translate(110 68) scale(2.15 1.15) translate(-50 -50)">${(FOOD[art]||FOOD.oats)()}</g>
+    </g>
+    <g transform="translate(110 62) scale(1.06 1.06) translate(-50 -50)">
+      ${art==='oats'
+        ? `${C(48,36,9,'#EE4458')}${C(45,33,2.5,'#FF8594')}${C(58,41,8,'#E3394D')}${C(55,38,2.2,'#FF7A8B')}${C(59,54,7.5,'#4B65AA')}${C(57,52,2,'#88A1E3')}${C(40,51,7,'#3E5696')}${C(38,49,2,'#7C94D6')}<path d="M36 42c-5-8 1-14 8-10-1 6-3 8-8 10z" fill="#5DBB5E"/>`
+        : ''}
+    </g>
+  </svg>`;
+};
+
+const dishArt=(art)=>bowlSvg(art,false);
+const bowl=(id,d)=>bowlSvg(artOf(id,d),false);
+
+function barbell(xs,D){
+  const done=xs.filter(x=>D.ex[x.id]?.length).length,H=[72,72,64,64,54,54,44,44];
+  return `<svg class="barbell" viewBox="0 0 320 80" role="img" aria-label="${done} of ${xs.length} exercises logged"><rect x="4" y="37" width="312" height="6" rx="3" fill="rgba(23,25,28,.45)"/><rect x="118" y="37" width="84" height="6" fill="rgba(23,25,28,.7)"/>${xs.map((_,i)=>[106-i*13,203+i*13].map(x=>`<rect x="${x}" y="${40-H[i]/2}" width="11" height="${H[i]}" rx="4" style="fill:${i<done?'var(--lilac-deep)':'rgba(255,255,255,.72)'}"/>`).join('')).join('')}</svg>`;
+}
+
+// ---------- navigation ----------
+function nav(){
+  const el=$('nav');
+  if(view==='food'||view==='progress'){el.hidden=true;return}
+  el.hidden=false;
+  const active=view;
+  const isHome=active==='today';
+  const isTracker=active==='workout'||active==='diet'||active==='progress';
+  const isHabits=active==='habits';
+  const isPlan=active==='plan';
+  el.innerHTML=`
+    <button class="tab" type="button" data-v="today" ${isHome?'aria-current="page"':''}>${ICO.home}<span>Home</span></button>
+    <button class="tab" type="button" data-v="tracker" ${isTracker?'aria-current="page"':''}>${ICO.tracker}<span>Tracker</span></button>
+    <div class="fab-slot"><button class="fab" type="button" data-act="quick" aria-label="Quick actions">${ICO.sparkle}</button></div>
+    <button class="tab" type="button" data-v="habits" ${isHabits?'aria-current="page"':''}>${ICO.habits}<span>Habits</span></button>
+    <button class="tab" type="button" data-v="plan" ${isPlan?'aria-current="page"':''}>${ICO.settings}<span>Settings</span></button>`;
+}
+
+const enter=h=>{
+  const k=h.replace(/^food-/,'');
+  if(h!==k&&Object.hasOwn(COOK,k)){
+    if(view!=='food'||fk!==k){if(view!=='food')from={v:view,y:scrollY};view='food';fk=k;fn=COOK[k].q||1;heroSlide=0}
+    return true;
+  }
+  if(h==='tracker'){view=trackerTab==='diet'?'diet':'workout';return true}
+  if(h==='progress'){if(view!=='progress')from={v:view,y:scrollY};view='progress';return true}
+  if(R[h]&&h!=='food'){view=h;return true}
+  return false;
+};
+const go=v=>{
+  if(v==='tracker'){v=trackerTab==='diet'?'diet':'workout'}
+  if(v==='progress'&&view!=='progress')from={v:view,y:scrollY};
+  view=v;trainDay=null;history.replaceState(null,'','#'+v);render();scrollTo(0,0);
+};
+
+// ---------- SVG Charts for Statistic Screen (Screen 3) ----------
+function nutritionSeries(range){
+  const t=today();
+  if(range==='day'){
+    const ms=meals(cur);
+    return ms.slice(0,7).map(m=>{
+      const eaten=!!day(cur).meals[m.id];
+      return {l:m.n.slice(0,3),tot:eaten?m.k:0,carb:eaten?m.c*4:0,target:m.k};
+    });
+  }
+  if(range==='week'){
+    const sun=addD(cur,-dt(cur).getDay());
+    return [0,1,2,3,4,5,6].map(i=>{
+      const d=addD(sun,i),s=sums(d);
+      return {l:SHORTD[dt(d).getDay()],tot:s.k,carb:s.c*4,target:s.tk,n:s.k>0?1:0};
+    });
+  }
+  if(range==='month'){
+    return [3,2,1,0].map(w=>{
+      let tot=0,carb=0,target=0,n=0;
+      for(let i=0;i<7;i++){const d=addD(t,-(w*7+i)),s=sums(d);tot+=s.k;carb+=s.c*4;target+=s.tk;if(s.k>0)n++}
+      return {l:'W'+(4-w),tot,carb,target,n};
+    });
+  }
+  const now=new Date(),arr=[];
+  for(let i=5;i>=0;i--){
+    const dtObj=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const prefix=dtObj.getFullYear()+'-'+String(dtObj.getMonth()+1).padStart(2,'0');
+    const ds=all('day-').filter(r=>r.date.startsWith(prefix));
+    let tot=0,carb=0,n=0;
+    ds.forEach(r=>{const s=sums(r.date);tot+=s.k;carb+=s.c*4;if(s.k>0)n++});
+    arr.push({l:dtObj.toLocaleDateString('en-IN',{month:'short'}),tot,carb,target:tot||2000,n});
+  }
+  return arr;
+}
+
+function nutritionChartSvg(series){
+  const maxV=Math.max(1,...series.map(x=>x.tot),series.some(x=>x.tot>0)?0:Math.max(...series.map(x=>x.target||1)));
+  const W=340,H=156,top=12,bottom=126,plotH=bottom-top,n=series.length,step=W/n,barW=Math.min(24,Math.max(16,step*0.46));
+  const any=series.some(x=>x.tot>0);
+  return `<svg class="nut-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calories stacked bar chart">
+    ${series.map((x,i)=>{
+      const cx=step*i+step/2,bx=cx-barW/2;
+      const val=any?x.tot:0;
+      const totalH=val>0?Math.max(18,Math.min(plotH,val/maxV*plotH)):0;
+      const carbShare=val>0?Math.min(.62,Math.max(.26,x.carb/val)):.45;
+      const greenH=totalH>0?Math.max(8,totalH*(1-carbShare)-3):0;
+      const blueH=totalH>0?Math.max(8,totalH-greenH-3):0;
+      const gy=bottom-greenH;
+      const by=gy-3-blueH;
+      return `<rect x="${bx}" y="${top+plotH*.18}" width="${barW}" height="${plotH*.82}" rx="6" fill="var(--zone)" opacity="${val>0?.25:.85}"/>
+        ${val>0?`<rect x="${bx}" y="${gy}" width="${barW}" height="${greenH}" rx="5" fill="var(--green)"/>
+                 <rect x="${bx}" y="${by}" width="${barW}" height="${blueH}" rx="5" fill="var(--blue)"/>`:''}
+        <text x="${cx}" y="148" class="chart-axis-lbl">${esc(x.l)}</text>`;
+    }).join('')}
+  </svg>`;
+}
+
+function bodyChartSvg(ms){
+  const W=340,H=168,padX=18,top=36,bottom=134;
+  const pts=ms.slice(-7);
+  if(pts.length<2){
+    // Soft ghost placeholder wave so empty card still feels clean and inviting
+    return `<svg class="body-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="No weigh-ins yet">
+      <defs><linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--lilac)" stop-opacity=".7"/><stop offset="100%" stop-color="var(--lilac)" stop-opacity=".05"/></linearGradient></defs>
+      <path d="M${padX} 112 C 70 100, 100 108, 136 92 C 165 78, 185 110, 220 96 C 258 82, 290 100, ${W-padX} 86 L${W-padX} ${bottom} L${padX} ${bottom}Z" fill="url(#areaG)"/>
+      <path d="M${padX} 112 C 70 100, 100 108, 136 92 C 165 78, 185 110, 220 96 C 258 82, 290 100, ${W-padX} 86" fill="none" stroke="var(--lilac-deep)" stroke-width="2" opacity=".45" stroke-dasharray="4 4"/>
+      <text x="${W/2}" y="72" text-anchor="middle" style="font-size:12.5px;font-weight:600;fill:var(--soft)">Add 2+ weigh-ins to plot trend</text>
+      ${SHORTD.map((l,i)=>`<text x="${padX+(W-2*padX)*i/6}" y="156" class="chart-axis-lbl" opacity=".55">${l}</text>`).join('')}
+    </svg>`;
+  }
+  const ys=pts.map(p=>num(p.weight));
+  const minY=Math.min(...ys)-0.8,maxY=Math.max(...ys)+0.8;
+  const spanX=pts.length-1||1,spanY=maxY-minY||1;
+  const coords=pts.map((p,i)=>({
+    x:padX+(W-2*padX)*i/spanX,
+    y:top+(bottom-top)*(maxY-num(p.weight))/spanY,
+    p
+  }));
+  let d=`M${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+  for(let i=0;i<coords.length-1;i++){
+    const a=coords[i],b=coords[i+1],cx=(a.x+b.x)/2;
+    d+=` C${cx.toFixed(1)} ${a.y.toFixed(1)}, ${cx.toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  }
+  const area=d+` L${coords[coords.length-1].x.toFixed(1)} ${bottom} L${coords[0].x.toFixed(1)} ${bottom}Z`;
+  const idx=statPick!=null&&statPick<coords.length?statPick:coords.length-1;
+  const hi=coords[idx];
+  const tipX=Math.max(36,Math.min(W-36,hi.x));
+  const tipY=Math.max(8,hi.y-36);
+  const label=p=>{const dw=dt(p.date);return statRange==='week'?SHORTD[dw.getDay()]:dw.getDate()+'/'+ (dw.getMonth()+1)};
+  return `<svg class="body-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend chart">
+    <defs><linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--lilac)" stop-opacity=".85"/><stop offset="100%" stop-color="var(--lilac)" stop-opacity=".06"/></linearGradient></defs>
+    <path d="${area}" fill="url(#areaG)"/>
+    <path d="${d}" fill="none" stroke="var(--lilac-deep)" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="${hi.x.toFixed(1)}" cy="${hi.y.toFixed(1)}" r="10" fill="var(--lilac-deep)" opacity=".22"/>
+    <circle cx="${hi.x.toFixed(1)}" cy="${hi.y.toFixed(1)}" r="5" fill="var(--lilac-deep)" stroke="var(--card)" stroke-width="2"/>
+    <rect x="${(tipX-29).toFixed(1)}" y="${tipY.toFixed(1)}" width="58" height="23" rx="9" class="chart-tooltip-bg"/>
+    <text x="${tipX.toFixed(1)}" y="${(tipY+15).toFixed(1)}" class="chart-tooltip-txt">${num(hi.p.weight).toFixed(1)} kg</text>
+    ${coords.map((c,i)=>`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="18" fill="transparent" data-act="spick" data-id="${i}" style="cursor:pointer"/>
+      <text x="${c.x.toFixed(1)}" y="156" class="chart-axis-lbl" opacity="${i===idx?1:.7}">${esc(label(c.p))}</text>`).join('')}
+  </svg>`;
+}
+
+// ---------- weekly calendar strip (Sunday - Saturday, matching reference) ----------
+function weekStrip(){
+  const sun=addD(cur,-dt(cur).getDay());
+  const monthLbl=nice(cur,{month:'long',year:'numeric'});
+  return `<div class="week-card">
+    <div class="week-nav-row">
+      <span class="week-month">${cur===today()?'This week · '+monthLbl:monthLbl}</span>
+      <div class="week-arrows">
+        <button type="button" class="mini-arrow" data-act="wk" data-id="-7" aria-label="Previous week">${ICO.back}</button>
+        <button type="button" class="mini-arrow" data-act="wk" data-id="7" aria-label="Next week">${ICO.next}</button>
+      </div>
+    </div>
+    <div class="week-grid">${[0,1,2,3,4,5,6].map(i=>{
+      const d=addD(sun,i),t=sums(d),pct=t.of?Math.min(100,t.n/t.of*100):0,sel=d===cur,isT=d===today();
+      return `<button type="button" class="week-day ${isT?'is-today':''}" data-act="date" data-id="${d}" aria-pressed="${sel}" aria-label="${nice(d,{weekday:'long',day:'numeric',month:'long'})}, ${t.n} of ${t.of} meals">
+        <span>${SHORTD[i]}</span>
+        <span class="ring-wrap">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="${sel?'rgba(255,255,255,.35)':'var(--line-strong)'}" stroke-width="2"/>
+            ${pct>0?`<circle cx="20" cy="20" r="18" stroke="${sel?'#fff':'var(--ink)'}" stroke-width="2.2" pathLength="100" stroke-dasharray="${pct} 100" stroke-linecap="round"/>`:''}
+          </svg>
+          ${dt(d).getDate()}
+        </span>
+      </button>`;
+    }).join('')}</div>
+  </div>`;
+}
 
 // ---------- views ----------
-const VIEWS=[['today','Today','M5 4h14v17H5zM8 2v4M16 2v4M8 13l3 3 5-6'],['workout','Workout','M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12'],['diet','Diet','M7 3v18M4 3v6a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4'],['progress','Progress','M3 20h18M4 15l5-5 4 3 7-8'],['plan','Plan','M5 3v18M5 4h13l-3 4 3 4H5']];
-const nav=()=>$('nav').innerHTML=VIEWS.map(([k,l,d])=>`<button type="button" data-v="${k}" ${k===(view==='food'?from.v:view)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('');
-const enter=h=>{const k=h.replace(/^food-/,'');if(h!==k&&Object.hasOwn(COOK,k)){if(view!=='food'||fk!==k){if(view!=='food')from={v:view,y:scrollY};view='food';fk=k;fn=COOK[k].q||1}return true}if(R[h]&&h!=='food'){view=h;return true}return false};
-const go=v=>{view=v;trainDay=null;history.replaceState(null,'','#'+v);render();scrollTo(0,0)};
-const CHECK='<i class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>';
-const CH=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;let shut={};
-const tick=(act,id,on,title,sub)=>`<button type="button" class="tick" data-act="${act}" data-id="${id}" aria-pressed="${!!on}"><span><b>${title}</b>${sub?`<span class="meta">${sub}</span>`:''}</span>${CHECK}</button>`;
-const bar=(v,l)=>`<div class="bar" role="img" aria-label="${l}"><i style="width:${Math.max(0,Math.min(100,v*100))}%"></i></div>`;
-function week(){const mon=addD(cur,-((dt(cur).getDay()+6)%7));
-  return `<div class="row" style="margin-bottom:12px"><h2 style="margin:0">${title()}</h2><div class="row" style="gap:8px"><button type="button" class="arrow" data-act="wk" data-id="-7" aria-label="Previous week">${CH(-1)}</button><button type="button" class="arrow" data-act="wk" data-id="7" aria-label="Next week">${CH(1)}</button></div></div>
-  <div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=addD(mon,i),t=sums(d);return `<button type="button" data-act="date" data-id="${d}" aria-pressed="${d===cur}" aria-label="${nice(d,{weekday:'long',day:'numeric',month:'long'})}, ${t.n} of ${t.of} meals">${DAYS[dt(d).getDay()][0]}<span class="ring"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="var(--line)"/>${t.n?`<circle cx="20" cy="20" r="18.5" stroke="${d===cur?'var(--ink)':'var(--acc)'}" pathLength="100" stroke-dasharray="${t.n/t.of*100} 100"/>`:''}</svg>${dt(d).getDate()}</span></button>`}).join('')}</div>`}
-const title=()=>cur===today()?'Today':nice(cur,{weekday:'short',day:'numeric',month:'short'});
-
 const R={
-today(){const D=day(cur),t=sums(cur),w=dt(cur).getDay(),T=TRAIN[w],xs=[...T.x,...T.a],done=xs.filter(x=>D.ex[x.id]?.length).length;
-  return `${week()}<div class="hero" style="padding:16px">${thali(D,t)}</div>
-  <div class="grid"><div class="tile peach"><div class="lbl">Calories</div><div class="num">${fmt(t.k)}</div><div class="meta">of ${fmt(t.tk)} kcal</div>${bar(t.k/t.tk,'Calorie progress')}</div>
-   <button type="button" class="tile lilac" data-v="workout"><div class="lbl">Workout</div><div class="num">${T.t}</div><div class="meta">${xs.length?done+' of '+xs.length+' logged':'Walk or easy cardio'}</div></button></div>
-  <div class="tile sky" style="margin-top:12px"><div class="row"><div><div class="lbl">Water</div><div class="num">${(num(D.water)/4).toFixed(2).replace(/\.?0+$/,'')} of ${WATER/4} litres</div></div><div class="row" style="gap:8px"><button type="button" class="btn" data-act="water" data-id="-1" aria-label="One glass less">−</button><button type="button" class="btn" data-act="water" data-id="1" aria-label="Add a 250 ml glass">+</button></div></div><div class="glasses" aria-hidden="true">${Array.from({length:WATER},(_,i)=>`<i class="${i<num(D.water)?'on':''}"></i>`).join('')}</div></div>
-  <h3>Meals</h3><p class="note" style="margin-top:-8px">Tap a meal for its recipe, or the circle once you have eaten it.</p><ul class="list">${meals(cur).map(m=>`<li><div class="row"><button type="button" class="open" data-act="dish" data-id="${pageOf(m.id,cur)}:${m.id}" aria-label="${m.n}: open recipe">${bowl(m.id,cur)}<span><b>${m.n}</b><span class="meta">${m.text}</span></span><span class="r"><b class="num">${fmt(m.p)} g</b><span class="meta">${fmt(m.k)} kcal</span></span></button><button type="button" class="chk" data-act="meal" data-id="${m.id}" aria-pressed="${!!D.meals[m.id]}" aria-label="${m.n} eaten">${CHECK}</button></div>${m.id==='lu'?`<div class="meta" style="margin-top:12px">What is for lunch?</div><div class="chips" role="group" aria-label="What is for lunch" style="margin:8px 0 0">${Object.entries(LUNCH).map(([k,x])=>`<button type="button" data-act="lunch" data-id="${k}" aria-pressed="${k===ltype(cur)}">${x.n}</button>`).join('')}</div>`:''}</li>`).join('')}
-  ${D.extra.map((x,i)=>`<li class="row"><span><b>${esc(x.n)}</b><span class="meta" style="display:block">${fmt(num(x.p))} g protein, ${fmt(num(x.k))} kcal</span></span><button type="button" class="btn ghost" data-act="food" data-id="${i}">Edit</button></li>`).join('')}</ul>
-  <div class="tools"><button type="button" class="btn" data-act="food">Add other food</button></div>
-  <p class="note">Ate something different? Leave the meal unticked and add what you had. All figures are estimates.</p>
-  <h3>Habits</h3><ul class="list"><li>${tick('habit','sleep',D.sleep,'Slept 7-9 hours','Muscle is built in recovery')}</li><li>${tick('habit','creatine',D.creatine,'Creatine 3-5 g','Optional, any time of day')}</li></ul>`},
+  // SCREEN 1: HOME / DAILY OVERVIEW
+  today(){
+    const s=sett(),D=day(cur),t=sums(cur),w=dt(cur).getDay(),T=TRAIN[w],xs=[...T.x,...T.a];
+    const done=xs.filter(x=>D.ex[x.id]?.length).length;
+    const ms=meals(cur);
+    const pct=k=>Math.max(0,Math.min(100,k*100));
+    return `
+    <div class="top-bar">
+      <button type="button" class="greet" data-v="plan" aria-label="Profile and settings">
+        <span class="avatar">${esc(s.avatar||'😊')}</span>
+        <span>
+          <span class="greet-sub" style="display:block">${greeting()}</span>
+          <span class="greet-name" style="display:block">${esc(s.name||'Physique Tracker')}</span>
+        </span>
+      </button>
+      <div class="icon-row">
+        <button type="button" class="icon-btn" data-act="search" aria-label="Search meals and recipes">${ICO.search}</button>
+        <button type="button" class="icon-btn" data-act="notif" aria-label="Daily reminders">${ICO.bell}${D.water<WATER||!D.sleep||!D.creatine?'<span class="dot-badge"></span>':''}</button>
+      </div>
+    </div>
 
-workout(){const w=trainDay??dt(cur).getDay(),T=TRAIN[w],D=day(cur);
-  const row=x=>{const L=D.ex[x.id],l=lastLog(x.id,cur);return `<li class="ex"><div class="row"><b>${x.name}</b><span class="num r">${x.sets} × ${x.lo===x.hi?x.lo:x.lo+'-'+x.hi}${x.unit==='sec'?' sec':''}</span></div>
-   ${L?.length?`<div class="up">Done: ${esc(setText(L,x))}</div>`:`<div class="meta">${l?`Last, ${nice(l.date)}: ${esc(setText(l.sets,x))}. `:''}${hint(x,l)}</div>`}${x.cue?`<div class="meta">${x.cue}</div>`:''}
-   <div class="tools"><button type="button" class="btn ${L?.length?'ghost':''}" data-act="log" data-id="${w}:${x.id}">${L?.length?'Edit sets':'Log sets'}</button><button type="button" class="btn ghost" data-act="rest" data-id="${x.rest}">Rest ${Math.floor(x.rest/60)}:${String(x.rest%60).padStart(2,'0')}</button></div></li>`};
-  const xs=[...T.x,...T.a],dn=xs.filter(x=>D.ex[x.id]?.length).length;return `<h2>Workout</h2><div class="chips" role="group" aria-label="Training day">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-act="train" data-id="${i}" aria-pressed="${i===w}">${DAYS[i]}</button>`).join('')}</div>
-  <div class="tile lilac"><div class="big num" style="font-size:28px">${T.t}</div><div>${xs.length?`${dn} of ${xs.length} exercises logged, ${cur===today()?'today':title()}`:'A walk or 30 minutes of easy cardio is fine'}</div>${barbell(xs,D)}</div>
-  ${T.x.length?`<h3>Weights</h3><ul class="list">${T.x.map(row).join('')}</ul>`:''}
-  ${T.a.length?`<h3>Abs, after weights</h3><ul class="list">${T.a.map(row).join('')}</ul>`:''}
-  ${T.x.length?'<p class="note">Stop each set 1-2 reps before failure. Every 6-8 weeks, do half the sets for one week. If lifts drop for two weeks or joints ache, skip Saturday.</p>':''}`},
+    ${weekStrip()}
 
-diet(){const s=sett(),p=PH[s.phase],wk=[0,1,2,3,4,5,6].map(i=>sums(addD(today(),i))),k=wk.reduce((a,x)=>a+x.tk,0)/7,pr=wk.reduce((a,x)=>a+x.tp,0)/7;
-  return `<h2>Diet</h2><div class="chips" role="group" aria-label="Phase">${Object.entries(PH).map(([id,x])=>`<button type="button" data-act="phase" data-id="${id}" aria-pressed="${id===s.phase}">${x.n}</button>`).join('')}</div>
-  <div class="hero"><div class="lbl">Average day, ${p.goal}</div><div class="num big">${fmt(k)} <small>kcal</small></div><div>${fmt(pr)} g protein${num(s.adj)?`, including your ${s.adj>0?'+':'−'}${Math.abs(s.adj)} kcal change`:''}</div>
-  ${num(s.adj)?'<div class="tools"><button type="button" class="btn ghost" data-act="adj0">Remove the change</button></div>':''}</div>
-  <h3>Every day</h3><ul class="list">${p.m.map(([id,n,kc,g])=>`<li class="food"><span style="width:52px">${bowl(id,cur)}</span><span><b>${n}</b><span class="meta" style="display:block">${id==='bf'?'3 eggs or chilla, 2 roti or similar, 1 fruit'+(s.phase==='cut'?', 3 egg whites':''):id==='bed'?'250 ml toned milk':(id==='lu'?'Whatever is served. ':id==='di'?'Chicken, 200 g raw with bone, or 250 g after an egg or veg lunch. ':'')+p.s[id]}</span></span><span class="r"><b class="num">${id==='lu'?(g-23)+'-'+g:id==='di'?g+'-'+(g+8):g} g</b><span class="meta" style="display:block">${kc} kcal</span></span></li>`).join('')}</ul>
-  <h3>Food pages</h3>${Object.keys(TINT).map(g=>`<p class="lbl" style="margin:16px 0 8px">${g}</p><div class="gal">${Object.entries(COOK).filter(([,x])=>x.g===g).map(([k,x])=>`<button type="button" data-act="dish" data-id="${k}">${dishArt(x.art)}${x.n}</button>`).join('')}</div>`).join('')}
-  <details class="lilac" style="margin-top:32px" data-d="menu" ${shut.menu?'':'open'}><summary>Weekly menu</summary><ul class="list">${[1,2,3,4,5,6,0].map(i=>`<li class="days"><b>${DAYS[i]}</b><span><span class="meta">Breakfast</span> ${MENU[i].bf[0]}<br><span class="meta">Lunch</span> ${LUNCH[ldef(i)].t}<br><span class="meta">Dinner</span> ${dish(i,ldef(i))}</span></li>`).join('')}</ul></details>
-  <details class="butter" data-d="rules" ${shut.rules?'':'open'}><summary>Kitchen rules</summary><ul class="plain"><li>Chicken: weigh it raw, skinless, with bone: 200 g a meal, or 250 g at dinner after an egg or veg lunch. About 1.9 kg a week. Boneless: 135 g raw.</li><li>Oil: 3-4 tsp for the whole day.</li><li>Peanuts: weigh 30 g once. A second handful adds about 175 kcal.</li><li>Tea: 1 tsp sugar at most, and an hour away from lunch and dinner.</li><li>Leafy greens (palak, methi) 3-4 times a week.</li><li>When you get fish, have 100 g cooked, without bones, in place of chicken. Other days, add 1 tbsp ground flaxseed or 3-4 walnut halves.</li><li>Fibre is high. Build up over two weeks; if bloated, halve the chana first.</li><li>Eating out: 1-2 meals a week. Tandoori chicken, kebabs with roti or grilled fish.</li></ul></details>`},
+    <div class="sec-row">
+      <h2 class="sec-title">Daily Overview</h2>
+      <button type="button" class="sec-link" data-v="progress">Statistics ${ICO.next.replace('viewBox="0 0 24 24"','width="14" height="14" stroke="currentColor" fill="none" stroke-width="2.2" viewBox="0 0 24 24"')}</button>
+    </div>
 
-progress(){const ms=all('m-'),l=ms[ms.length-1],a=advise(),r=pace(ms),w=ms.filter(m=>num(m.waist)),s=sett(),wk=[6,5,4,3,2,1,0].map(i=>{const d=addD(today(),-i);return{d,...sums(d)}}),lg=wk.filter(x=>x.p>0);
-  const goals=[['Pull-ups, bodyweight',best('pullup',(k,n)=>k===0?n:0),8,'reps'],['Incline barbell press, 6 reps',best('inclinebb',(k,n)=>n>=6?k:0),60,'kg'],['Squat, 6 reps',best('squat',(k,n)=>n>=6?k:0),90,'kg']];
-  return `<h2>Progress</h2>${ms.length?`<div class="row"><div><div class="lbl">Latest weight, ${nice(l.date)}</div><div class="num big" style="margin-bottom:0">${num(l.weight)} <small>kg</small></div></div><button type="button" class="btn" data-act="weigh">Add weigh-in</button></div>
-   <div class="grid"><div class="cell"><div class="lbl">Pace, last 4 weeks</div><div class="num">${r==null?'Not yet':(r>0?'+':'')+r.toFixed(1)+' kg/mo'}</div><div class="meta">Target ${PH[s.phase].goal}</div></div><div class="cell"><div class="lbl">Waist at navel</div><div class="num">${w.length?num(w[w.length-1].waist)+' cm':'Not logged'}</div><div class="meta">${w.length>1?(d=>(d>0?'+':'')+d.toFixed(1)+' cm since '+nice(w[0].date))(num(w[w.length-1].waist)-num(w[0].waist)):'Keep it under half your height'}</div></div></div>
-   ${ms.length>1?'<div class="card" style="margin-top:12px"><b>Weight, 7-day average</b><svg id="chart" role="img" aria-label="Weight over time"></svg></div>':''}`
-   :`<div class="empty"><p>No weigh-ins yet. Weigh yourself in the morning, before eating, and measure your waist at the navel.</p><button type="button" class="btn" data-act="weigh">Add first weigh-in</button></div>`}
-  <div class="advice"><p>${esc(a.t)}</p>${a.step?`<button type="button" class="btn" data-act="adj" data-id="${a.step}">${a.step>0?'Add':'Remove'} 150 kcal a day</button>`:''}</div>
-  <h3>Protein, last 7 days</h3><div class="card"><div class="row"><div><div class="num" style="font-size:28px;line-height:1.2">${lg.length?fmt(lg.reduce((a,x)=>a+x.p,0)/lg.length)+' g':'No meals logged'}</div><div class="meta">${lg.length?`average over ${lg.length} logged day${lg.length>1?'s':''}`:'Tick meals in Today to fill this in'}</div></div></div><div class="cols">${wk.map(x=>`<span class="${x.d===today()?'now':''}">${x.p?fmt(x.p):'–'}<div><i style="height:${Math.min(100,x.p/x.tp*100)}%"></i></div>${DAYS[dt(x.d).getDay()][0]}</span>`).join('')}</div><div class="note" style="margin-top:8px">A full column is that day's target</div></div>
-  <h3>Strength goals for 6 months</h3><div class="card">${goals.map(([n,v,g,u])=>`<div class="row"><span>${n}</span><span class="num r">${v} of ${g} ${u}</span></div>${bar(v/g,n)}`).join('')}</div><p class="note">Filled in from your workout logs.</p>
-  ${ms.length?`<h3>Weigh-ins</h3><ul class="list">${[...ms].reverse().slice(0,30).map(m=>`<li class="row"><span>${nice(m.date,{day:'numeric',month:'short',year:'numeric'})}</span><span class="num">${num(m.weight)} kg${num(m.waist)?', '+num(m.waist)+' cm':''}</span><button type="button" class="btn ghost" data-act="weigh" data-id="${m.date}">Edit</button></li>`).join('')}</ul>`:''}
-  <p class="note">Take front, side and back photos every 4 weeks, same place and light. Compare 8-12 weeks apart.</p>`},
+    <div class="bento">
+      <button type="button" class="bento-card bento-carbs" data-v="progress" aria-label="Carbs ${fmt(t.c)} of ${fmt(t.tc)} grams">
+        <span class="bento-ico">${ICO.bread}</span>
+        <div>
+          <div class="bento-lbl">Carbs</div>
+          <div class="bento-val">${fmt(t.c)} g <span>/ ${fmt(t.tc)} g</span></div>
+          <div class="bento-track"><i style="width:${pct(t.c/(t.tc||1))}%"></i></div>
+        </div>
+      </button>
+      <button type="button" class="bento-card bento-protein" data-v="progress" aria-label="Protein ${fmt(t.p)} of ${fmt(t.tp)} grams">
+        <span class="bento-ico">${ICO.salmon}</span>
+        <div style="flex:1">
+          <div class="bento-lbl">Protein</div>
+          <div class="bento-val">${fmt(t.p)} g <span>/ ${fmt(t.tp)} g</span></div>
+          <div class="bento-track"><i style="width:${pct(t.p/(t.tp||1))}%"></i></div>
+        </div>
+      </button>
+      <button type="button" class="bento-card bento-fat" data-v="progress" aria-label="Fat ${fmt(t.f)} of ${fmt(t.tf)} grams">
+        <span class="bento-ico">${ICO.egg}</span>
+        <div style="flex:1">
+          <div class="bento-lbl">Fat</div>
+          <div class="bento-val">${fmt(t.f)} g <span>/ ${fmt(t.tf)} g</span></div>
+          <div class="bento-track"><i style="width:${pct(t.f/(t.tf||1))}%"></i></div>
+        </div>
+      </button>
+    </div>
 
-food(){const x=COOK[fk],D=day(cur),big=x.m?fc/200:1,f=x.q?fn/x.q:fn,kc=x.q?x.k*f:x.k+(x.m?165*(big-1):0),pr=x.q?x.p*f:x.p+(x.m?30*(big-1):0),ml=fm&&meals(cur).find(m=>m.id===fm&&pageOf(m.id,cur)===fk);
-  return `<div class="plate ${TINT[x.g]}"><button type="button" class="arrow" data-act="back" aria-label="Back">${CH(-1)}</button>${dishArt(x.art)}</div>
-  <h2 style="margin:20px 0 0">${x.n}</h2>
-  <div class="facts"><div><div class="num" style="font-size:20px">${fmt(kc)}</div><div class="meta">kcal</div></div><div><div class="num" style="font-size:20px">${fmt(pr)} g</div><div class="meta">protein</div></div><div><div class="num" style="font-size:20px">${x.t[0]+x.t[1]} min</div><div class="meta">${x.t[1]?x.t[1]+' cooking':'no cooking'}</div></div></div>
-  <p class="note">${x.q?'For '+fn+' '+x.u:'Per serving'}, this dish alone. Estimates.${ml?` The whole ${ml.n.toLowerCase()} is about ${fmt(ml.k)} kcal and ${fmt(ml.p)} g.`:''}</p>
-  ${ml?`<button type="button" class="btn ${D.meals[fm]?'ghost':''}" style="width:100%" data-act="meal" data-id="${fm}">${D.meals[fm]?'Eaten. Tap to undo':'Mark '+ml.n.toLowerCase()+' as eaten'}</button>`:''}
-  <div class="step" style="margin-top:32px"><h3 style="margin:0">Ingredients</h3><div class="row" style="gap:8px"><button type="button" class="arrow" data-act="qty" data-id="-1" aria-label="Less">−</button><span class="num" aria-live="polite">${fn} ${x.u||(fn>1?'servings':'serving')}</span><button type="button" class="arrow" data-act="qty" data-id="1" aria-label="More">+</button></div></div>
-  ${x.m?`<div class="chips" role="group" aria-label="Chicken per serving, raw with bone">${[200,250].map(g=>`<button type="button" data-act="bone" data-id="${g}" aria-pressed="${fc===g}">${g} g chicken</button>`).join('')}</div>`:''}
-  <ul class="list ing">${x.ing.map(([n,a,u,c])=>`<li><span>${n}</span><span class="num">${amt(typeof a==='number'?a*f*(c?big:1):a,u)}</span></li>`).join('')}</ul>
-  <h3>Method</h3><ol class="how">${x.how.map(t=>`<li>${t}</li>`).join('')}</ol>
-  ${x.tip?`<div class="advice"><p>${x.tip}</p></div>`:''}
-  <h3>Goes with</h3><div class="gal">${x.w.map(k=>`<button type="button" data-act="dish" data-id="${k}">${dishArt(COOK[k].art)}${COOK[k].n}</button>`).join('')}</div>
-  <p class="note" style="margin-top:20px">${x.src?`Ingredients adapted from “${x.src}” in the Indian Nutrient Databank, with oil and portions set for this plan. Method written for this app.`:'Recipe written for this app, not taken from a database.'}</p>`},
+    <button type="button" class="cal-strip" style="width:100%" data-v="progress">
+      <b class="num">${fmt(t.k)} <small>kcal</small></b>
+      <div class="cal-strip-bar"><i style="width:${pct(t.k/(t.tk||1))}%"></i></div>
+      <small class="num">${fmt(t.tk)} goal</small>
+    </button>
 
-plan(){const s=sett();let d=s.start;
-  const st=[['bulk','Fuller chest, shoulders and arms. Abs may look slightly softer.','+4 to 6 kg'],['cut','Upper abs clear, V-taper visible.','-3 to 4 kg'],['keep','Settle, then start the next bulk.','stable']];
-  return `<h2>Plan</h2><div class="row"><span>${s.start?'Started '+nice(s.start,{day:'numeric',month:'long',year:'numeric'}):'Set a start date to see when each phase ends.'}</span><button type="button" class="btn" data-act="start">${s.start?'Change date':'Set start date'}</button></div>
-  <ul class="list" style="margin-top:16px">${st.map(([id,t,kg])=>{const p=PH[id],a=d;if(d)d=addD(d,p.weeks*7);return `<li><div class="row"><b>${p.n}${id===s.phase?' <span class="up">(now)</span>':''}</b><span class="num r">${kg}</span></div><div class="meta">${p.len}${a?`: ${nice(a)} to ${nice(addD(d,-1),{day:'numeric',month:'short',year:'numeric'})}`:''}</div><div>${t}</div></li>`}).join('')}</ul>
-  <p class="note">Change phase in Diet. The full look, with a clear six-pack, takes about 2-3 years of these cycles.</p>
-  <h3>Blood tests before you start</h3><ul class="list">${TESTS.map((t,i)=>`<li>${tick('test',i,s.tests[i],t)}</li>`).join('')}</ul>
-  <p class="note">This is general guidance, not medical advice. See a doctor first if you have a kidney, liver, heart or blood sugar condition, or take regular medicine. Tell them if you use creatine; it can raise creatinine readings.</p>
-  <h3>Backup</h3><div class="tools"><button type="button" class="btn" data-act="copy">Copy backup</button></div><p class="note" id="copyMsg"></p>
-  <label class="f"><span>Paste a backup to restore it</span><textarea id="restoreText" rows="3"></textarea></label><button type="button" class="btn ghost" data-act="restore">Restore from backup</button><p class="note" id="restoreMsg" role="status"></p>
-  <h3>Start over</h3><button type="button" class="btn warn" data-act="wipe" id="wipeBtn">Delete all logs</button>`}
+    <div class="sec-row">
+      <h2 class="sec-title">Recently Logged</h2>
+      <button type="button" class="sec-link" data-act="food">+ Add food</button>
+    </div>
+
+    <div class="meal-stack">
+      ${ms.map(m=>{
+        const eaten=!!D.meals[m.id];
+        return `<div class="meal-card">
+          <div class="meal-card-top">
+            <button type="button" class="meal-open" data-act="dish" data-id="${pageOf(m.id,cur)}:${m.id}" aria-label="${m.n}: open recipe">
+              <span class="meal-thumb">${bowl(m.id,cur)}</span>
+              <span class="meal-info">
+                <span class="meal-title" style="display:block">${esc(m.shortTitle)} ${m.em}</span>
+                <span class="meal-sub" style="display:block">${esc(m.n)} · ${esc(m.text)}</span>
+                <span class="meal-stats">
+                  <span class="meal-kcal">${fmt(m.k)}<small>kcal</small></span>
+                  ${mchips(m.c,m.p,m.f)}
+                </span>
+              </span>
+            </button>
+            <button type="button" class="chk-btn" data-act="meal" data-id="${m.id}" aria-pressed="${eaten}" aria-label="${m.n} eaten">
+              <span class="chk-circle">${ICO.check}</span>
+            </button>
+          </div>
+          ${m.id==='lu'?`<div class="lunch-pills" role="group" aria-label="What is for lunch">${Object.entries(LUNCH).map(([k,x])=>`<button type="button" data-act="lunch" data-id="${k}" aria-pressed="${k===ltype(cur)}">${x.n}</button>`).join('')}</div>`:''}
+        </div>`;
+      }).join('')}
+
+      ${D.extra.map((x,i)=>{
+        const ek=num(x.k),ep=num(x.p);
+        const ec=x.c!=null?num(x.c):Math.max(0,Math.round((ek-ep*4)*.62/4));
+        const ef=x.f!=null?num(x.f):Math.max(0,Math.round((ek-ep*4)*.38/9));
+        return `<div class="meal-card">
+          <div class="meal-card-top">
+            <button type="button" class="meal-open" data-act="food" data-id="${i}">
+              <span class="meal-thumb">${dishArt('plus')}</span>
+              <span class="meal-info">
+                <span class="meal-title" style="display:block">${esc(x.n)}</span>
+                <span class="meal-sub" style="display:block">Custom logged food</span>
+                <span class="meal-stats">
+                  <span class="meal-kcal">${fmt(ek)}<small>kcal</small></span>
+                  ${mchips(ec,ep,ef)}
+                </span>
+              </span>
+            </button>
+            <button type="button" class="btn ghost sm" data-act="food" data-id="${i}">Edit</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card-pastel tint-lilac" style="margin-top:18px;cursor:pointer" data-v="workout">
+      <div class="row">
+        <div>
+          <div style="font-size:12px;font-weight:700;opacity:.75">TODAY'S WORKOUT</div>
+          <div style="font-size:18px;font-weight:800;margin-top:2px">${esc(T.t)}</div>
+          <div style="font-size:13px;opacity:.8;margin-top:2px">${xs.length?done+' of '+xs.length+' exercises logged':'Walk or easy cardio'}</div>
+        </div>
+        <button type="button" class="btn sm" data-v="workout">Open</button>
+      </div>
+    </div>
+
+    <div class="card-pastel tint-blue">
+      <div class="row">
+        <div>
+          <div style="font-size:12px;font-weight:700;opacity:.72">WATER</div>
+          <div style="font-size:18px;font-weight:800;margin-top:2px" class="num">${(num(D.water)/4).toFixed(2).replace(/\.?0+$/,'')} / ${WATER/4} L</div>
+        </div>
+        <div class="row" style="gap:8px">
+          <button type="button" class="sm-round" data-act="water" data-id="-1" aria-label="One glass less">−</button>
+          <button type="button" class="sm-round" data-act="water" data-id="1" aria-label="Add 250 ml glass">+</button>
+        </div>
+      </div>
+      <div class="glasses" aria-hidden="true">${Array.from({length:WATER},(_,i)=>`<i class="${i<num(D.water)?'on':''}"></i>`).join('')}</div>
+    </div>
+
+    <p class="note" style="text-align:center">All calorie and macro figures are estimates.</p>`;
+  },
+
+  // SCREEN 2: MEAL DETAIL / RECIPE
+  food(){
+    const x=COOK[fk],D=day(cur),big=x.m?fc/200:1,f=x.q?fn/x.q:fn;
+    const kc=x.q?x.k*f:x.k+(x.m?165*(big-1):0);
+    const pr=x.q?x.p*f:x.p+(x.m?30*(big-1):0);
+    const cb=(x.c??0)*(x.q?f:1);
+    const ft=(x.f??0)*(x.q?f:1)+(x.m?4*(big-1):0);
+    const ml=fm&&meals(cur).find(m=>m.id===fm&&pageOf(m.id,cur)===fk);
+    const fav=!!sett().favs?.[fk];
+    const totalCal=Math.max(1,cb*4+pr*4+ft*9);
+    return `
+    <div class="food-hero">
+      <div class="food-hero-nav">
+        <button type="button" class="icon-btn dark" data-act="back" aria-label="Back">${ICO.back}</button>
+        <button type="button" class="icon-btn dark ${fav?'liked':''}" data-act="fav" data-id="${fk}" aria-label="${fav?'Remove favorite':'Save favorite'}">${ICO.heart}</button>
+      </div>
+      <div class="food-art-stage">
+        ${heroSlide===0
+          ? bowlSvg(x.art,true)
+          : `<div class="macro-stage">
+              <div style="font-size:13px;font-weight:700;color:var(--soft)">Macro breakdown</div>
+              <div style="font-size:28px;font-weight:800;margin:4px 0" class="num">${fmt(kc)} <small style="font-size:14px;color:var(--soft)">kcal</small></div>
+              <div class="macro-bars">
+                <div><div class="macro-bar-row"><span style="color:var(--blue-ink)">Carbs</span><span>${fmt(cb)} g (${Math.round(cb*4/totalCal*100)}%)</span></div><div class="bar-slim"><i style="width:${Math.min(100,cb*4/totalCal*100)}%;background:var(--blue-ink)"></i></div></div>
+                <div><div class="macro-bar-row"><span style="color:var(--pink-ink)">Protein</span><span>${fmt(pr)} g (${Math.round(pr*4/totalCal*100)}%)</span></div><div class="bar-slim"><i style="width:${Math.min(100,pr*4/totalCal*100)}%;background:var(--pink-ink)"></i></div></div>
+                <div><div class="macro-bar-row"><span style="color:var(--peach-ink)">Fat</span><span>${fmt(ft)} g (${Math.round(ft*9/totalCal*100)}%)</span></div><div class="bar-slim"><i style="width:${Math.min(100,ft*9/totalCal*100)}%;background:var(--peach-ink)"></i></div></div>
+              </div>
+            </div>`
+        }
+      </div>
+      <div class="pager-dots" role="tablist" aria-label="Dish view">
+        <button type="button" data-act="hslide" data-id="0" aria-current="${heroSlide===0}" aria-label="Dish illustration"></button>
+        <button type="button" data-act="hslide" data-id="1" aria-current="${heroSlide===1}" aria-label="Macro chart"></button>
+      </div>
+    </div>
+
+    <div class="food-sheet">
+      <div class="food-title-row">
+        <h2>${esc(x.n)} ${x.em||''}</h2>
+        <div class="icon-row">
+          <button type="button" class="icon-btn outline" data-act="copyRecipe" data-id="${fk}" aria-label="Copy recipe">${ICO.download}</button>
+          <button type="button" class="icon-btn outline" data-act="shareRecipe" data-id="${fk}" aria-label="Share recipe">${ICO.share}</button>
+        </div>
+      </div>
+
+      <div class="food-macro-row">
+        <span class="food-kcal-big">${fmt(kc)}<small>kcal</small></span>
+        ${mchips(cb,pr,ft)}
+      </div>
+
+      ${ml?`<button type="button" class="btn ${D.meals[fm]?'green':'full'}" style="width:100%;margin-bottom:14px;min-height:46px" data-act="meal" data-id="${fm}">${D.meals[fm]?'✓ Eaten · Tap to undo':'Mark '+esc(ml.n.toLowerCase())+' as eaten'}</button>`:''}
+
+      <div class="food-desc-card">
+        <p>${esc(x.d||'Fresh home-cooked dish balanced for your daily nutrition plan.')}</p>
+        <div class="food-meta-grid">
+          <div>
+            <div class="food-meta-lbl">Servings</div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-act="qty" data-id="-1" aria-label="Less">−</button>
+              <span class="step-val" aria-live="polite">${fn}</span>
+              <button type="button" class="step-btn" data-act="qty" data-id="1" aria-label="More">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="food-meta-lbl">Preparation</div>
+            <div class="food-meta-val">${x.t[0]} Mins</div>
+          </div>
+          <div>
+            <div class="food-meta-lbl">Cook</div>
+            <div class="food-meta-val">${x.t[1]?x.t[1]+' mins':'No cook'}</div>
+          </div>
+        </div>
+        ${x.m?`<div class="seg" style="margin:14px 0 0;background:var(--card)">${[200,250].map(g=>`<button type="button" data-act="bone" data-id="${g}" aria-pressed="${fc===g}">${g} g chicken</button>`).join('')}</div>`:''}
+      </div>
+
+      <div class="acc-stack">
+        <div class="acc-card directions ${accOpen.dir?'open':''}">
+          <button type="button" class="acc-head" data-act="acc" data-id="dir" aria-expanded="${accOpen.dir}">
+            <span>Directions</span>${ICO.chev}
+          </button>
+          <div class="acc-body">
+            <ol class="dir-list">${x.how.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+          </div>
+        </div>
+        <div class="acc-card ingredients ${accOpen.ing?'open':''}">
+          <button type="button" class="acc-head" data-act="acc" data-id="ing" aria-expanded="${accOpen.ing}">
+            <span>Ingredients</span>${ICO.chev}
+          </button>
+          <div class="acc-body">
+            <ul class="ing-list">${x.ing.map(([n,a,u,c])=>`<li><span class="ing-name"><span class="ing-emo">${ingEmo(n)}</span><span>${esc(n)}</span></span><span class="ing-amt">${amt(typeof a==='number'?a*f*(c?big:1):a,u)}</span></li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+
+      ${x.tip?`<div class="card-pastel tint-amber" style="font-size:13.5px;line-height:1.45"><b>Tip:</b> ${esc(x.tip)}</div>`:''}
+
+      <div class="sec-row" style="margin-top:18px"><h3 class="sec-title">Goes with</h3></div>
+      <div class="gal">${x.w.map(k=>`<button type="button" class="gal-card" data-act="dish" data-id="${k}">${dishArt(COOK[k].art)}<b>${esc(COOK[k].n)}</b><span>${COOK[k].k} kcal · ${COOK[k].p}g P</span></button>`).join('')}</div>
+
+      <p class="note" style="margin-top:16px">${x.src?`Ingredients adapted from “${esc(x.src)}” in the Indian Nutrient Databank, with oil and portions set for this plan.`:'Recipe written for this app.'} ${x.q?'Values scaled for '+fn+' '+x.u+'.':'Values are per serving.'}</p>
+    </div>`;
+  },
+
+  // SCREEN 3: STATISTIC / PROGRESS
+  progress(){
+    const ms=all('m-'),l=ms[ms.length-1],r=pace(ms),s=sett();
+    const wList=ms.filter(m=>num(m.waist));
+    const series=nutritionSeries(statRange);
+    const totalCal=series.reduce((a,x)=>a+x.tot,0);
+    const activeDays=series.reduce((a,x)=>a+(x.n||0),0);
+    const avgCal=statRange==='day'?totalCal:(activeDays?totalCal/activeDays:0);
+    const periodLabel={day:'Today',week:'In this week',month:'In this month',year:'In this year'}[statRange];
+    const recentW=ms.filter(m=>gap(m.date,today())<={day:0,week:7,month:30,year:365}[statRange]);
+    const deltaW=recentW.length>=2?num(recentW[recentW.length-1].weight)-num(recentW[0].weight):null;
+    const goals=[
+      ['Pull-ups, bodyweight',best('pullup',(k,n)=>k===0?n:0),8,'reps'],
+      ['Incline barbell press, 6 reps',best('inclinebb',(k,n)=>n>=6?k:0),60,'kg'],
+      ['Squat, 6 reps',best('squat',(k,n)=>n>=6?k:0),90,'kg']
+    ];
+    return `
+    <div class="sub-head">
+      <button type="button" class="icon-btn" data-act="backFromStat" aria-label="Back">${ICO.back}</button>
+      <h2>Statistic</h2>
+      <span class="head-spacer"></span>
+    </div>
+
+    <div class="seg" role="group" aria-label="Time range">
+      ${[['day','Day'],['week','Week'],['month','Month'],['year','Year']].map(([k,lbl])=>`<button type="button" data-act="srange" data-id="${k}" aria-pressed="${statRange===k}">${lbl}</button>`).join('')}
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Nutrition</h3></div>
+    <div class="card">
+      <div class="stat-top">
+        <div class="stat-metrics">
+          <div>
+            <div class="stat-big">${fmt(totalCal)}</div>
+            <div class="stat-lbl">Total Calories</div>
+          </div>
+          <div>
+            <div class="stat-big">${fmt(avgCal)}</div>
+            <div class="stat-lbl">${statRange==='day'?'Logged Today':'Daily Average'}</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn outline" data-act="exportStats" aria-label="Copy nutrition summary">${ICO.download}</button>
+      </div>
+      ${nutritionChartSvg(series)}
+    </div>
+
+    <div class="sec-row" style="margin-top:6px"><h3 class="sec-title">Body Weight</h3>${wList.length?`<span class="muted">Waist ${num(wList[wList.length-1].waist)} cm</span>`:''}</div>
+    <div class="card">
+      <div class="stat-top">
+        <div>
+          <div class="stat-big">${deltaW!=null?(deltaW>0?'+':'')+deltaW.toFixed(1)+' kg':l?num(l.weight).toFixed(1)+' kg':'— kg'}</div>
+          <div class="stat-lbl">${deltaW!=null?periodLabel:l?'Latest '+nice(l.date):'Tap + to log weight'}</div>
+        </div>
+        <button type="button" class="icon-btn outline" data-act="weigh" aria-label="Log weigh-in">${ICO.download}</button>
+      </div>
+      ${bodyChartSvg(recentW)}
+    </div>
+
+    <button type="button" class="btn full" style="margin:6px 0 22px" data-act="aiAnalytic">
+      <span style="display:inline-flex;width:19px;height:19px">${ICO.sparkle}</span>
+      Start analytic with AI
+    </button>
+
+    <div class="sec-row"><h3 class="sec-title">Pace & Goals</h3><span class="muted">${r!=null?(r>0?'+':'')+r.toFixed(1)+' kg/mo':'Target '+esc(PH[s.phase].goal)}</span></div>
+    <div class="card">
+      ${goals.map(([n,v,g,u])=>`<div style="margin-bottom:14px"><div class="row" style="font-size:13.5px"><b>${n}</b><span class="num muted">${v} / ${g} ${u}</span></div><div class="bar-slim"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join('')}
+      <p class="note" style="margin:0">Filled in automatically from your workout logs.</p>
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Weigh-ins</h3><button type="button" class="btn ghost sm" data-act="weigh">+ Log weight</button></div>
+    <div class="card">
+      ${ms.length?`<ul class="list-clean">${[...ms].reverse().slice(0,20).map(m=>`<li class="row"><span style="font-size:13.5px">${nice(m.date,{day:'numeric',month:'short',year:'numeric'})}</span><span class="num" style="font-weight:700">${num(m.weight)} kg${num(m.waist)?' · '+num(m.waist)+' cm':''}</span><button type="button" class="btn ghost sm" data-act="weigh" data-id="${m.date}">Edit</button></li>`).join('')}</ul>`
+      :`<div class="empty-state"><p>No weigh-ins yet. Weigh yourself in the morning before eating and measure waist at the navel.</p><button type="button" class="btn sm" data-act="weigh">Add first weigh-in</button></div>`}
+    </div>
+    <p class="note" style="text-align:center">Take front, side and back photos every 4 weeks in the same place and light.</p>`;
+  },
+
+  // TRACKER: WORKOUT VIEW
+  workout(){
+    const w=trainDay??dt(cur).getDay(),T=TRAIN[w],D=day(cur);
+    const xs=[...T.x,...T.a],dn=xs.filter(x=>D.ex[x.id]?.length).length;
+    const row=x=>{
+      const L=D.ex[x.id],l=lastLog(x.id,cur);
+      return `<div class="ex-item">
+        <div class="row"><b>${esc(x.name)}</b><span class="num muted" style="font-weight:700">${x.sets} × ${x.lo===x.hi?x.lo:x.lo+'-'+x.hi}${x.unit==='sec'?' sec':''}</span></div>
+        ${L?.length?`<div class="ex-done">✓ Done: ${esc(setText(L,x))}</div>`:`<div class="ex-meta">${l?`Last, ${nice(l.date)}: ${esc(setText(l.sets,x))}. `:''}${hint(x,l)}</div>`}
+        ${x.cue?`<div class="ex-meta">${esc(x.cue)}</div>`:''}
+        <div class="tools">
+          <button type="button" class="btn sm ${L?.length?'ghost':''}" data-act="log" data-id="${w}:${x.id}">${L?.length?'Edit sets':'Log sets'}</button>
+          <button type="button" class="btn ghost sm" data-act="rest" data-id="${x.rest}">Rest ${Math.floor(x.rest/60)}:${String(x.rest%60).padStart(2,'0')}</button>
+        </div>
+      </div>`;
+    };
+    return `
+    <div class="sub-head"><span class="head-spacer"></span><h2>Tracker</h2><button type="button" class="icon-btn" data-v="progress" aria-label="Statistics">${ICO.tracker}</button></div>
+    <div class="seg" role="group" aria-label="Tracker mode">
+      <button type="button" data-act="ttab" data-id="workout" aria-pressed="true">Workout</button>
+      <button type="button" data-act="ttab" data-id="diet" aria-pressed="false">Diet & Recipes</button>
+    </div>
+
+    <div class="seg" role="group" aria-label="Training day" style="margin-bottom:14px">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-act="train" data-id="${i}" aria-pressed="${i===w}">${DAYS[i].slice(0,2)}</button>`).join('')}</div>
+
+    <div class="card-pastel tint-lilac">
+      <div style="font-size:12px;font-weight:700;opacity:.7">${DAYS[w].toUpperCase()} SPLIT</div>
+      <div style="font-size:24px;font-weight:800;margin-top:2px;letter-spacing:-.02em">${esc(T.t)}</div>
+      <div style="font-size:13px;opacity:.82;margin-top:4px">${xs.length?`${dn} of ${xs.length} exercises logged · ${cur===today()?'today':nice(cur)}`:'A walk or 30 minutes of easy cardio is great'}</div>
+      ${xs.length?barbell(xs,D):''}
+    </div>
+
+    ${T.x.length?`<div class="sec-row"><h3 class="sec-title">Weights</h3></div><div class="card">${T.x.map(row).join('')}</div>`:''}
+    ${T.a.length?`<div class="sec-row"><h3 class="sec-title">Abs, after weights</h3></div><div class="card">${T.a.map(row).join('')}</div>`:''}
+    ${T.x.length?'<p class="note">Stop each set 1-2 reps before failure. Every 6-8 weeks, do half the sets for one week. If lifts drop for two weeks or joints ache, skip Saturday.</p>':''}`;
+  },
+
+  // TRACKER: DIET & RECIPES VIEW
+  diet(){
+    const s=sett(),p=PH[s.phase],wk=[0,1,2,3,4,5,6].map(i=>sums(addD(today(),i)));
+    const avgK=wk.reduce((a,x)=>a+x.tk,0)/7,avgP=wk.reduce((a,x)=>a+x.tp,0)/7;
+    const avgC=wk.reduce((a,x)=>a+x.tc,0)/7,avgF=wk.reduce((a,x)=>a+x.tf,0)/7;
+    const cats=['All','Breakfast','Mains','Snacks','Sides','Favorites'];
+    const entries=Object.entries(COOK).filter(([k,x])=>recFilter==='All'?true:recFilter==='Favorites'?!!s.favs?.[k]:x.g===recFilter);
+    return `
+    <div class="sub-head"><span class="head-spacer"></span><h2>Tracker</h2><button type="button" class="icon-btn" data-act="search" aria-label="Search recipes">${ICO.search}</button></div>
+    <div class="seg" role="group" aria-label="Tracker mode">
+      <button type="button" data-act="ttab" data-id="workout" aria-pressed="false">Workout</button>
+      <button type="button" data-act="ttab" data-id="diet" aria-pressed="true">Diet & Recipes</button>
+    </div>
+
+    <div class="seg" role="group" aria-label="Phase" style="margin-bottom:14px">${Object.entries(PH).map(([id,x])=>`<button type="button" data-act="phase" data-id="${id}" aria-pressed="${id===s.phase}">${x.n}</button>`).join('')}</div>
+
+    <div class="card-pastel tint-mint">
+      <div style="font-size:12.5px;font-weight:700;color:var(--green-deep)">Average day · ${esc(p.goal)}</div>
+      <div style="font-size:32px;font-weight:800;letter-spacing:-.03em;margin:4px 0 8px" class="num">${fmt(avgK)} <small style="font-size:15px;font-weight:600;color:var(--soft)">kcal</small></div>
+      <div class="chip-row">${mchips(avgC,avgP,avgF)}</div>
+      ${num(s.adj)?`<div class="tools"><span class="muted">Active adjustment: ${s.adj>0?'+':'−'}${Math.abs(s.adj)} kcal</span><button type="button" class="btn ghost sm" data-act="adj0">Reset</button></div>`:''}
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Recipes</h3><span class="muted">${entries.length} dishes</span></div>
+    <div class="pill-scroll">${cats.map(c=>`<button type="button" class="fpill" data-act="rfilter" data-id="${c}" aria-pressed="${recFilter===c}">${c==='Favorites'?'♥ Saved':c}</button>`).join('')}</div>
+    ${entries.length?`<div class="gal">${entries.map(([k,x])=>`<button type="button" class="gal-card" data-act="dish" data-id="${k}">${dishArt(x.art)}<b>${esc(x.n)} ${x.em||''}</b><span>${x.k} kcal · ${x.p}g P</span></button>`).join('')}</div>`
+    :`<div class="card empty-state"><p>No saved recipes yet. Tap the heart icon on any meal page to save it here.</p></div>`}
+
+    <div class="acc-stack" style="margin-top:20px">
+      <div class="acc-card directions ${!shut.rules?'open':''}">
+        <button type="button" class="acc-head" data-act="shut" data-id="rules"><span>Kitchen rules</span>${ICO.chev}</button>
+        <div class="acc-body">
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:7px">
+            <li>Chicken: weigh raw, skinless, with bone (200 g, or 250 g at dinner after an egg/veg lunch). Boneless: 135 g raw.</li>
+            <li>Oil: 3-4 tsp for the whole day.</li>
+            <li>Peanuts: weigh 30 g once. A second handful adds ~175 kcal.</li>
+            <li>Tea: max 1 tsp sugar, an hour away from lunch and dinner.</li>
+            <li>Leafy greens (palak, methi) 3-4 times a week.</li>
+            <li>Fish: 100 g cooked boneless in place of chicken; otherwise add 1 tbsp ground flaxseed or 3-4 walnut halves.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-card ingredients ${!shut.menu?'open':''}">
+        <button type="button" class="acc-head" data-act="shut" data-id="menu"><span>Weekly menu</span>${ICO.chev}</button>
+        <div class="acc-body">
+          <ul class="ing-list">${[1,2,3,4,5,6,0].map(i=>`<li style="align-items:flex-start"><div class="days-grid" style="width:100%"><b>${DAYS[i]}</b><span><b>BF:</b> ${esc(MENU[i].bf[0])}<br><b>LU:</b> ${esc(LUNCH[ldef(i)].n)}<br><b>DI:</b> ${esc(dish(i,ldef(i)))}</span></div></li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  // HABITS VIEW (Tab 4 - matches apple icon "Habits" in reference!)
+  habits(){
+    const D=day(cur),sun=addD(cur,-dt(cur).getDay()),wk=[0,1,2,3,4,5,6].map(i=>addD(sun,i));
+    const mealDone=sums(cur);
+    return `
+    <div class="sub-head"><span class="head-spacer"></span><h2>Habits</h2><button type="button" class="icon-btn" data-v="progress" aria-label="Statistics">${ICO.tracker}</button></div>
+
+    <div class="card-pastel tint-blue">
+      <div class="row">
+        <div>
+          <div style="font-size:12px;font-weight:700;opacity:.7">HYDRATION</div>
+          <div style="font-size:26px;font-weight:800;margin-top:2px" class="num">${(num(D.water)/4).toFixed(2).replace(/\.?0+$/,'')} / ${WATER/4} L</div>
+          <div style="font-size:12.5px;opacity:.78">${num(D.water)} of ${WATER} glasses (250 ml each)</div>
+        </div>
+        <div class="row" style="gap:8px">
+          <button type="button" class="sm-round" data-act="water" data-id="-1" aria-label="One glass less">−</button>
+          <button type="button" class="sm-round" data-act="water" data-id="1" aria-label="Add 250 ml glass">+</button>
+        </div>
+      </div>
+      <div class="glasses">${Array.from({length:WATER},(_,i)=>`<i class="${i<num(D.water)?'on':''}"></i>`).join('')}</div>
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Daily checklist</h3><span class="muted">${nice(cur)}</span></div>
+    <div class="meal-stack">
+      <div class="meal-card">
+        <button type="button" class="tick-row" data-act="habit" data-id="sleep" aria-pressed="${!!D.sleep}">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="bento-ico" style="width:44px;height:44px;background:var(--lilac-soft);font-size:20px">😴</span>
+            <div><b style="display:block;font-size:14.5px">Slept 7-9 hours</b><span class="muted">Muscle is built in recovery</span></div>
+          </div>
+          <span class="chk-btn" aria-pressed="${!!D.sleep}"><span class="chk-circle">${ICO.check}</span></span>
+        </button>
+      </div>
+      <div class="meal-card">
+        <button type="button" class="tick-row" data-act="habit" data-id="creatine" aria-pressed="${!!D.creatine}">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="bento-ico" style="width:44px;height:44px;background:var(--green-soft);font-size:20px">💊</span>
+            <div><b style="display:block;font-size:14.5px">Creatine 3-5 g</b><span class="muted">Optional, any time of day</span></div>
+          </div>
+          <span class="chk-btn" aria-pressed="${!!D.creatine}"><span class="chk-circle">${ICO.check}</span></span>
+        </button>
+      </div>
+      <div class="meal-card">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="bento-ico" style="width:44px;height:44px;background:var(--peach-soft);font-size:20px">🍽️</span>
+            <div><b style="display:block;font-size:14.5px">Meals logged</b><span class="muted">${mealDone.n} of ${mealDone.of} planned meals</span></div>
+          </div>
+          <span class="num" style="font-weight:800;font-size:15px;color:var(--green-deep)">${Math.round(mealDone.n/(mealDone.of||1)*100)}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-row" style="margin-top:20px"><h3 class="sec-title">This week</h3></div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">Sleep</div>
+      <div class="h-dots">${wk.map((d,i)=>`<div class="h-dot-col"><span class="h-dot ${day(d).sleep?'on':''}">✓</span><span>${SHORTD[i]}</span></div>`).join('')}</div>
+      <div style="font-size:13px;font-weight:700;margin:16px 0 4px">Creatine</div>
+      <div class="h-dots">${wk.map((d,i)=>`<div class="h-dot-col"><span class="h-dot ${day(d).creatine?'on':''}">✓</span><span>${SHORTD[i]}</span></div>`).join('')}</div>
+      <div style="font-size:13px;font-weight:700;margin:16px 0 4px">Water goal (14 glasses)</div>
+      <div class="h-dots">${wk.map((d,i)=>`<div class="h-dot-col"><span class="h-dot ${num(day(d).water)>=WATER?'on':''}">✓</span><span>${SHORTD[i]}</span></div>`).join('')}</div>
+    </div>`;
+  },
+
+  // SETTINGS / PLAN VIEW
+  plan(){
+    const s=sett();let d=s.start;
+    const st=[['bulk','Fuller chest, shoulders and arms. Abs may look slightly softer.','+4 to 6 kg'],['cut','Upper abs clear, V-taper visible.','-3 to 4 kg'],['keep','Settle, then start the next bulk.','stable']];
+    return `
+    <div class="sub-head"><span class="head-spacer"></span><h2>Settings</h2><span class="head-spacer"></span></div>
+
+    <div class="card">
+      <div class="row">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="avatar" style="width:52px;height:52px;font-size:26px">${esc(s.avatar||'😊')}</span>
+          <div>
+            <b style="display:block;font-size:16px">${esc(s.name||'Physique Tracker')}</b>
+            <span class="muted">${esc(syncStatus)}</span>
+          </div>
+        </div>
+        <button type="button" class="btn ghost sm" data-act="profile">Edit</button>
+      </div>
+      <div class="seg" style="margin:14px 0 0" role="group" aria-label="Appearance">
+        <button type="button" data-act="theme" data-id="light" aria-pressed="${(s.theme||'light')==='light'}">☀️ Light</button>
+        <button type="button" data-act="theme" data-id="dark" aria-pressed="${s.theme==='dark'}">🌙 Dark</button>
+      </div>
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Body Plan</h3><button type="button" class="btn ghost sm" data-act="start">${s.start?'Edit':'Set start'}</button></div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:12px">${s.start?'Started '+nice(s.start,{day:'numeric',month:'long',year:'numeric'})+(s.height?' · Height '+s.height+' cm':''):'Set a start date to see when each phase ends.'}</div>
+      <ul class="list-clean">${st.map(([id,t,kg])=>{
+        const p=PH[id],a=d;if(d)d=addD(d,p.weeks*7);
+        return `<li><div class="row"><b>${p.n}${id===s.phase?'<span class="tag-now">Now</span>':''}</b><span class="num" style="font-weight:700">${kg}</span></div><div class="muted" style="margin-top:2px">${p.len}${a?`: ${nice(a)} to ${nice(addD(d,-1),{day:'numeric',month:'short',year:'numeric'})}`:''}</div><div style="font-size:13px;color:var(--ink-2);margin-top:3px">${t}</div></li>`;
+      }).join('')}</ul>
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Blood tests before starting</h3></div>
+    <div class="card">
+      <ul class="list-clean">${TESTS.map((t,i)=>`<li><button type="button" class="tick-row" data-act="test" data-id="${i}" aria-pressed="${!!s.tests[i]}"><span style="font-size:14px;font-weight:500">${esc(t)}</span><span class="chk-btn" aria-pressed="${!!s.tests[i]}"><span class="chk-circle">${ICO.check}</span></span></button></li>`).join('')}</ul>
+      <p class="note">General guidance, not medical advice. Tell your doctor if you take creatine; it can raise creatinine readings.</p>
+    </div>
+
+    <div class="sec-row"><h3 class="sec-title">Backup & Restore</h3></div>
+    <div class="card">
+      <button type="button" class="btn green full" data-act="copy" style="min-height:44px">Copy backup JSON</button>
+      <p class="note" id="copyMsg"></p>
+      <label class="f" style="margin-top:12px"><span>Paste a backup to restore</span><textarea id="restoreText" rows="3"></textarea></label>
+      <button type="button" class="btn ghost full" data-act="restore" style="min-height:44px">Restore from backup</button>
+      <p class="note" id="restoreMsg" role="status"></p>
+    </div>
+
+    <div class="card">
+      <b style="display:block;margin-bottom:8px">Start over</b>
+      <button type="button" class="btn warn full" data-act="wipe" id="wipeBtn" style="min-height:44px">Delete all logs</button>
+    </div>`;
+  }
 };
-function chart(){const el=$('chart');if(!el)return;const W=el.clientWidth,H=220,ms=all('m-').filter(m=>num(m.weight)).slice(-120);if(ms.length<2||!W)return;
-  const y=ms.map(m=>num(m.weight)),lo=Math.floor(Math.min(...y)-.5),hi=Math.ceil(Math.max(...y)+.5),span=gap(ms[0].date,ms[ms.length-1].date)||1;
-  const X=m=>44+(W-60)*gap(ms[0].date,m.date)/span,Y=v=>16+(H-50)*(hi-v)/(hi-lo);
-  const avg=ms.map(m=>{const r=ms.filter(n=>{const g=gap(n.date,m.date);return g>=0&&g<7});return r.reduce((a,n)=>a+num(n.weight),0)/r.length});
-  const base=H-34,L=ms.map((m,i)=>X(m).toFixed(1)+' '+Y(avg[i]).toFixed(1)).join('L'),e=ms[ms.length-1],ey=Y(avg[avg.length-1]);
-  el.innerHTML=[lo,(lo+hi)/2,hi].map(v=>`<path d="M44 ${Y(v)}H${W-8}" stroke="var(--line)"/><text x="36" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+`<path d="M${L}V${base}H44Z" fill="var(--lilac)" opacity=".6"/>`+ms.map(m=>`<circle cx="${X(m)}" cy="${Y(num(m.weight))}" r="2" fill="var(--soft)"/>`).join('')+`<path d="M${L}" fill="none" stroke="light-dark(#5a4dc4,#b3aaf5)" style="stroke:light-dark(#5a4dc4,#b3aaf5)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(e)}" cy="${ey}" r="6" style="fill:light-dark(#5a4dc4,#b3aaf5)" stroke="var(--card)" stroke-width="2"/><text x="44" y="${H-6}">${nice(ms[0].date)}</text><text x="${W-8}" y="${H-6}" text-anchor="end">${nice(e.date)}</text>`}
-function render(){const a=document.activeElement?.dataset,ch=document.querySelector('.chips')?.scrollLeft;nav();$('view').innerHTML=R[view]();chart();
-  const c=document.querySelector('.chips');if(c&&ch)c.scrollLeft=ch;
-  if(a?.act)[...document.querySelectorAll('[data-act]')].filter(e=>e.dataset.act===a.act&&e.dataset.id===a.id).pop()?.focus({preventScroll:true})}
 
-// ---------- form sheet ----------
+function render(){
+  applyTheme();
+  const a=document.activeElement?.dataset;
+  nav();
+  const main=$('view');
+  main.className=view==='food'?'full-top':view==='progress'?'no-nav':'';
+  main.innerHTML=R[view]();
+  if(a?.act)[...document.querySelectorAll('[data-act]')].filter(e=>e.dataset.act===a.act&&e.dataset.id===a.id).pop()?.focus({preventScroll:true});
+}
+
+// ---------- modal bottom sheet ----------
 let formSave=null,formDel=null;
 const F=(k,l,t,v,o='')=>`<label class="f"><span>${l}</span><input id="fld_${k}" name="${k}" type="${t}" ${t==='number'?'inputmode="decimal" step="any" min="0"':''} value="${esc(v)}" ${o}></label>`;
-function openForm(ref,title,html,onSave,onDel){formRef=ref;formSave=onSave;formDel=onDel;
-  $('sheetForm').innerHTML=`<h3 id="sheetTitle">${esc(title)}</h3>${html}<div class="acts"><div>${onDel?'<button type="button" class="btn warn" data-f="del">Delete</button>':''}</div><div style="display:flex;gap:8px"><button type="button" class="btn ghost" data-f="cancel">Cancel</button><button type="submit" class="btn">Save</button></div></div>`;
-  $('sheet').classList.add('on');$('sheetForm').querySelector('input')?.focus()}
+function openSheet(ref,html){
+  formRef=ref;formSave=formDel=null;
+  $('sheetBox').innerHTML=`<div class="sheet-handle"></div>${html}`;
+  $('sheet').classList.add('on');
+}
+function openForm(ref,title,html,onSave,onDel){
+  formRef=ref;formSave=onSave;formDel=onDel;
+  $('sheetBox').innerHTML=`<div class="sheet-handle"></div><form id="sheetForm"><h3 id="sheetTitle">${esc(title)}</h3>${html}<div class="acts"><div>${onDel?'<button type="button" class="btn warn sm" data-f="del">Delete</button>':''}</div><div style="display:flex;gap:8px"><button type="button" class="btn ghost sm" data-f="cancel">Cancel</button><button type="submit" class="btn sm">Save</button></div></div></form>`;
+  $('sheet').classList.add('on');
+  $('sheetBox').querySelector('input')?.focus();
+}
 const closeForm=()=>{$('sheet').classList.remove('on');formRef=formSave=formDel=null;render()};
-$('sheetForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));formSave?.(d);closeForm()});
-$('sheetForm').addEventListener('click',e=>{const a=e.target.dataset.f;if(a==='cancel')closeForm();if(a==='del'){formDel?.();closeForm()}});
+$('sheetBox').addEventListener('submit',e=>{if(e.target.id!=='sheetForm')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));formSave?.(d);closeForm()});
+$('sheetBox').addEventListener('click',e=>{
+  const a=e.target.dataset.f;
+  if(a==='cancel')closeForm();
+  if(a==='del'){formDel?.();closeForm()}
+  const qa=e.target.closest('[data-qa]');
+  if(qa){const k=qa.dataset.qa;closeForm();if(k==='food')acts.food();else if(k==='weigh')acts.weigh();else if(k==='stat')go('progress');else if(k==='workout'){trackerTab='workout';go('workout')}else if(k==='diet'){trackerTab='diet';go('diet')}else if(k==='ai')acts.aiAnalytic();}
+  const sr=e.target.closest('[data-sdish]');
+  if(sr){const k=sr.dataset.sdish;closeForm();location.hash='food-'+k}
+});
+$('sheetBox').addEventListener('input',e=>{
+  if(e.target.id==='recipeSearch'){
+    const q=e.target.value.trim().toLowerCase();
+    const list=Object.entries(COOK).filter(([k,x])=>!q||x.n.toLowerCase().includes(q)||x.g.toLowerCase().includes(q)||x.ing.some(i=>i[0].toLowerCase().includes(q))).slice(0,12);
+    const box=$('searchResults');if(box)box.innerHTML=list.length?list.map(([k,x])=>`<button type="button" class="search-item" data-sdish="${k}">${dishArt(x.art)}<div><b style="display:block;font-size:14px">${esc(x.n)} ${x.em||''}</b><span class="muted">${x.k} kcal · ${x.p}g P · ${x.g}</span></div></button>`).join(''):`<p class="muted">No recipes matching “${esc(q)}”.</p>`;
+  }
+});
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeForm()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&formRef)closeForm()});
-function toast(msg,fn){undo=fn;$('toastUndo').hidden=!fn;$('toastMsg').textContent=msg;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{$('toast').classList.remove('on');undo=null},6000)}
+
+function toast(msg,fn){
+  undo=fn;$('toastUndo').hidden=!fn;$('toastMsg').textContent=msg;
+  $('toast').classList.add('on');clearTimeout(toast.t);
+  toast.t=setTimeout(()=>{$('toast').classList.remove('on');undo=null},5000);
+}
 $('toastUndo').addEventListener('click',()=>{undo?.();undo=null;render();$('toast').classList.remove('on')});
+
 const putDay=(d,c)=>put('day-'+d,{...clone(day(d)),date:d,...c});
 const putS=c=>put('settings',{...sett(),...c});
 
 // ---------- rest timer ----------
 let restEnd=0,restInt=0;
-function rest(){const l=Math.ceil((restEnd-Date.now())/1000),b=$('timer');if(l<=-20||!restEnd){b.hidden=true;clearInterval(restInt);restEnd=0;return}b.hidden=false;b.textContent=l>0?'Rest '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):'Next set'}
+function rest(){
+  const l=Math.ceil((restEnd-Date.now())/1000),b=$('timer');
+  if(l<=-20||!restEnd){b.hidden=true;clearInterval(restInt);restEnd=0;return}
+  b.hidden=false;b.textContent=l>0?'Rest '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):'Next set';
+}
 $('timer').addEventListener('click',()=>{restEnd=0;rest()});
 
+// ---------- actions ----------
 const acts={
-  date(d){cur=d;render()},wk(n){cur=addD(cur,+n);render()},train(i){trainDay=+i;render()},
-  meal(id){const D=day(cur),m={...D.meals},x=meals(cur).find(x=>x.id===id);if(m[id])delete m[id];else m[id]={k:x.k,p:x.p},fresh=id;putDay(cur,{meals:m});render();fresh=''},
-  // remembered for this weekday; a lunch already ticked is re-counted
-  lunch(t){const d=cur,w=dt(d).getDay(),D=day(d),m={...D.meals};putDay(d,{lunch:t});putS({lunch:{...sett().lunch,[w]:t}});if(m.lu){const x=meals(d).find(x=>x.id==='lu');m.lu={k:x.k,p:x.p};putDay(d,{meals:m})}render()},
+  date(d){cur=d;statPick=null;render()},
+  wk(n){cur=addD(cur,+n);statPick=null;render()},
+  train(i){trainDay=+i;render()},
+  ttab(t){trackerTab=t;go(t)},
+  rfilter(c){recFilter=c;render()},
+  srange(r){statRange=r;statPick=null;render()},
+  spick(i){statPick=+i;render()},
+  backFromStat(){const tgt=from.v&&from.v!=='progress'?from.v:'today';go(tgt)},
+  hslide(i){heroSlide=+i;render()},
+  acc(k){accOpen[k]=!accOpen[k];render()},
+  shut(k){shut[k]=!shut[k];render()},
+  fav(k){const favs={...sett().favs};favs[k]=!favs[k];putS({favs});render();toast(favs[k]?'Saved to favorites':'Removed from favorites')},
+  theme(t){putS({theme:t});render()},
+  quick(){
+    openSheet(['quick'],`<h3 id="sheetTitle">Quick Actions</h3>
+      <div class="qa-grid">
+        <button type="button" class="qa-tile tint-blue" data-qa="food"><span class="qa-ico">➕</span><span>Add food<br><small>Custom calories & macros</small></span></button>
+        <button type="button" class="qa-tile tint-lilac" data-qa="weigh"><span class="qa-ico">⚖️</span><span>Log weight<br><small>Morning weight & waist</small></span></button>
+        <button type="button" class="qa-tile tint-mint" data-qa="workout"><span class="qa-ico">🏋️</span><span>Log workout<br><small>6-day gym split</small></span></button>
+        <button type="button" class="qa-tile tint-peach" data-qa="diet"><span class="qa-ico">🥗</span><span>Browse recipes<br><small>${Object.keys(COOK).length} Indian dishes</small></span></button>
+      </div>
+      <button type="button" class="btn full" style="margin-top:12px" data-qa="ai"><span style="display:inline-flex;width:18px;height:18px">${ICO.sparkle}</span>Start analytic with AI</button>`);
+  },
+  search(){
+    openSheet(['search'],`<h3 id="sheetTitle">Search recipes</h3>
+      <label class="f"><input id="recipeSearch" type="search" placeholder="Search chicken, oats, dal, eggs..."></label>
+      <div class="search-res" id="searchResults">${Object.entries(COOK).slice(0,8).map(([k,x])=>`<button type="button" class="search-item" data-sdish="${k}">${dishArt(x.art)}<div><b style="display:block;font-size:14px">${esc(x.n)} ${x.em||''}</b><span class="muted">${x.k} kcal · ${x.p}g P · ${x.g}</span></div></button>`).join('')}</div>`);
+    setTimeout(()=>$('recipeSearch')?.focus(),50);
+  },
+  notif(){
+    const D=day(cur),t=sums(cur);
+    openSheet(['notif'],`<h3 id="sheetTitle">Today's check-in</h3>
+      <div class="ai-block"><b>Meals logged</b>${t.n} of ${t.of} meals · ${fmt(t.k)} / ${fmt(t.tk)} kcal (${fmt(t.p)} g protein)</div>
+      <div class="ai-block"><b>Water intake</b>${(num(D.water)/4).toFixed(2).replace(/\.?0+$/,'')} of ${WATER/4} litres (${num(D.water)} / ${WATER} glasses)</div>
+      <div class="ai-block"><b>Habits</b>Sleep 7-9h: ${D.sleep?'✓ Done':'Pending'} · Creatine: ${D.creatine?'✓ Done':'Pending'}</div>
+      <button type="button" class="btn ghost full" data-f="cancel">Close</button>`);
+  },
+  aiAnalytic(){
+    const s=sett(),a=advise(),ms=all('m-'),wk=[6,5,4,3,2,1,0].map(i=>sums(addD(today(),-i)));
+    const logged=wk.filter(x=>x.k>0);
+    const avgK=logged.length?logged.reduce((sum,x)=>sum+x.k,0)/logged.length:0;
+    const avgP=logged.length?logged.reduce((sum,x)=>sum+x.p,0)/logged.length:0;
+    const avgTP=wk.reduce((sum,x)=>sum+x.tp,0)/7;
+    const r=pace(ms);
+    openSheet(['ai'],`<h3 id="sheetTitle">✨ Plan Analysis</h3>
+      <div class="ai-block"><b>Weight pace & adjustment</b>${esc(a.t)}${r!=null?` Current trend: ${(r>0?'+':'')+r.toFixed(1)} kg/month.`:''}</div>
+      <div class="ai-block"><b>7-day nutrition adherence</b>${logged.length?`Logged ${logged.length}/7 days averaging ${fmt(avgK)} kcal and ${fmt(avgP)} g protein (target ${fmt(avgTP)} g protein). ${avgP>=avgTP*.9?'Strong protein consistency!':'Try hitting your dinner chicken portion or adding curd/eggs to close the protein gap.'}`:'Tick off meals on Home for a few days to unlock personalised macro coaching.'}</div>
+      <div class="ai-block"><b>Next action</b>${a.step?`Tap below to adjust your daily calories by ${a.step>0?'+150':'-150'} kcal automatically.`:'Keep weighing in 3-4 mornings a week and logging your lifts consistently.'}</div>
+      ${a.step?`<button type="button" class="btn green full" style="margin-bottom:8px" data-act="adj" data-id="${a.step}">${a.step>0?'Add':'Remove'} 150 kcal a day</button>`:''}
+      <button type="button" class="btn ghost full" data-f="cancel">Done</button>`);
+  },
+  meal(id){
+    const D=day(cur),m={...D.meals},x=meals(cur).find(x=>x.id===id);
+    if(m[id])delete m[id];else m[id]={k:x.k,p:x.p,c:x.c,f:x.f};
+    putDay(cur,{meals:m});render();
+  },
+  lunch(t){
+    const d=cur,w=dt(d).getDay(),D=day(d),m={...D.meals};
+    putDay(d,{lunch:t});putS({lunch:{...sett().lunch,[w]:t}});
+    if(m.lu){const x=meals(d).find(x=>x.id==='lu');m.lu={k:x.k,p:x.p,c:x.c,f:x.f};putDay(d,{meals:m})}
+    render();
+  },
   dish(ref){const [k,m]=ref.split(':');fm=m||'';fc=m==='di'&&LUNCH[ltype(cur)].big?250:200;location.hash='food-'+k},
-  back(){const y=from.y;go(from.v);scrollTo(0,y)},qty(n){fn=Math.max(1,Math.min(12,fn+ +n));render()},bone(g){fc=+g;render()},
+  back(){const y=from.y;go(from.v||'today');scrollTo(0,y||0)},
+  qty(n){fn=Math.max(1,Math.min(12,fn+ +n));render()},
+  bone(g){fc=+g;render()},
+  async copyRecipe(k){
+    const x=COOK[k],txt=`${x.n} (${x.k} kcal | ${x.p}g P | ${x.c}g C | ${x.f}g F)\n\nIngredients:\n${x.ing.map(([n,a,u])=>`- ${n}: ${amt(a,u)}`).join('\n')}\n\nDirections:\n${x.how.map((s,i)=>`${i+1}. ${s}`).join('\n')}`;
+    try{await navigator.clipboard.writeText(txt);toast('Recipe copied')}catch(e){toast('Copy blocked by browser')}
+  },
+  async shareRecipe(k){
+    const x=COOK[k];
+    if(navigator.share){try{await navigator.share({title:x.n,text:`${x.n}: ${x.k} kcal, ${x.p}g protein, ${x.c}g carbs, ${x.f}g fat.`})}catch(e){}}
+    else acts.copyRecipe(k);
+  },
+  async exportStats(){
+    const s=nutritionSeries(statRange),txt=s.map(x=>`${x.l}: ${fmt(x.tot)} kcal`).join('\n');
+    try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy blocked')}
+  },
   water(n){putDay(cur,{water:Math.max(0,num(day(cur).water)+ +n)});render()},
   habit(h){putDay(cur,{[h]:!day(cur)[h]});render()},
-  food(i){const d=cur,D=day(d),x=i!=null?D.extra[i]:{},e=clone(D.extra);
-    openForm(['food',i,d],i!=null?'Edit food':'Add other food',F('n','What you ate','text',x.n,'required maxlength="60"')+`<div class="two">${F('k','Calories (kcal)','number',x.k,'required')}${F('p','Protein (g)','number',x.p)}</div>`,
-     v=>{const o={n:v.n,k:num(v.k),p:num(v.p)};if(i!=null)e[i]=o;else e.push(o);putDay(d,{extra:e})},
-     i!=null?()=>{const old=clone(D.extra);e.splice(i,1);putDay(d,{extra:e});toast('Food deleted',()=>putDay(d,{extra:old}))}:null)},
-  log(ref){const [w,id]=ref.split(':'),d=cur,x=[...TRAIN[w].x,...TRAIN[w].a].find(x=>x.id===id),D=day(d),had=D.ex[id],src=had||lastLog(id,d)?.sets||[],n=Math.max(x.sets,had?.length||0);
-    openForm(['log',ref,d],x.name,`<p class="note">Leave reps empty for a set you skipped. Use 0 kg for bodyweight.</p>`+Array.from({length:n},(_,i)=>{const s=had?src[i]:(src[i]||src[src.length-1]);return `<div class="two">${F('w'+i,'Set '+(i+1)+': weight (kg)','number',s?.[0]??'')}${F('r'+i,x.unit==='sec'?'Seconds':'Reps, target '+(x.lo===x.hi?x.lo:x.lo+'-'+x.hi),'number',had?s?.[1]??'':'')}</div>`}).join(''),
-     v=>{const sets=[];for(let i=0;i<n;i++)if(num(v['r'+i])>0)sets.push([num(v['w'+i]),num(v['r'+i])]);const ex={...clone(day(d).ex)};if(sets.length)ex[id]=sets;else delete ex[id];putDay(d,{ex})},
-     had?()=>{const ex=clone(day(d).ex);delete ex[id];putDay(d,{ex});toast('Sets deleted',()=>putDay(d,{ex:{...clone(day(d).ex),[id]:had}}))}:null)},
+  food(i){
+    const d=cur,D=day(d),x=i!=null?D.extra[i]:{},e=clone(D.extra);
+    openForm(['food',i,d],i!=null?'Edit food':'Add other food',
+      F('n','What you ate','text',x.n,'required maxlength="60" placeholder="e.g. Protein shake, banana"')+
+      `<div class="two">${F('k','Calories (kcal)','number',x.k,'required')}${F('p','Protein (g)','number',x.p)}</div>`+
+      `<div class="two">${F('c','Carbs (g, optional)','number',x.c??'')}${F('f','Fat (g, optional)','number',x.f??'')}</div>`,
+      v=>{
+        const o={n:v.n,k:num(v.k),p:num(v.p)};
+        if(v.c!=='')o.c=num(v.c);if(v.f!=='')o.f=num(v.f);
+        if(i!=null)e[i]=o;else e.push(o);
+        putDay(d,{extra:e});
+      },
+      i!=null?()=>{const old=clone(D.extra);e.splice(i,1);putDay(d,{extra:e});toast('Food deleted',()=>putDay(d,{extra:old}))}:null);
+  },
+  log(ref){
+    const [w,id]=ref.split(':'),d=cur,x=[...TRAIN[w].x,...TRAIN[w].a].find(x=>x.id===id),D=day(d),had=D.ex[id],src=had||lastLog(id,d)?.sets||[],n=Math.max(x.sets,had?.length||0);
+    openForm(['log',ref,d],x.name,`<p class="muted" style="margin:-6px 0 12px">Leave reps empty for a skipped set. Use 0 kg for bodyweight.</p>`+
+      Array.from({length:n},(_,i)=>{const s=had?src[i]:(src[i]||src[src.length-1]);return `<div class="two">${F('w'+i,'Set '+(i+1)+': weight (kg)','number',s?.[0]??'')}${F('r'+i,x.unit==='sec'?'Seconds':'Reps ('+(x.lo===x.hi?x.lo:x.lo+'-'+x.hi)+')','number',had?s?.[1]??'':'')}</div>`}).join(''),
+      v=>{const sets=[];for(let i=0;i<n;i++)if(num(v['r'+i])>0)sets.push([num(v['w'+i]),num(v['r'+i])]);const ex={...clone(day(d).ex)};if(sets.length)ex[id]=sets;else delete ex[id];putDay(d,{ex})},
+      had?()=>{const ex=clone(day(d).ex);delete ex[id];putDay(d,{ex});toast('Sets deleted',()=>putDay(d,{ex:{...clone(day(d).ex),[id]:had}}))}:null);
+  },
   rest(s){restEnd=Date.now()+s*1000;clearInterval(restInt);restInt=setInterval(rest,500);rest()},
   phase(p){if(p===sett().phase)return;const old=sett();putS({phase:p,adj:0,adjDate:''});render();toast('Switched to '+PH[p].n.toLowerCase(),()=>putS(old))},
-  adj(n){const old=sett();putS({adj:num(old.adj)+ +n,adjDate:today()});render();toast('Meals updated',()=>putS(old))},
-  adj0(){const old=sett();putS({adj:0,adjDate:''});render();toast('Back to the base plan',()=>putS(old))},
-  weigh(d){const m=d?rec('m-'+d):{},l=all('m-').pop();
-    openForm(['weigh',d],d?'Edit weigh-in':'Add weigh-in',F('date','Date','date',d||today(),'required max="'+today()+'"')+`<div class="two">${F('weight','Weight (kg)','number',m.weight??l?.weight??'','required min="30" max="250"')}${F('waist','Waist at navel (cm), optional','number',m.waist||'')}</div>`,
-     v=>{if(d&&v.date!==d)put('m-'+d,{del:true});put('m-'+v.date,{date:v.date,weight:num(v.weight),waist:num(v.waist)})},
-     d?()=>{const old=clone(m);put('m-'+d,{del:true});toast('Weigh-in deleted',()=>put('m-'+d,old))}:null)},
-  start(){openForm(['start'],'Start date and height',F('start','First day of the bulk','date',sett().start||today(),'required')+F('height','Your height (cm), for the waist check','number',sett().height||'','min="100" max="230"'),v=>putS({start:v.start,height:num(v.height)}))},
+  adj(n){const old=sett();putS({adj:num(old.adj)+ +n,adjDate:today()});if(formRef?.[0]==='ai')closeForm();else render();toast('Meals updated',()=>putS(old))},
+  adj0(){const old=sett();putS({adj:0,adjDate:''});render();toast('Back to base plan',()=>putS(old))},
+  weigh(d){
+    const m=d?rec('m-'+d):{},l=all('m-').pop();
+    openForm(['weigh',d],d?'Edit weigh-in':'Add weigh-in',
+      F('date','Date','date',d||today(),'required max="'+today()+'"')+
+      `<div class="two">${F('weight','Weight (kg)','number',m.weight??l?.weight??'','required min="30" max="250"')}${F('waist','Waist (cm, optional)','number',m.waist||'')}</div>`,
+      v=>{if(d&&v.date!==d)put('m-'+d,{del:true});put('m-'+v.date,{date:v.date,weight:num(v.weight),waist:num(v.waist)})},
+      d?()=>{const old=clone(m);put('m-'+d,{del:true});toast('Weigh-in deleted',()=>put('m-'+d,old))}:null);
+  },
+  profile(){
+    const s=sett();
+    openForm(['profile'],'Edit profile',
+      F('name','Display name','text',s.name||'Physique Tracker','required maxlength="30"')+
+      F('avatar','Avatar emoji','text',s.avatar||'😊','maxlength="4"'),
+      v=>putS({name:v.name.trim()||'Physique Tracker',avatar:v.avatar.trim()||'😊'}));
+  },
+  start(){
+    openForm(['start'],'Start date & height',
+      F('start','First day of the bulk','date',sett().start||today(),'required')+
+      F('height','Your height (cm), for waist check','number',sett().height||'','min="100" max="230"'),
+      v=>putS({start:v.start,height:num(v.height)}));
+  },
   test(i){const t={...sett().tests};t[i]=!t[i];putS({tests:t});render()},
-  async copy(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Backup copied. Paste it into Notes.'}catch(e){$('restoreText').value=t;$('restoreText').select();$('copyMsg').textContent='Copy was blocked. Copy the selected text below.'}},
-  restore(){try{const d=JSON.parse($('restoreText').value),ks=Object.keys(d).filter(k=>/^(settings|(day|m)-\d{4}-\d\d-\d\d)$/.test(k)&&d[k]&&typeof d[k]==='object');if(!ks.length)throw 0;
-    const old=clone(S);ks.forEach(k=>put(k,d[k]));render();toast('Backup restored',()=>ks.forEach(k=>put(k,old[k]||{del:true})))}catch(e){$('restoreMsg').textContent='That is not a valid backup.'}},
-  wipe(){const b=$('wipeBtn');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete everything';return}const old=clone(S),ks=Object.keys(S);ks.forEach(k=>put(k,{del:true}));render();toast('All logs deleted',()=>ks.forEach(k=>put(k,old[k])))}
+  async copy(){
+    const t=JSON.stringify(S);
+    try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Backup copied. Paste it into Notes.'}
+    catch(e){$('restoreText').value=t;$('restoreText').select();$('copyMsg').textContent='Copy blocked. Select and copy the text below.'}
+  },
+  restore(){
+    try{
+      const d=JSON.parse($('restoreText').value);
+      const ks=Object.keys(d).filter(k=>/^(settings|(day|m)-\d{4}-\d\d-\d\d)$/.test(k)&&d[k]&&typeof d[k]==='object');
+      if(!ks.length)throw 0;
+      const old=clone(S);ks.forEach(k=>put(k,d[k]));render();
+      toast('Backup restored',()=>ks.forEach(k=>put(k,old[k]||{del:true})));
+    }catch(e){$('restoreMsg').textContent='That is not a valid backup.'}
+  },
+  wipe(){
+    const b=$('wipeBtn');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete everything';return}
+    const old=clone(S),ks=Object.keys(S);ks.forEach(k=>put(k,{del:true}));render();
+    toast('All logs deleted',()=>ks.forEach(k=>put(k,old[k])));
+  }
 };
-document.addEventListener('toggle',e=>{const k=e.target.dataset?.d;if(k)shut[k]=!e.target.open},true);
-document.addEventListener('click',e=>{const n=e.target.closest('[data-v]');if(n)return go(n.dataset.v);const a=e.target.closest('[data-act]');if(a&&acts[a.dataset.act])acts[a.dataset.act](a.dataset.id)});
-addEventListener('hashchange',()=>{const v=view,f=fk;if(enter(location.hash.slice(1))&&(v!==view||f!==fk)){render();scrollTo(0,view==='food'?0:from.y)}});
-const ro=new ResizeObserver(chart);ro.observe($('view'));
-let seenDay=today();document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==seenDay){if(cur===seenDay)cur=t;seenDay=t;if(!formRef)render()}});
 
-const start=d=>{try{S=JSON.parse(localStorage.getItem(KEY))||d?.S||{}}catch(e){S=d?.S||{}}
-  cur=d?.cur||today();view='today';if(!enter(location.hash.slice(1))&&d?.view)enter(d.view==='food'?'food-'+d.fk:d.view);if(d?.fk===fk){fn=d.fn||fn;fm=d.fm||'';fc=d.fc||fc}render();
-  if(d?.form&&acts[d.form[0]]){if(d.form[2])cur=d.form[2];acts[d.form[0]](d.form[1]??undefined);for(const [k,v] of Object.entries(d.vals||{}))if($('fld_'+k))$('fld_'+k).value=v}
-  sync()};
-window.claude?.hot?.snapshot?.(()=>({S,view,cur,fk,fm,fn,fc,form:formRef,vals:formRef?Object.fromEntries(new FormData($('sheetForm'))):null}));
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-v]');if(n)return go(n.dataset.v);
+  const a=e.target.closest('[data-act]');if(a&&acts[a.dataset.act])acts[a.dataset.act](a.dataset.id);
+});
+addEventListener('hashchange',()=>{
+  const v=view,f=fk;
+  if(enter(location.hash.slice(1))&&(v!==view||f!==fk)){render();scrollTo(0,view==='food'?0:from.y)}
+});
+let seenDay=today();
+document.addEventListener('visibilitychange',()=>{
+  const t=today();if(!document.hidden&&t!==seenDay){if(cur===seenDay)cur=t;seenDay=t;if(!formRef)render()}
+});
+
+const start=d=>{
+  try{S=JSON.parse(localStorage.getItem(KEY))||d?.S||{}}catch(e){S=d?.S||{}}
+  cur=d?.cur||today();view='today';
+  if(!enter(location.hash.slice(1))&&d?.view)enter(d.view==='food'?'food-'+d.fk:d.view);
+  if(d?.fk===fk){fn=d.fn||fn;fm=d.fm||'';fc=d.fc||fc}
+  render();sync();
+};
+window.claude?.hot?.snapshot?.(()=>({S,view,cur,fk,fm,fn,fc}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
