@@ -731,7 +731,7 @@ const TRAIN={
 };
 
 // drawing for a built-in exercise, its group and muscle; `same` = the listed one is identical, so it is not offered twice
-const PIC={inclinebb:['0043','Chest','chest',1],flatdb:['0055','Chest','chest',1],fly:['0048','Chest','chest',1],pushdown:['0205','Arms','triceps',1],ohext:['0198','Arms','triceps'],cablecrunch:['0288','Abs','abs',1],legraise:['','Abs','abs'],pullup:['0087','Back','lats',1],csrow:['','Back','middle back'],straightarm:['0092','Back','lats',1],inclinecurl:['0214','Arms','biceps'],hammer:['0227','Arms','biceps',1],squat:['0122','Legs','quads',1],rdl:['0118','Legs','hamstrings',1],calf:['0282','Legs','calves',1],lateral:['0018','Shoulders','shoulders',1],reardelt:['0032','Shoulders','rear shoulders'],abwheel:['','Abs','abs'],sideplank:['0113','Abs','obliques',1],inclinedb:['0061','Chest','chest',1],machpress:['0066','Chest','chest',1],lowfly:['','Chest','upper chest'],cgpress:['0049','Arms','triceps',1],widepull:['','Back','lats'],dbrow:['0024','Back','lats'],cablerow:['0025','Back','middle back',1],facepull:['','Shoulders','rear shoulders'],cablecurl:['0212','Arms','biceps',1],dragon:['','Abs','abs'],pallof:['','Abs','obliques'],ohp:['','Shoulders','shoulders'],legpress:['0127','Legs','quads',1],legcurl:['0117','Legs','hamstrings',1]};
+const PIC={inclinebb:['0043','Chest','chest',1],flatdb:['0055','Chest','chest',1],fly:['0048','Chest','chest',1],pushdown:['0205','Arms','triceps',1],ohext:['0198','Arms','triceps'],cablecrunch:['0288','Abs','abs',1],legraise:['d-p_legraise','Abs','abs'],pullup:['0087','Back','lats',1],csrow:['d-p_csrow','Back','middle back'],straightarm:['0092','Back','lats',1],inclinecurl:['0214','Arms','biceps'],hammer:['0227','Arms','biceps',1],squat:['0122','Legs','quads',1],rdl:['0118','Legs','hamstrings',1],calf:['0282','Legs','calves',1],lateral:['0018','Shoulders','shoulders',1],reardelt:['0032','Shoulders','rear shoulders'],abwheel:['d-p_abwheel','Abs','abs'],sideplank:['0113','Abs','obliques',1],inclinedb:['0061','Chest','chest',1],machpress:['0066','Chest','chest',1],lowfly:['d-Low_Cable_Crossover','Chest','upper chest'],cgpress:['0049','Arms','triceps',1],widepull:['d-e0097','Back','lats'],dbrow:['0024','Back','lats'],cablerow:['0025','Back','middle back',1],facepull:['d-p_facepull','Shoulders','rear shoulders'],cablecurl:['0212','Arms','biceps',1],dragon:['d-p_dragon','Abs','abs'],pallof:['d-p_pallof','Abs','obliques'],ohp:['d-p_ohp','Shoulders','shoulders'],legpress:['0127','Legs','quads',1],legcurl:['0117','Legs','hamstrings',1]};
 const BUILTIN=[...new Map(Object.values(TRAIN).flatMap(t=>[...t.x,...t.a]).map(x=>[x.id,x])).values()];
 
 // ---------- nutrition plan (kcal, protein g, estimated carbs g, estimated fat g) ----------
@@ -933,19 +933,19 @@ const COMMON={bf:['Boiled egg','Omelette, 2 eggs','Egg bhurji, 2 eggs','Roti (ch
 // ---------- exercise list; raise ?v= here and in sw.js whenever exercises.json changes ----------
 let EXS=[],exReady=false,exPromise=null;
 const gym=t=>t.toLowerCase().replace(/\brdl\b/g,'romanian deadlift').replace(/\bohp\b/g,'overhead press').replace(/\bdb\b/g,'dumbbell').replace(/\bbb\b/g,'barbell').replace(/\b(push|pull|chin|sit|step)[ -]?ups?\b/g,'$1up').replace(/\b(push|pull)[ -]downs?\b/g,'$1down').replace(/\bdead[ -]lifts?\b/g,'deadlift').replace(/\b(fly'?s|flies|flye)\b/g,'flyes').replace(/\babs\b/g,'abdominal').replace(/-/g,' ');
-const exEntry=(id,n,g,m,eq,img,steps=[],tips=[])=>({0:n,6:img?0:1,w:words(gym(`${n} ${m} ${g} ${eq}`)),id,n,g,m,eq,img,steps,tips});
+const exEntry=(id,n,g,m,eq,img,steps=[],tips=[])=>({0:n,6:id[0]==='f'?1:0,w:words(gym(`${n} ${m} ${g} ${eq}`)),id,n,g,m,eq,img,steps,tips});
 function loadExercises(){return exPromise??=(async()=>{
   const own=l=>BUILTIN.map(x=>{const[img,g,m]=PIC[x.id],d=l.find(r=>r[5]&&r[5]===img);const e=exEntry(x.id,x.name,g,m,d?.[4]||'',img,d?.[6],d?.[7]);e[6]=0;return e});
   EXS=own([]);
-  try{const l=await (await fetch('exercises.json?v=1')).json(),skip=new Set(Object.values(PIC).filter(p=>p[3]).map(p=>p[0]));
-    EXS=[...own(l),...l.filter(r=>!r[5]||!skip.has(r[5])).map(r=>exEntry(...r))];exReady=true}
+  try{const l=await (await fetch('exercises.json?v=2')).json(),skip=new Set(Object.values(PIC).filter(p=>p[3]).map(p=>p[0]));
+    EXS=[...own(l),...l.filter(r=>r[0][0]==='f'||!skip.has(r[5])).map(r=>exEntry(...r))];exReady=true}
   catch(e){exPromise=null}
 })()}
 const training=w=>sett().plan?.[w]||TRAIN[w];
 const dayEx=w=>[...training(w).x,...training(w).a];
 // an exercise can leave the plan but its logged sets stay, so look its name up everywhere
 const exInfo=id=>Object.keys(TRAIN).flatMap(dayEx).find(x=>x.id===id)||BUILTIN.find(x=>x.id===id)||{...E(id,sett().names?.[id]||EXS.find(x=>x.id===id)?.n||'Exercise',3,8,12)};
-const picOf=x=>x.img??PIC[x.id]?.[0]??'';
+const picOf=x=>x.img||PIC[x.id]?.[0]||EXS.find(e=>e.id===x.id)?.img||'';
 const unitOf=x=>x.unit==='reps'?'':' '+x.unit;
 const fig=(img,cls='',move=true)=>`<span class="fig ${cls}" aria-hidden="true">${img?`<img src="ex/${img}-0.webp" alt="" loading="lazy">${move?`<img src="ex/${img}-1.webp" alt="" loading="lazy">`:''}`:'<i style="font-style:normal">🏋️</i>'}</span>`;
 
@@ -2253,7 +2253,7 @@ const start=d=>{
   cur=d?.cur||today();view='today';
   if(!enter(location.hash.slice(1))&&d?.view)enter(d.view==='food'?'food-'+d.fk:d.view);
   if(d?.fk===fk){fn=d.fn||fn;fc=d.fc||fc}
-  render();sync();loadFoods();loadExercises();
+  render();sync();loadFoods();loadExercises().then(()=>{if(view==='workout'&&!formRef)render()});
 };
 window.claude?.hot?.snapshot?.(()=>({S,view,cur,fk,fn,fc}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
