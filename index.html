@@ -864,9 +864,10 @@ async function sync(){try{
 // recipes the list already holds under another name
 const TWICE=new Set(['Boiled eggs','3-egg omelette','Roti','Rice','Moong dal','Rajma','Sabzi','Warm milk','Oats in milk','Egg bhurji']);
 let FOODS=Object.values(COOK).map(x=>{const q=x.q||1;return[x.n,x.u||'serving',x.k/q,x.c/q,x.p/q,x.f/q,0]}),foodsReady=false;
+// raise ?v= here and in sw.js whenever foods.json changes, or phones keep the old list
 async function loadFoods(){
   if(foodsReady)return;
-  try{const l=await (await fetch('foods.json')).json(),have=new Set(l.map(f=>f[0].toLowerCase()));FOODS=[...l,...FOODS.filter(f=>!have.has(f[0].toLowerCase())&&!TWICE.has(f[0]))];foodsReady=true;if(eat)eatResults()}
+  try{const l=await (await fetch('foods.json?v=5')).json(),have=new Set(l.map(f=>f[0].toLowerCase()));FOODS=[...l,...FOODS.filter(f=>!have.has(f[0].toLowerCase())&&!TWICE.has(f[0]))];foodsReady=true;if(eat)eatResults()}
   catch(e){}
 }
 const SPELL={omlet:'omelette',omelet:'omelette',omlette:'omelette',parantha:'paratha',parotta:'paratha',chapathi:'chapati',cheela:'chilla',cheelas:'chilla',dahi:'curd',yoghurt:'yogurt',anda:'egg',doodh:'milk',chawal:'rice',tea:'chai'};
@@ -1808,6 +1809,8 @@ $('sheetBox').addEventListener('click',e=>{
   if(a==='del'){formDel?.();closeForm()}
   const qa=e.target.closest('[data-qa]');
   if(qa){const k=qa.dataset.qa;closeForm();if(k==='food')acts.eat('');else if(k==='weigh')acts.weigh();else if(k==='stat')go('progress');else if(k==='workout'){trackerTab='workout';go('workout')}else if(k==='diet'){trackerTab='diet';go('diet')}else if(k==='ai')acts.aiAnalytic();}
+  const sf=e.target.closest('[data-sfood]');
+  if(sf){const f=FOODS[+sf.dataset.sfood];closeForm();acts.eat('');eatPush(itemOf(f,1));eatItems()}
   const sr=e.target.closest('[data-sdish]');
   if(sr){const k=sr.dataset.sdish;closeForm();location.hash='food-'+k}
 });
@@ -1818,6 +1821,8 @@ $('sheetBox').addEventListener('input',e=>{
     const q=e.target.value.trim().toLowerCase();
     const list=Object.entries(COOK).filter(([k,x])=>!q||x.n.toLowerCase().includes(q)||x.g.toLowerCase().includes(q)||x.ing.some(i=>i[0].toLowerCase().includes(q))).slice(0,12);
     const box=$('searchResults');if(box)box.innerHTML=list.length?list.map(([k,x])=>`<button type="button" class="search-item" data-sdish="${k}">${dishArt(x.art)}<div><b style="display:block;font-size:14px">${esc(x.n)} ${x.em||''}</b><span class="muted">${x.k} kcal · ${x.p}g P · ${x.g}</span></div></button>`).join(''):`<p class="muted">No recipes matching “${esc(q)}”.</p>`;
+    // the food list too, so anything that can be logged is found from here
+    if(box&&q)box.innerHTML+=findFood(parseFood(q).ws,8).map(i=>{const f=FOODS[i];return `<button type="button" class="search-item" data-sfood="${i}"><div style="flex:1"><b style="display:block;font-size:14px">${esc(f[0])}</b><span class="muted">${fmt(f[2])} kcal · ${fmt(f[4])}g P · per ${esc(f[1])}</span></div><span class="muted" style="font-weight:700">+ Log</span></button>`}).join('');
   }
 });
 $('sheetBox').addEventListener('keydown',e=>{if(e.target.id==='eatSearch'&&e.key==='Enter'){e.preventDefault();$('eatList').querySelector('button')?.click()}});
@@ -1911,8 +1916,8 @@ const acts={
       <button type="button" class="btn full" style="margin-top:12px" data-qa="ai"><span style="display:inline-flex;width:18px;height:18px">${ICO.sparkle}</span>Start analytic with AI</button>`);
   },
   search(){
-    openSheet(['search'],`<h3 id="sheetTitle">Search recipes</h3>
-      <label class="f"><input id="recipeSearch" type="search" placeholder="Search chicken, oats, dal, eggs..."></label>
+    openSheet(['search'],`<h3 id="sheetTitle">Search recipes and foods</h3>
+      <label class="f"><input id="recipeSearch" type="search" placeholder="Search shawarma, oats, dal, eggs..."></label>
       <div class="search-res" id="searchResults">${Object.entries(COOK).slice(0,8).map(([k,x])=>`<button type="button" class="search-item" data-sdish="${k}">${dishArt(x.art)}<div><b style="display:block;font-size:14px">${esc(x.n)} ${x.em||''}</b><span class="muted">${x.k} kcal · ${x.p}g P · ${x.g}</span></div></button>`).join('')}</div>`);
     setTimeout(()=>$('recipeSearch')?.focus(),50);
   },

@@ -1,7 +1,7 @@
 // Offline cache. Other apps share this github.io origin, so only touch caches with our own prefix.
-const PREFIX = 'physique-tracker-', CACHE = PREFIX + 'v4';
-const FILES = ['./', './index.html', './manifest.json', './foods.json', './icon-180.png', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+const PREFIX = 'physique-tracker-', CACHE = PREFIX + 'v5';
+const FILES = ['./', './index.html', './manifest.json', './foods.json?v=5', './icon-180.png', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
