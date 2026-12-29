@@ -658,6 +658,18 @@ label.f input,label.f textarea,label.f select{
 @keyframes rep{0%{opacity:0}50%{opacity:1}}
 .fig.big{width:min(240px,100%);height:240px;margin:0 auto 14px;border-radius:20px}
 .fig i{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.tier{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;font-size:12px;font-weight:800;margin-right:7px;vertical-align:1px;color:#17191C}
+.tS{background:#FFC94D}.tA{background:#8FDF9A}.tB{background:#A9D3FF}.tC{background:#D5D8DE}
+.tier-why{display:flex;align-items:flex-start;gap:3px;margin:0 0 10px;font-size:13.5px;line-height:1.45}
+.tiers>details{border-top:1px solid var(--line)}
+.tiers>details>summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+.tiers summary::-webkit-details-marker{display:none}
+.tiers summary svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.tiers details[open]>summary svg{transform:rotate(180deg)}
+.tier-fam{display:flex;gap:4px;padding:0 0 14px;font-size:13.5px;line-height:1.45}
+.tier-fam b{font-size:14px}.tier-fam p{margin:2px 0 0}
+.tier-fam summary{font-size:12.5px;font-weight:700;color:var(--green-deep);cursor:pointer;padding:9px 0;list-style:none}
+.tiers a{color:var(--green-deep)}
 .ex-top{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start}
 .ex-top>span:last-child{flex:1;min-width:0}
 .ex-pick{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--line);min-height:60px}
@@ -934,10 +946,16 @@ const COMMON={bf:['Boiled egg','Omelette, 2 eggs','Egg bhurji, 2 eggs','Roti (ch
 let EXS=[],exReady=false,exPromise=null;
 const gym=t=>t.toLowerCase().replace(/\brdl\b/g,'romanian deadlift').replace(/\bohp\b/g,'overhead press').replace(/\bdb\b/g,'dumbbell').replace(/\bbb\b/g,'barbell').replace(/\b(push|pull|chin|sit|step)[ -]?ups?\b/g,'$1up').replace(/\b(push|pull)[ -]downs?\b/g,'$1down').replace(/\bdead[ -]lifts?\b/g,'deadlift').replace(/\b(fly'?s|flies|flye)\b/g,'flyes').replace(/\babs\b/g,'abdominal').replace(/-/g,' ');
 const exEntry=(id,n,g,m,eq,img,steps=[],tips=[])=>({0:n,6:id[0]==='f'?1:0,w:words(gym(`${n} ${m} ${g} ${eq}`)),id,n,g,m,eq,img,steps,tips});
+// tier of each exercise for building muscle; written by tools/tiers.py. families = [body part, tier, name, why], of = {exercise id: family}
+let TIERS={families:[],of:{}};
+const tierOf=id=>TIERS.families[TIERS.of[id]];
+const tierTag=t=>t?`<span class="tier t${t}" aria-label="${t} tier">${t}</span>`:'';
+const loadTiers=async()=>{try{TIERS=await (await fetch('tiers.json?v=1')).json()}catch(e){}};
 function loadExercises(){return exPromise??=(async()=>{
+  await loadTiers();
   const own=l=>BUILTIN.map(x=>{const[img,g,m]=PIC[x.id],d=l.find(r=>r[5]&&r[5]===img);const e=exEntry(x.id,x.name,g,m,d?.[4]||'',img,d?.[6],d?.[7]);e[6]=0;return e});
   EXS=own([]);
-  try{const l=await (await fetch('exercises.json?v=2')).json(),skip=new Set(Object.values(PIC).filter(p=>p[3]).map(p=>p[0]));
+  try{const l=await (await fetch('exercises.json?v=3')).json(),skip=new Set(Object.values(PIC).filter(p=>p[3]).map(p=>p[0]));
     EXS=[...own(l),...l.filter(r=>r[0][0]==='f'||!skip.has(r[5])).map(r=>exEntry(...r))];exReady=true}
   catch(e){exPromise=null}
 })()}
@@ -1625,7 +1643,7 @@ const R={
       const L=D.ex[x.id],l=lastLog(x.id,cur);
       return `<div class="ex-item">
         <button type="button" class="ex-top" data-act="exEdit" data-id="${w}:${x.id}" aria-label="${esc(x.name)}: how to do it and change sets">${fig(picOf(x))}<span>
-        <span class="row" style="align-items:flex-start"><b>${esc(x.name)}</b><span class="num muted" style="font-weight:700;flex:none">${x.sets} × ${x.lo===x.hi?x.lo:x.lo+'-'+x.hi}${unitOf(x)}</span></span>
+        <span class="row" style="align-items:flex-start"><b>${tierTag(tierOf(x.id)?.[1])}${esc(x.name)}</b><span class="num muted" style="font-weight:700;flex:none">${x.sets} × ${x.lo===x.hi?x.lo:x.lo+'-'+x.hi}${unitOf(x)}</span></span>
         ${L?.length?`<div class="ex-done">✓ Done: ${esc(setText(L,x))}</div>`:`<div class="ex-meta">${l?`Last, ${nice(l.date)}: ${esc(setText(l.sets,x))}. `:''}${hint(x,l)}</div>`}
         ${x.cue?`<div class="ex-meta">${esc(x.cue)}</div>`:''}</span></button>
         ${wEdit&&list?`<div class="tools">
@@ -1831,7 +1849,9 @@ const R={
     <div class="card">
       <b style="display:block;margin-bottom:8px">Start over</b>
       <button type="button" class="btn warn full" data-act="wipe" id="wipeBtn" style="min-height:44px">Delete all logs</button>
-    </div>`;
+    </div>
+
+    ${tierGuide()}`;
   }
 };
 
@@ -1843,6 +1863,21 @@ function render(){
   main.className=view==='food'?'full-top':view==='progress'?'no-nav':'';
   main.innerHTML=R[view]();
   if(a?.act)[...document.querySelectorAll('[data-act]')].filter(e=>e.dataset.act===a.act&&e.dataset.id===a.id).pop()?.focus({preventScroll:true});
+}
+
+// ---------- exercise tiers, last in Settings ----------
+const TIER_MEANS={S:'Best use of your time. Build the workout around these.',A:'Very good. Add these after an S, or use one when the S is not available.',B:'Works, but has a clear limit. For variety, home or a finisher.',C:'Skip for size. Built for power, balance or sport, or a higher risk for no extra gain.'};
+function tierGuide(){
+  const names={};
+  for(const x of [...EXS,...BUILTIN.map(b=>({id:b.id,n:b.name}))]){const f=TIERS.of[x.id];if(f!=null)(names[f]??=new Map()).set(x.n.toLowerCase(),x.n)}
+  const parts=[...new Set(TIERS.families.map(f=>f[0]))];
+  return `<div class="sec-row"><h3 class="sec-title">Exercise tiers</h3></div>
+    <div class="card tiers">
+      ${Object.entries(TIER_MEANS).map(([t,m])=>`<p class="tier-why">${tierTag(t)}<span>${m}</span></p>`).join('')}
+      <p class="note">Graded for building muscle, by four things: how hard it works the target muscle in its stretch, how easily you can add weight over time, how stable it is, and how much joint stress and fatigue it costs. Cardio is graded for heart fitness and calories without hurting your lifting.</p>
+      ${parts.map(p=>`<details><summary>${p}${ICO.chev}</summary>${['S','A','B','C'].map(t=>TIERS.families.map((f,i)=>f[0]===p&&f[1]===t&&names[i]?`<div class="tier-fam">${tierTag(t)}<div><b>${esc(f[2])}</b><p>${esc(f[3])}</p><details><summary>${names[i].size} exercise${names[i].size>1?'s':''}</summary><p class="muted">${esc([...names[i].values()].join(', '))}</p></details></div></div>`:'').join('')).join('')}</details>`).join('')||'<p class="muted">The list loads when you are online.</p>'}
+      <p class="note">These are judgements from training practice and research, not lab scores. A B exercise you do well and enjoy beats an S you skip. Studies behind the numbers: <a href="https://pubmed.ncbi.nlm.nih.gov/35819335/" target="_blank" rel="noopener">overhead extension</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/33009197/" target="_blank" rel="noopener">seated leg curl</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/" target="_blank" rel="noopener">standing calf raise</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/" target="_blank" rel="noopener">hip thrust</a>.</p>
+    </div>`;
 }
 
 // ---------- modal bottom sheet ----------
@@ -1991,13 +2026,15 @@ function exResults(){
   const box=$('exList');if(!box)return;
   const q=$('exSearch').value.trim(),pool=EXS.filter(x=>pick.g==='All'||x.g===pick.g),ws=words(gym(q)).filter(w=>!FILL.has(w));
   const hits=ws.length?findFood(ws,40,pool).map(i=>pool[i]):[...pool].sort((a,b)=>a[6]-b[6]).slice(0,60);
-  box.innerHTML=hits.map(x=>`<button type="button" class="ex-pick" data-act="exChoose" data-id="${x.id}">${fig(x.img,'',false)}<span><b>${esc(x.n)}</b><span class="muted">${esc([x.m||x.g,x.eq].filter(Boolean).join(' · '))}</span></span></button>`).join('')
+  box.innerHTML=hits.map(x=>`<button type="button" class="ex-pick" data-act="exChoose" data-id="${x.id}">${fig(x.img,'',false)}<span><b>${tierTag(tierOf(x.id)?.[1])}${esc(x.n)}</b><span class="muted">${esc([x.m||x.g,x.eq].filter(Boolean).join(' · '))}</span></span></button>`).join('')
     +(q?`<button type="button" class="ex-pick" data-act="exOwn">${fig('')}<span><b>Add “${esc(q.slice(0,50))}” as my own</b><span class="muted">For anything not in the list</span></span></button>`:'')
     +(exReady?'':'<p class="muted">The full list loads when you are online.</p>');
 }
 function exForm(w,x,info,adding){
   const steps=info?.steps||[],tips=info?.tips||[];
+  const tr=tierOf(x.id);
   openForm(['ex'],x.name,`${picOf(x)?fig(picOf(x),'big'):''}
+    ${tr?`<p class="tier-why">${tierTag(tr[1])}<span><b>${esc(tr[2])}.</b> ${esc(tr[3])}</span></p>`:''}
     ${steps.length?`<b style="font-size:14px">How to do it</b><ol class="how">${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
     ${tips.length?`<b style="font-size:14px">Tips</b><ul class="how">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
     <div class="two">${F('sets','Sets','number',x.sets,'required min="1" max="10"')}<label class="f"><span>Counted in</span><select id="fld_unit" name="unit">${[['reps','Reps'],['sec','Seconds'],['min','Minutes']].map(([k,l])=>`<option value="${k}" ${k===x.unit?'selected':''}>${l}</option>`).join('')}</select></label></div>
@@ -2253,7 +2290,7 @@ const start=d=>{
   cur=d?.cur||today();view='today';
   if(!enter(location.hash.slice(1))&&d?.view)enter(d.view==='food'?'food-'+d.fk:d.view);
   if(d?.fk===fk){fn=d.fn||fn;fc=d.fc||fc}
-  render();sync();loadFoods();loadExercises().then(()=>{if(view==='workout'&&!formRef)render()});
+  render();sync();loadFoods();loadExercises().then(()=>{if((view==='workout'||view==='plan')&&!formRef)render()});
 };
 window.claude?.hot?.snapshot?.(()=>({S,view,cur,fk,fn,fc}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

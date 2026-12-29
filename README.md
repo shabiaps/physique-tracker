@@ -14,6 +14,8 @@ Copy a backup from the Settings tab now and then. Deleting the app deletes its d
 
 Change `index.html` and push. Raise the version in `sw.js` when an icon or the manifest changes.
 
+Exercise tiers and their reasons live in `tools/tiers.py`. After changing them, or adding exercises, run `python3 tools/tiers.py` and raise the `tiers.json` version in `index.html` and `sw.js`.
+
 ## Credits
 
 Ingredient lists and most of `foods.json` come from the [Indian Nutrient Databank](https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-) (Vijayakumar et al., 2024, Current Developments in Nutrition 8(7):103790), described by its authors as open access; the article is CC BY 4.0. Changes: names shortened, implausible rows removed (deep-fried dishes that count all the frying oil), oversized servings shown per 100 g, and about 160 common foods added with typical reference values.
