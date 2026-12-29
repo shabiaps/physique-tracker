@@ -16,4 +16,4 @@ Change `index.html` and push. Raise the version in `sw.js` when an icon or the m
 
 ## Credits
 
-Ingredient lists and most of `foods.json` come from the [Indian Nutrient Databank](https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-) (Vijayakumar et al., 2024, Current Developments in Nutrition 8(7):103790), described by its authors as open access; the article is CC BY 4.0. Changes: names shortened, implausible rows removed (deep-fried dishes that count all the frying oil), oversized servings shown per 100 g, and about 110 common foods added with typical reference values.
+Ingredient lists and most of `foods.json` come from the [Indian Nutrient Databank](https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-) (Vijayakumar et al., 2024, Current Developments in Nutrition 8(7):103790), described by its authors as open access; the article is CC BY 4.0. Changes: names shortened, implausible rows removed (deep-fried dishes that count all the frying oil), oversized servings shown per 100 g, and about 160 common foods added with typical reference values.
