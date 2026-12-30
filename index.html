@@ -41,6 +41,8 @@
   --peach-soft:#FFF1EE;
   --peach-ink:#D46D57;
   --amber:#FFCC70;
+  --mac-fat:#FFCC70;
+  --mac-carb:#BFE3FF;
   --amber-ink:#3A2A0A;
   --lilac:#CFC7FF;
   --lilac-soft:#F0EDFF;
@@ -66,6 +68,8 @@
   --shadow:0 4px 16px rgba(0,0,0,.25);
   --shadow-lg:0 16px 36px rgba(0,0,0,.45);
   --green:#6CCF7B;
+  --mac-fat:#E8B34F;
+  --mac-carb:#7FBEF2;
   --green-deep:#8AE698;
   --green-soft:#1D3322;
   --mint:#18241B;
@@ -1187,21 +1191,21 @@ function nutritionSeries(range){
     const ms=meals(cur);
     return ms.slice(0,7).map(m=>{
       const eaten=!!day(cur).meals[m.id];
-      const e=day(cur).meals[m.id];return {l:m.n.slice(0,3),tot:eaten?num(e.k??m.k):0,carb:eaten?num(e.c??m.c)*4:0,target:m.k};
+      const e=day(cur).meals[m.id];return {l:m.n.slice(0,3),tot:eaten?num(e.k??m.k):0,mac:eaten?macKcal({p:num(e.p??m.p),f:num(e.f??m.f),c:num(e.c??m.c)}):[0,0,0],target:m.k};
     });
   }
   if(range==='week'){
     const sun=addD(cur,-dt(cur).getDay());
     return [0,1,2,3,4,5,6].map(i=>{
       const d=addD(sun,i),s=sums(d);
-      return {l:SHORTD[dt(d).getDay()],tot:s.k,carb:s.c*4,target:s.tk,n:s.k>0?1:0};
+      return {l:SHORTD[dt(d).getDay()],tot:s.k,mac:macKcal(s),target:s.tk,n:s.k>0?1:0};
     });
   }
   if(range==='month'){
     return [3,2,1,0].map(w=>{
-      let tot=0,carb=0,target=0,n=0;
-      for(let i=0;i<7;i++){const d=addD(t,-(w*7+i)),s=sums(d);tot+=s.k;carb+=s.c*4;target+=s.tk;if(s.k>0)n++}
-      return {l:'W'+(4-w),tot,carb,target,n};
+      let tot=0,mac=[0,0,0],target=0,n=0;
+      for(let i=0;i<7;i++){const d=addD(t,-(w*7+i)),s=sums(d);tot+=s.k;mac=addMac(mac,macKcal(s));target+=s.tk;if(s.k>0)n++}
+      return {l:'W'+(4-w),tot,mac,target,n};
     });
   }
   const now=new Date(),arr=[];
@@ -1209,34 +1213,36 @@ function nutritionSeries(range){
     const dtObj=new Date(now.getFullYear(),now.getMonth()-i,1);
     const prefix=dtObj.getFullYear()+'-'+String(dtObj.getMonth()+1).padStart(2,'0');
     const ds=all('day-').filter(r=>r.date.startsWith(prefix));
-    let tot=0,carb=0,n=0;
-    ds.forEach(r=>{const s=sums(r.date);tot+=s.k;carb+=s.c*4;if(s.k>0)n++});
-    arr.push({l:dtObj.toLocaleDateString('en-IN',{month:'short'}),tot,carb,target:tot||2000,n});
+    let tot=0,mac=[0,0,0],n=0;
+    ds.forEach(r=>{const s=sums(r.date);tot+=s.k;mac=addMac(mac,macKcal(s));if(s.k>0)n++});
+    arr.push({l:dtObj.toLocaleDateString('en-IN',{month:'short'}),tot,mac,target:tot||2000,n});
   }
   return arr;
 }
 
+// calories from protein, fat and carbs, in the order the bars stack from the bottom
+const MAC=[['Protein','green'],['Fat','mac-fat'],['Carbs','mac-carb']];
+const macKcal=s=>[s.p*4,s.f*9,s.c*4],addMac=(a,b)=>a.map((v,i)=>v+b[i]);
 function nutritionChartSvg(series){
   const maxV=Math.max(1,...series.map(x=>x.tot),series.some(x=>x.tot>0)?0:Math.max(...series.map(x=>x.target||1)));
   const W=340,H=156,top=12,bottom=126,plotH=bottom-top,n=series.length,step=W/n,barW=Math.min(24,Math.max(16,step*0.46));
   const any=series.some(x=>x.tot>0);
-  const all=series.reduce((a,x)=>a+x.tot,0),carbPct=all?Math.min(100,Math.round(series.reduce((a,x)=>a+x.carb,0)/all*100)):null;
+  const all=series.reduce((a,x)=>addMac(a,x.mac),[0,0,0]),sum=all[0]+all[1]+all[2],pp=Math.round(all[0]/sum*100),cp=Math.round(all[2]/sum*100),pct=sum?[pp,100-pp-cp,cp]:null;
   return `<svg class="nut-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calories stacked bar chart">
     ${series.map((x,i)=>{
       const cx=step*i+step/2,bx=cx-barW/2;
       const val=any?x.tot:0;
       const totalH=val>0?Math.max(18,Math.min(plotH,val/maxV*plotH)):0;
-      const inner=Math.max(0,totalH-3),blueH=val>0?inner*Math.min(1,x.carb/val):0,greenH=inner-blueH;
-      const gy=bottom-greenH;
-      const by=gy-3-blueH;
+      const mt=x.mac[0]+x.mac[1]+x.mac[2],on=mt?x.mac.filter(v=>v>0).length:0,inner=Math.max(0,totalH-3*Math.max(0,on-1));let y=bottom;
+      const parts=mt?x.mac.map((v,k)=>{if(v<=0)return'';const h=inner*v/mt;y-=h;const o=`<rect x="${bx}" y="${y}" width="${barW}" height="${h}" rx="${Math.min(5,h/2)}" fill="var(--${MAC[k][1]})"/>`;y-=3;return o}).join('')
+        :val>0?`<rect x="${bx}" y="${bottom-totalH}" width="${barW}" height="${totalH}" rx="5" fill="var(--muted)"/>`:''; // calories logged without macros
       return `<rect x="${bx}" y="${top+plotH*.18}" width="${barW}" height="${plotH*.82}" rx="6" fill="var(--zone)" opacity="${val>0?.25:.85}"/>
-        ${val>0?`<rect x="${bx}" y="${gy}" width="${barW}" height="${greenH}" rx="5" fill="var(--green)"/>
-                 <rect x="${bx}" y="${by}" width="${barW}" height="${blueH}" rx="5" fill="var(--blue)"/>`:''}
+        ${parts}
         <text x="${cx}" y="148" class="chart-axis-lbl">${esc(x.l)}</text>`;
     }).join('')}
   </svg>
-  <div class="legend"><span><i style="background:var(--blue)"></i>Carbs${carbPct==null?'':' '+carbPct+'%'}</span><span><i style="background:var(--green)"></i>Protein + fat${carbPct==null?'':' '+(100-carbPct)+'%'}</span></div>
-  <p class="note" style="text-align:center;margin:6px 0 0">Bar height is calories eaten.</p>`;
+  <div class="legend">${MAC.map(([n,c],k)=>`<span><i style="background:var(--${c})"></i>${n}${pct?' '+pct[k]+'%':''}</span>`).join('')}</div>
+  <p class="note" style="text-align:center;margin:6px 0 0">Bar height is calories eaten. Colours show where they came from.</p>`;
 }
 
 function bodyChartSvg(ms){
