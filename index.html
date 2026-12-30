@@ -908,7 +908,7 @@ let FOODS=Object.values(COOK).map(x=>{const q=x.q||1;return[x.n,x.u||'serving',x
 // raise ?v= here and in sw.js whenever foods.json changes, or phones keep the old list
 async function loadFoods(){
   if(foodsReady)return;
-  try{const l=await (await fetch('foods.json?v=5')).json(),have=new Set(l.map(f=>f[0].toLowerCase()));FOODS=[...l,...FOODS.filter(f=>!have.has(f[0].toLowerCase())&&!TWICE.has(f[0]))];foodsReady=true;if(eat)eatResults()}
+  try{const l=await (await fetch('foods.json?v=6')).json(),have=new Set(l.map(f=>f[0].toLowerCase()));FOODS=[...l,...FOODS.filter(f=>!have.has(f[0].toLowerCase())&&!TWICE.has(f[0]))];foodsReady=true;if(eat)eatResults()}
   catch(e){}
 }
 const SPELL={omlet:'omelette',omelet:'omelette',omlette:'omelette',parantha:'paratha',parotta:'paratha',chapathi:'chapati',cheela:'chilla',cheelas:'chilla',dahi:'curd',yoghurt:'yogurt',anda:'egg',doodh:'milk',chawal:'rice',tea:'chai'};
